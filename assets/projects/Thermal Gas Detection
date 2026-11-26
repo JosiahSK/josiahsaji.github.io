@@ -1,0 +1,350 @@
+# **Thermal Imaging Assisted Smart Stove Safety System**
+
+
+
+Project Overview
+
+Raspberry Pi 4B + Arduino Uno
+
+
+
+## **1. Project introduction**
+
+The **Thermal Imaging Assisted Smart Stove Safety System** is an intelligent stove-monitoring and safety system designed to detect overheating, flame conditions and gas leakage.
+
+The system combines a non-contact thermal camera, gas sensor, Raspberry Pi 4B, Arduino Uno and a servo motor to monitor cooking conditions and automatically shut off the gas supply when a hazardous condition is detected.
+
+The main objective is to prevent:
+
+- Accidental overheating of cooking vessels.
+- Stove operation without proper monitoring.
+- Excessive heating that could damage cookware.
+- Gas leakage.
+- Potential fire hazards.
+
+The system provides audible and visual warnings and uses a motorized mechanism to rotate the gas regulator knob to the OFF position.
+
+## **2. Hardware components**
+
+| Component                | Purpose                                          |
+| ------------------------ | ------------------------------------------------ |
+| Raspberry Pi 4B          | Thermal image processing and decision-making     |
+| MLX90640 Thermal Camera  | Captures 24 × 32 thermal images                  |
+| MQ-135 Gas Sensor        | Monitors surrounding air for gas-related changes |
+| Arduino Uno              | Controls safety responses and peripherals        |
+| MG996R Servo Motor       | Mechanically rotates the gas regulator knob      |
+| 16×2 I2C LCD             | Displays system conditions and alerts            |
+| Buzzer                   | Audible warning                                  |
+| Green LED                | Indicates safe condition                         |
+| Built-in Arduino LED     | Indicates serial communication                   |
+| Push Button              | Manual override for the gas knob                 |
+| Servo power supply       | Provides adequate current to the MG996R          |
+| 3D-printed servo coupler | Connects servo to gas regulator knob             |
+
+## **3. System architecture**
+
+**MLX90640 Thermal Camera**
+
+24 × 32 temperature matrix
+
+**Raspberry Pi 4B**
+
+Thermal processing, ROI and temperature analysis
+
+**Thermal Classification**
+
+SAFE / FLAME_ON / UNSAFE
+
+**Arduino Uno**
+
+Receives Pi commands and monitors MQ-135
+
+**LCD**
+
+Status and alerts
+
+**Buzzer**
+
+Audible warning
+
+**LED indicators**
+
+Safe / communication
+
+**MG996R Servo**
+
+Gas regulator control
+
+The MQ-135 is connected directly to the Arduino Uno and monitored independently of the Raspberry Pi.
+
+## **4. Working principle**
+
+### **A. Thermal monitoring using MLX90640**
+
+The MLX90640 continuously captures the temperature distribution of the burner and cooking vessel.
+
+- Resolution: 24 × 32 pixels.
+- Total temperature points: 768.
+- Refresh rate: 4 Hz in the current implementation.
+- Raspberry Pi processes the temperature matrix using Python and NumPy.
+
+The system calculates:
+
+- Maximum temperature (T_max).
+- Minimum temperature (T_min).
+- Average temperature.
+- Temperature variation over time.
+
+The maximum temperature is used for the overheating detection condition.
+
+### **B. Overheating detection logic**
+
+Critical safety condition
+
+The current project requirement is:
+
+\\[ T\_{\max} \geq 250^\circ C \\]
+
+Continuously for 5 seconds.
+
+If this condition is satisfied:
+
+1. Raspberry Pi identifies an UNSAFE condition.
+2. Raspberry Pi sends `UNSAFE` to Arduino through serial communication.
+3. Arduino activates the buzzer.
+4. Arduino displays the overheating warning.
+5. MG996R rotates the regulator knob to OFF.
+6. Green LED turns OFF.
+
+The 5-second timer resets if the temperature falls below the threshold before the duration is completed.
+
+**Important:** The 250°C threshold is a prototype detection threshold, not a universal safe limit for every cookware material. Actual calibration must account for the sensor's field of view, emissivity, distance and measurement accuracy.
+
+### **C. Gas leakage detection**
+
+The MQ-135 sensor is connected to the Arduino's analog input A0.
+
+The Arduino continuously reads the analog gas sensor value.
+
+Current logic:
+
+```
+gasValue = analogRead(A0);
+
+if (gasValue > GAS_THRESHOLD) {
+    // Start 5-second timer
+    // If condition persists:
+    // Activate buzzer
+    // Turn gas regulator OFF
+}
+```
+
+The intended behaviour is:
+
+- Gas reading exceeds calibrated threshold.
+- Start a 5-second timer.
+- If the condition persists for 5 seconds, activate the buzzer.
+- Rotate the MG996R to shut off the gas.
+- Display the gas leakage warning.
+
+Note: MQ-135 is a broad air-quality sensor, not a selective LPG leak detector. It requires warm-up and calibration, and its threshold alone cannot establish a reliable gas concentration.
+
+## **5. Four primary operating conditions**
+
+| Condition      | LCD display             | Buzzer | Green LED | Servo        |
+| -------------- | ----------------------- | ------ | --------- | ------------ |
+| Burner OFF     | SYSTEM SAFE             | OFF    | ON        | No movement  |
+| Normal cooking | SAFE COOKING            | OFF    | ON        | No movement  |
+| Overheating    | OVERHEATING / STOVE OFF | ON     | OFF       | OFF position |
+| Gas leakage    | GAS LEAKAGE / STOVE OFF | ON     | OFF       | OFF position |
+
+An additional condition is unattended stove detection, which can be developed using prolonged thermal activity and a defined monitoring period.
+
+**Important distinction:** Flame detection alone does not mean overheating. A normal cooking flame should not automatically trigger the buzzer or shut off the stove.
+
+## **6. Serial communication between Raspberry Pi and Arduino**
+
+The Raspberry Pi communicates with the Arduino through USB serial communication.
+
+**Communication configuration**
+
+| Parameter     | Value           |
+| ------------- | --------------- |
+| Raspberry Pi  | Raspberry Pi 4B |
+| Arduino       | Uno             |
+| Serial port   | `/dev/ttyACM0`  |
+| Baud rate     | 9600            |
+| Communication | USB Serial      |
+
+**Commands**
+
+`FLAME_ON`
+
+Flame detected
+
+`UNSAFE`
+
+Overheating
+
+`SAFE`
+
+Normal condition
+
+The Arduino also blinks its built-in LED whenever serial input is received.
+
+## **7. Arduino pin configuration**
+
+| Arduino pin | Component                      |
+| ----------- | ------------------------------ |
+| A0          | MQ-135 analog output           |
+| D7          | Push button                    |
+| D8          | Buzzer                         |
+| D9          | MG996R servo signal            |
+| D12         | Green LED                      |
+| D13         | Built-in LED                   |
+| A4 (SDA)    | LCD I2C SDA                    |
+| A5 (SCL)    | LCD I2C SCL                    |
+| 5V          | LCD and suitable sensor supply |
+| GND         | Common ground                  |
+
+The MG996R must use a suitable external power supply rather than drawing its motor current from the Arduino 5V pin. Connect the external supply ground to Arduino GND.
+
+## **8. Software and programming**
+
+**Raspberry Pi 4B**
+
+- Python 3.13
+- Virtual environment: `mlxenv`
+- Adafruit MLX90640 library
+- NumPy
+- PySerial
+- Matplotlib (for thermal image visualization)
+
+Main Python file:
+
+`thermal_image.py`
+
+Its responsibilities are:
+
+1. Initialize MLX90640 over I2C.
+2. Capture thermal frames.
+3. Calculate maximum temperature.
+4. Monitor the 250°C threshold.
+5. Apply the 5-second condition.
+6. Send serial commands to Arduino.
+7. Display the thermal image when visualization is enabled.
+
+**Arduino Uno**
+
+Libraries:
+
+- Wire.h
+- LiquidCrystal_I2C.h
+- Servo.h
+
+Its responsibilities are:
+
+1. Monitor MQ-135.
+2. Receive Raspberry Pi serial commands.
+3. Operate the LCD.
+4. Control buzzer and LEDs.
+5. Operate MG996R.
+6. Handle manual push-button override.
+
+## **9. Manual override mechanism**
+
+A push button is connected to Arduino pin D7 using `INPUT_PULLUP`.
+
+Its intended function is to allow the user to manually rotate the gas regulator between ON and OFF positions.
+
+This provides manual control when required.
+
+For a safety-oriented implementation, manual override should not automatically reopen the gas supply while a gas leak or overheating alarm remains active. Hazard conditions should be latched until the cause is cleared and a deliberate reset is performed.
+
+## **10. Thermal image visualization**
+
+[Infrared Light Offers a Cooler Way to Defrost | Scientific American](https://images.openai.com/static-rsc-4/zzbovI_jedOV-98CgEpQDy3YpCwFDQG2B5-7LYU0yAv-EOER_qLzS-41DXY4gmWaTy6OMppOve6W_RUfshTESAisB_BrsD39I8LbTevip4cVdigBBwhrFqNqpVX-_k9F_9-a4JN7tmFFfn5mrgYM5wCpaI8wXWfcnlgqDKNF04Y?purpose=inline)
+
+[Infrared Thermal Imaging Camera With MLX90640 and ESP32 for Less Than 70 USD : 4 Steps - Instructables](https://images.openai.com/static-rsc-4/8nHNn5sE-2HMcq1FPYfnPL9UUSMDytGxrkyscHM9MNbBOC_yjF9B3UF3_32dGN-DdLBv2gIE-DdCSKFkjYZJ6tytGxxlqmoyFvJEaICNYqF2yjU9h5FhpUDLg3NZzpZD3Dv_mbaiVF-Yr1cWGt05O3uZVS23auT-B2RAolhJOxI?purpose=inline)
+
+[Hot Pot: Experiments in Stove Burners and Empty Pots](https://images.openai.com/static-rsc-4/k6czr7jG2WojBcCzPRiulLSeW6krVvA4nvED22EIpwPHvj7ua7bAcNncwAr617mfApFjtdP_eZpzMUQ4hRKsxdvt4jpJ2GqM2TvJpL1cXeoU3_HSauEPvb9OFb264s5Gm4zlOu7kZjpslDsdvzSqNpj2O3lhwq0X33kVbUByiko?purpose=inline)
+
+[【防災知識アップデート委員会】 その常識、古くないですか？湯煎調理の危険性と最新対策｜東京防災情報誌ON-LINE](https://images.openai.com/static-rsc-4/yLaP_dlezbY1-AP4FzuNA71wtcx03Ez3P8MAGDXk3UCQ7DEYs01st4XsZ1dOtBX2iTTnhTmmWPrKZH-vk9hmRe94CQ0H8aqpA9soou9vnLUBw3WEV3TlxKFczraHbVufIMQqbRC0jR9NqfSxaDZrCQJ-Qc_TkViKAYlKvnva1rY?purpose=inline)
+
+[Mua MLX90640 IR Array Thermal Imaging Camera 32×24 Pixels 55° Field of View I2C Interface 3.3V/5V Compatible with Raspberry Pi (ESP32) STM32 @XYGStudy (MLX90640-D55 Thermal Camera) trên Amazon Mỹ chính hãng 2026 | Fado](https://images.openai.com/static-rsc-4/PAnO-gobmeomQ0G7ENzIvMmK731Yza3AD_qg4pasjDE7SrRAlxOM_kCoJvqF9JsJ9IqIKMqbxG8isH7ek6FTnL_fwCmkR_qwfdxrpcLdowpA8zWnEXXtXkbTeTILVT93Er6fbNg2WoDafPacCF-wGlNWPuXjlHXgURzCnFY9prU?purpose=inline)
+
+[DIY A Thermal Imaging Monitor](https://images.openai.com/static-rsc-4/m7KSY2crx8jz9NLbEz-gGtJ9BdSlunwjEO3PLXWsTOEreoe3qrxLG0vdVH0V2ENJDqP0XJFcp0YSmfD7qy-HOpO1eL4i_NQcQ7Y6jO7J-HnId2cSqkplTf_G1ZfN_2UG-t9Qye0nT2Idb5RfjhgA6MuivvPc-WbtXuRwQ_h2se4?purpose=inline)
+
+[CoChef | Smart Kitchen Device](https://images.openai.com/static-rsc-4/-nBvQEgheK-d4CP4QaWEddaWN-r02hnfDQBKezwrjMHvKy0EFSc0KjktpfwZ6N3WykaB-8sWQsAqiw4qk656Qrkrh0YfmKKADU4yJZMzEy2OPhhxFOt8rXoW8_JRhl_w73jKcJhqHWynKLXzD7uVFYYJOFL7FC9ITbwfjdlXiJg?purpose=inline)
+
+[MLX90640 Infrared Thermal Imager 2.8-inch LCD Industrial Temperature  camera | eBay](https://images.openai.com/static-rsc-4/bg6hAD0dkwPtmNEVSAVblY7ibf1RT3j3HyMHKoZhFP7PWFIHb-O1buigoFJWvisYK5DVNBcnI6jdCtdVaPd0VfEaKGJ9xImz6v1-BnIBh5XTLVQ5E4PteAGBe05nO9_ZsWWQFf1K0skdKFQYkzSJAXyfagmOr1RDHEIH9HEijMs?purpose=inline)
+
+[Qwiic IR Array - MLX90640 110° FOV | Buy in Australia | SPX-14768 | Sparkfun | Core Electronics](https://images.openai.com/static-rsc-4/9eL_GynABRUJJvLptdPpN-7Eac9LTDPWn99PhLC0IRRg4tV7ZY4M-eD2hSsTosh8Y6HlPMdT7_pfKOtCjub_X4DNR6k83PizXd-mIgDMvokjKdPZYMUxj-boawqlt3EB2NFkPnBluiZLg8_k7yFlx-rHskQG40IJN6pgIARjfJ4?purpose=inline)
+
+[Review: Pint-sized Thermal Master P2 gives your phone Predator vision](https://images.openai.com/static-rsc-4/vKnxWhpV9nQppTvJJxXR8LmfBopeeJuHFYQey0g8la1JBJttyygM38lwsuJAEO1znfHhqOxw7FofVO3y0yNFJk2UKlFGvUnQ0okSEzyHMpv7aMn733ANrfaAQoxrZKAC0o81laBjycGdvlAnzUvBO9pp3AqutO0YFaXj_sxG7MA?purpose=inline)
+
+[Thermal Imaging Camera MLX90640 Infrared Array](https://images.openai.com/static-rsc-4/lGkX1bViFePKFZmKrAUSWz59QwvtiD33SEGyOSSc4N92JEZ-ull5F4qxVxTMXdnWGUT47QB1o5oWcird-emCzoYzbsGTF3rcmsleX3mCcVQ8_EnPBrd307NLfuBXghML-N_gCgd1E5acbnnB0pc-QkNGEtS_ovMAbM6lijOWPIA?purpose=inline)
+
+[PiThermalCam | The PiThermalCam Project connects an MLX90640 Thermal IR Camera to a Raspberry Pi for viewing or web streaming.](https://images.openai.com/static-rsc-4/dWIc6e_qJEG3c649MoitRUTtqTxY57BAuBQZAEZMJphiZcg3-VBrrCQtCdYhu30h0L2PGUd9Ch086L2vBF_aKK2RWW08SkC3OsOr4_EfZEtt3I64mTxp-fl4vWGyKJT5oN9mEnsVUkbfS22YguzbK8yolAkusGPhnevLvkrv1wo?purpose=inline)
+
+The thermal visualization allows the user to observe the heat distribution of the stove and cooking vessel.
+
+This can also be extended to identify:
+
+- Burner hotspots.
+- Vessel heating patterns.
+- Abnormal temperature distribution.
+- Potential absence of a cooking vessel.
+
+However, detecting pot presence and identifying pot material are not yet implemented reliably in the current threshold-based system.
+
+## **11. Current project status and improvements**
+
+Based on the development and testing discussed so far:
+
+**Implemented / tested**
+
+MLX90640 thermal image acquisition
+
+Raspberry Pi Python virtual environment
+
+Raspberry Pi–Arduino serial communication
+
+Thermal threshold and 5-second detection logic
+
+LCD status and warning messages
+
+Built-in LED serial indication
+
+**Further work / validation required**
+
+Reliable MG996R regulator actuation under load
+
+MQ-135 calibration and 5-second gas response validation
+
+LCD flicker-free state management
+
+Manual override and safety interlock testing
+
+Pot presence and unattended cooking classification
+
+Complete integrated safety testing
+
+## **12. Suggested future improvements**
+
+1. **Cookware detection:** Use thermal ROI analysis to distinguish a burner-only heat pattern from a vessel-covered burner.
+2. **Material-based classification:** Develop an ML model to classify cookware categories, but do not infer material solely from maximum temperature.
+3. **Unattended stove detection:** Track prolonged heating activity and user interaction.
+4. **Thermal visualization:** Display real-time maximum temperature and classified condition alongside the thermal image.
+5. **Safety event logging:** Store gas readings, maximum temperatures, alarm times and shutdown events.
+6. **Automatic startup:** Configure the Raspberry Pi monitoring program to start automatically on boot, with proper fault handling.
+
+For real-world stove use, the MG996R mechanism should not be treated as a certified gas safety shutoff. Use an independently certified, fail-safe gas shutoff valve and retain manual emergency isolation.
+
+## **13. Project abstract (for documentation)**
+
+The Thermal Imaging Assisted Smart Stove Safety System is an intelligent safety solution designed to reduce the risks associated with unattended cooking, excessive heating and gas leakage. The proposed system integrates an MLX90640 thermal camera with a Raspberry Pi 4B for continuous non-contact temperature monitoring and thermal image processing. The Raspberry Pi extracts temperature features, particularly the maximum temperature, and evaluates them against predefined safety thresholds. When the maximum temperature reaches or exceeds 250°C continuously for five seconds, the system classifies the condition as unsafe and transmits an alert to an Arduino Uno through serial communication.
+
+An MQ-135 gas sensor connected to the Arduino independently monitors changes in the surrounding air. The Arduino manages the safety response through an LCD display, buzzer, LED indicators and an MG996R servo motor coupled to the gas regulator knob. When a hazardous condition is confirmed, the system provides audible and visual warnings and initiates automatic gas shutoff. A manual override button is also incorporated to provide user control. The proposed system combines thermal monitoring, sensor-based hazard detection and embedded control to provide an additional layer of protection during cooking.
+
+**The central concept of your project:** Use thermal imaging for intelligent heat monitoring, gas sensing for leakage detection, and an Arduino-controlled mechanical mechanism for emergency stove shutdown.
