@@ -66,7 +66,7 @@ PAGE_TITLES = {
     "home": "Homepage",
     "quadruped": "Quadruped Locomotion",
     "esp32": "ESP32 micro-ROS Robot",
-    "mobile_robot": "ROS 2 AMR",
+    "mobile_robot": "ROS 2 2WD Robot",
     "tilling": "Autonomous Tilling Robot"
 }
 

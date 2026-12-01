@@ -15,40 +15,26 @@ permissions:
 
 jobs:
   verify:
-    name: Code, DOM & Claim Integrity Gate
+    name: TypeScript, Vitest & Pages Build Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pillow pypdf
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: 'npm'
 
-      - name: 1. Python Bytecode Compilation
-        run: |
-          python -m compileall scripts tests
+      - name: Install dependencies
+        run: npm ci
 
-      - name: 2. JavaScript Syntax Validation
-        run: |
-          node --check script.js
-          node --check tests/test_interactive.js
+      - name: TypeScript typecheck
+        run: npm run typecheck
 
-      - name: 3. Claim Normalization & Fixture Regression Suite
-        run: |
-          python tests/test_claim_normalization.py
+      - name: Run Vitest suite
+        run: npm test
 
-      - name: 4. Static DOM, Links, Heading & Claims Integrity Audit
-        run: |
-          python tests/test_links.py
+      - name: Build GitHub Pages bundle
+        run: npm run build -- --base=/josiahsaji.github.io/

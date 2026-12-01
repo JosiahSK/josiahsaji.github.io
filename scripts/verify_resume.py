@@ -50,7 +50,7 @@ REQUIRED_KEYWORDS = [
     # Projects & Technical Coverage
     ("Quadruped Locomotion", "Project: Quadruped"),
     ("micro-ROS", "Project: micro-ROS 2WD Car"),
-    ("Autonomous Mobile Robot", "Project: ROS 2 AMR"),
+    ("Autonomous Mobile Robot", "Project: ROS 2 2WD Robot"),
     ("Tilling Robot", "Project: Tilling Robot"),
     ("RPLidar A1", "Hardware: RPLidar A1"),
     ("8m", "Laser mapping range"),

@@ -1,8 +1,51 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-basepath/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Tool & agent config folders
+.gemini/
+.claude/
+
+# Python cache & test artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 edge_pdf_profile/
 .tmp_*
 portfolio_screen_*
-.DS_Store
-Thumbs.db
+
+# Browser QA artifacts (screenshots and reports contain local paths)
+docs/screenshots/qa-pass/
+docs/screenshots/qa-projects/
+scripts/qa/*.json
+artifacts/
+
+# Owner-provided proprietary Windows audio assets (local only, excluded from Git and public distribution)
+public/sounds/authentic/
+
+# Proprietary photographic Bliss assets - local development only
+public/wallpapers/windows-xp-bliss-original.jpg
+public/wallpapers/bliss-xp-master.webp
+public/wallpapers/bliss-xp-desktop.webp
+public/wallpapers/bliss-xp-portrait.webp
+
+# Temporary browser automation profiles
+scratch/edge_login_test/
+scratch/*_profile/
+

@@ -30,10 +30,10 @@
 | **ESP32 micro-ROS** | Tablet Landscape | 1024 &times; 768 | `esp32_tablet_1024x768.png` | ~340 KB | **PASS (Exact Match)** |
 | **ESP32 micro-ROS** | Mobile Flagship | 390 &times; 844 | `esp32_mobile_390x844.png` | ~195 KB | **PASS (Exact Match)** |
 | **ESP32 micro-ROS** | Compact Android | 360 &times; 800 | `esp32_compact_mobile_360x800.png` | ~178 KB | **PASS (Exact Match)** |
-| **ROS 2 AMR** | Desktop | 1440 &times; 900 | `mobile_robot_desktop_1440x900.png` | ~415 KB | **PASS (Exact Match)** |
-| **ROS 2 AMR** | Tablet Landscape | 1024 &times; 768 | `mobile_robot_tablet_1024x768.png` | ~335 KB | **PASS (Exact Match)** |
-| **ROS 2 AMR** | Mobile Flagship | 390 &times; 844 | `mobile_robot_mobile_390x844.png` | ~191 KB | **PASS (Exact Match)** |
-| **ROS 2 AMR** | Compact Android | 360 &times; 800 | `mobile_robot_compact_mobile_360x800.png` | ~172 KB | **PASS (Exact Match)** |
+| **ROS 2 2WD Robot** | Desktop | 1440 &times; 900 | `mobile_robot_desktop_1440x900.png` | ~415 KB | **PASS (Exact Match)** |
+| **ROS 2 2WD Robot** | Tablet Landscape | 1024 &times; 768 | `mobile_robot_tablet_1024x768.png` | ~335 KB | **PASS (Exact Match)** |
+| **ROS 2 2WD Robot** | Mobile Flagship | 390 &times; 844 | `mobile_robot_mobile_390x844.png` | ~191 KB | **PASS (Exact Match)** |
+| **ROS 2 2WD Robot** | Compact Android | 360 &times; 800 | `mobile_robot_compact_mobile_360x800.png` | ~172 KB | **PASS (Exact Match)** |
 | **Tilling Robot** | Desktop | 1440 &times; 900 | `tilling_desktop_1440x900.png` | ~375 KB | **PASS (Exact Match)** |
 | **Tilling Robot** | Tablet Landscape | 1024 &times; 768 | `tilling_tablet_1024x768.png` | ~305 KB | **PASS (Exact Match)** |
 | **Tilling Robot** | Mobile Flagship | 390 &times; 844 | `tilling_mobile_390x844.png` | ~174 KB | **PASS (Exact Match)** |

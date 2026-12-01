@@ -1,0 +1,487 @@
+/* =====================================================================
+   Windows XP Microsoft Paint Application Styles
+   ===================================================================== */
+
+.xp-paint-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: #ece9d8;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  color: #000000;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Classic Menu Bar */
+.xp-paint-menubar {
+  display: flex;
+  align-items: center;
+  background: #ece9d8;
+  border-bottom: 1px solid #99958b;
+  padding: 1px 4px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.xp-paint-menu-item-group {
+  position: relative;
+}
+
+.xp-paint-menu-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 7px;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  cursor: pointer;
+  border-radius: 2px;
+  color: #000000;
+}
+
+.xp-paint-menu-btn:hover,
+.xp-paint-menu-btn.active {
+  background-color: #316ac5;
+  color: #ffffff;
+}
+
+.xp-paint-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  min-width: 160px;
+  background: #ffffff;
+  border: 1px solid #aca899;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.35);
+  padding: 2px 0;
+}
+
+.xp-paint-dd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 3px 18px 3px 20px;
+  background: transparent;
+  border: none;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  cursor: pointer;
+  text-align: left;
+  color: #000000;
+}
+
+.xp-paint-dd-item:hover {
+  background-color: #316ac5;
+  color: #ffffff;
+}
+
+.xp-paint-dd-item .shortcut {
+  font-size: 10px;
+  color: #666666;
+  margin-left: 12px;
+}
+
+.xp-paint-dd-item:hover .shortcut {
+  color: #ffffff;
+}
+
+.xp-paint-dd-item:disabled {
+  color: #888888;
+  cursor: default;
+}
+.xp-paint-dd-item:disabled:hover {
+  background: transparent;
+  color: #888888;
+}
+
+.xp-paint-dd-sep {
+  height: 1px;
+  background-color: #aca899;
+  border-bottom: 1px solid #ffffff;
+  margin: 3px 2px;
+}
+
+/* Main Paint Body */
+.xp-paint-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #ece9d8;
+}
+
+/* Scoped overrides to protect Paint controls from global XP.css button rules */
+.xp-paint-root button {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font-family: inherit;
+}
+
+/* Left Toolbox */
+.xp-paint-toolbox {
+  width: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ece9d8;
+  border-right: 1px solid #99958b;
+  padding: 4px 2px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.xp-paint-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 24px);
+  grid-gap: 2px;
+  justify-content: center;
+}
+
+.xp-paint-toolbox .xp-tool-btn,
+.xp-paint-tools-grid .xp-tool-btn {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #ece9d8 !important;
+  border: 1px solid transparent;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #716f64 !important;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.xp-paint-toolbox .xp-tool-btn:hover,
+.xp-paint-tools-grid .xp-tool-btn:hover {
+  background: #f0ede0 !important;
+}
+
+.xp-paint-toolbox .xp-tool-btn.active,
+.xp-paint-tools-grid .xp-tool-btn.active {
+  background: #ffffff !important;
+  box-shadow: inset -1px -1px 0 #ffffff, inset 1px 1px 0 #716f64 !important;
+}
+
+.xp-paint-toolbox .tool-icon,
+.xp-paint-tools-grid .tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Tool Suboptions Box */
+.xp-paint-suboptions {
+  margin-top: 6px;
+  width: 48px;
+  height: 64px;
+  background: #ece9d8;
+  border: 1px solid #716f64;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #aca899;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+/* Brush Options */
+.xp-brush-options {
+  display: grid;
+  grid-template-columns: repeat(2, 20px);
+  grid-gap: 4px;
+}
+
+.xp-brush-choice {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xp-brush-choice.active {
+  background: #316ac5;
+  border-color: #11367a;
+}
+.xp-brush-choice.active div {
+  background-color: #ffffff !important;
+}
+
+/* Eraser Options */
+.xp-eraser-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  align-items: center;
+}
+
+.xp-eraser-choice {
+  width: 100%;
+  height: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xp-eraser-choice.active {
+  background: #316ac5;
+  border-color: #11367a;
+}
+
+/* Line Options */
+.xp-line-options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  align-items: center;
+}
+
+.xp-line-choice {
+  width: 100%;
+  height: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xp-line-choice.active {
+  background: #316ac5;
+}
+.xp-line-choice.active div {
+  background-color: #ffffff !important;
+}
+
+/* Shape Fill Modes */
+.xp-shape-options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  align-items: center;
+}
+
+.xp-shape-mode-btn {
+  width: 40px;
+  height: 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xp-shape-mode-btn.active {
+  background: #316ac5;
+  border-color: #11367a;
+}
+
+.shape-preview-box {
+  width: 28px;
+  height: 10px;
+}
+.shape-preview-box.outline {
+  border: 1px solid #000000;
+  background: transparent;
+}
+.shape-preview-box.outline-fill {
+  border: 1px solid #000000;
+  background: #aaaaaa;
+}
+.shape-preview-box.fill {
+  border: none;
+  background: #000000;
+}
+
+/* Zoom Options */
+.xp-zoom-options {
+  display: grid;
+  grid-template-columns: repeat(2, 20px);
+  grid-gap: 2px;
+}
+.xp-zoom-choice {
+  width: 20px;
+  height: 18px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 9px;
+  cursor: pointer;
+}
+.xp-zoom-choice.active {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+/* Central Canvas Scroller */
+.xp-paint-canvas-scroller {
+  flex: 1;
+  background: #808080;
+  overflow: auto;
+  padding: 8px;
+  position: relative;
+  display: flex;
+}
+
+.xp-paint-canvas-container {
+  position: relative;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.xp-paint-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+  background: transparent;
+}
+
+.xp-paint-canvas.preview-overlay {
+  z-index: 2;
+}
+
+.xp-paint-text-box {
+  position: absolute;
+  z-index: 5;
+  border: 1px dashed #000000;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.xp-paint-text-box input {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  padding: 2px 4px;
+  background: transparent;
+}
+
+/* Bottom Palette Bar */
+.xp-paint-palette-bar {
+  display: flex;
+  align-items: center;
+  background: #ece9d8;
+  border-top: 1px solid #99958b;
+  padding: 4px 8px;
+  gap: 10px;
+  height: 44px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Dual Color Swatch Display */
+.xp-paint-swatches {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.xp-swatch-box {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #716f64;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000;
+  position: absolute;
+}
+.xp-swatch-box.bg {
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+}
+.xp-swatch-box.fg {
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* 28 Palette Colors Grid */
+.xp-paint-palette-grid {
+  display: grid;
+  grid-template-rows: repeat(2, 14px);
+  grid-template-columns: repeat(14, 14px);
+  grid-gap: 2px;
+}
+
+.xp-palette-cell {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #716f64 !important;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.4) !important;
+  cursor: pointer;
+  box-sizing: border-box;
+  display: block !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+.xp-palette-cell-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Status Bar */
+.xp-paint-statusbar {
+  display: flex;
+  align-items: center;
+  background: #ece9d8;
+  border-top: 1px solid #ffffff;
+  padding: 2px 4px;
+  height: 20px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+}
+
+.status-pane {
+  border: 1px solid #716f64;
+  box-shadow: inset 1px 1px 0 #aca899, inset -1px -1px 0 #ffffff;
+  padding: 1px 6px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pane.help-pane {
+  flex: 1;
+}
+.status-pane.coords-pane {
+  width: 110px;
+  justify-content: flex-end;
+  margin-left: 2px;
+}
+.status-pane.size-pane {
+  width: 110px;
+  justify-content: flex-end;
+  margin-left: 2px;
+}

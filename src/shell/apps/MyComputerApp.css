@@ -1,0 +1,237 @@
+/**
+ * My Computer Explorer Window Luna Styling
+ */
+
+.xp-explorer-window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #ece9d8;
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+
+.xp-explorer-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Task Pane (Blue) */
+.xp-explorer-left-pane {
+  width: 190px;
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid #6a84cf;
+}
+
+.xp-task-group {
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.xp-task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #d8e5f8 100%);
+  cursor: pointer;
+  border-bottom: 1px solid #c0d0f0;
+}
+
+.xp-task-title {
+  font-weight: bold;
+  font-size: 11px;
+  color: #215dc6;
+}
+
+.xp-task-chevron {
+  font-size: 10px;
+  color: #215dc6;
+}
+
+.xp-task-content {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #d6dff7;
+}
+
+.xp-task-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  color: #0c327d;
+  cursor: pointer;
+  padding: 2px;
+  text-align: left;
+  min-width: 0 !important;
+}
+
+.xp-task-link:hover {
+  text-decoration: underline;
+  color: #2b72e2;
+}
+
+/* Right Content Pane */
+.xp-explorer-right-pane {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 12px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.xp-drive-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #003399;
+}
+
+.xp-heading-line {
+  flex: 1;
+  height: 1px;
+  background-color: #b5c7de;
+}
+
+.xp-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.xp-folder-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 170px;
+  padding: 4px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.xp-folder-item:hover {
+  background-color: #f0f4fc;
+  border-color: #d0dcf4;
+}
+
+.xp-folder-item.selected {
+  background-color: #316ac5;
+  color: #ffffff;
+  border-color: #316ac5;
+  outline: 1px dotted #ffff00;
+}
+
+.xp-folder-item.selected .xp-item-label {
+  color: #ffffff;
+}
+
+.xp-item-label {
+  font-size: 11px;
+  color: #000000;
+  word-break: break-word;
+}
+
+/* Status Bar */
+.xp-explorer-statusbar {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  background-color: #ece9d8;
+  border-top: 1px solid #d4d0c8;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #333333;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.xp-status-cell {
+  display: inline-block;
+}
+
+/* Views presentation modes for My Computer */
+.xp-computer-icons-view .xp-folder-item {
+  flex-direction: column;
+  width: 90px;
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.xp-computer-icons-view .xp-folder-item .xp-item-label {
+  margin-top: 4px;
+}
+
+.xp-computer-list-view .xp-folder-item {
+  width: 180px;
+  padding: 2px 4px;
+  gap: 6px;
+}
+
+/* Details Table for My Computer */
+.xp-computer-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.xp-computer-details-table th {
+  background: linear-gradient(180deg, #f7f6f0 0%, #ece9d8 100%);
+  border-right: 1px solid #d4d0c8;
+  border-bottom: 1px solid #d4d0c8;
+  padding: 3px 8px;
+  text-align: left;
+  font-weight: normal;
+  color: #000000;
+  user-select: none;
+}
+
+.xp-computer-details-table td {
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.xp-computer-details-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+.xp-computer-details-row:hover {
+  background-color: #f0f4fc;
+}
+
+.xp-computer-details-row.selected {
+  background-color: #316ac5;
+  color: #ffffff;
+}
+
+.xp-computer-details-row.selected .xp-item-label {
+  color: #ffffff;
+}

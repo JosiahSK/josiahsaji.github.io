@@ -1,0 +1,96 @@
+{
+  "viewportsTested": [
+    {
+      "viewport": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "768x900",
+      "width": 768,
+      "height": 900,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "767x900",
+      "width": 767,
+      "height": 900,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    },
+    {
+      "viewport": "320x640",
+      "width": 320,
+      "height": 640,
+      "horizontalOverflow": false,
+      "canvasVisible": true
+    }
+  ],
+  "heapMeasurements": {
+    "initialDesktop": {
+      "usedMB": 1.93,
+      "totalMB": 2.75
+    },
+    "gameOpened": {
+      "usedMB": 2.46,
+      "totalMB": 4.75
+    },
+    "activeSimulation": {
+      "usedMB": 2.89,
+      "totalMB": 5.5
+    },
+    "pausedMinimized": {
+      "usedMB": 3.22,
+      "totalMB": 5.5
+    },
+    "gameClosed": {
+      "usedMB": 4.24,
+      "totalMB": 6.25
+    }
+  },
+  "f09Tests": {
+    "launchedViaIcon": true,
+    "telemetryActive": true,
+    "launchedViaStartMenu": true
+  },
+  "f10Tests": {
+    "mascotFound": true,
+    "pointerEventsNone": true,
+    "movedTowardPointer": true,
+    "settled": true
+  },
+  "screenshots": [
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f10_mascot_desktop_tracking.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f10_mascot_reduced_motion.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f09_game_desktop_1440x900.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f10_mascot_behind_windows.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f09_game_trot_path_1024x768.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f09_game_crawl_telemetry_768x900.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f09_game_mobile_390x844.png",
+    "d:\\Documents\\Antigravity_project\\Interactive_Website\\josiahsaji.github.io\\docs\\screenshots\\qa-quadruped\\qa_f09_game_compact_mobile_320x640.png"
+  ]
+}

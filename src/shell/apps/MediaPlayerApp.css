@@ -1,0 +1,845 @@
+/* Windows XP Professional - Windows Media Player 9/10 Authentic Theme */
+
+.xp-wmp-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #111a2e;
+  color: #d8e5f5;
+  font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Menu Bar & Dropdowns */
+.xp-wmp-menubar {
+  display: flex;
+  background: linear-gradient(180deg, #2a416d 0%, #1c2d4f 100%);
+  border-bottom: 1px solid #0f1a30;
+  padding: 2px 6px;
+  gap: 4px;
+  position: relative;
+  z-index: 50;
+}
+
+.xp-wmp-menu-wrapper {
+  position: relative;
+}
+
+.xp-wmp-menu-item {
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 2px;
+  display: inline-block;
+  font-size: 11px;
+}
+
+.xp-wmp-menu-item:hover,
+.xp-wmp-menu-item.active {
+  background: #3b5a96;
+  color: #ffffff;
+}
+
+.xp-wmp-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background: #1a2a48;
+  border: 1px solid #3b82f6;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  padding: 3px 0;
+  border-radius: 1px;
+}
+
+.xp-wmp-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #e2e8f0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.xp-wmp-dropdown-item:hover:not(:disabled) {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.xp-wmp-dropdown-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xp-wmp-dropdown-item.checked::before {
+  content: '✓ ';
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.xp-wmp-shortcut {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: 12px;
+}
+
+.xp-wmp-dropdown-divider {
+  height: 1px;
+  background: #0f1c33;
+  margin: 3px 0;
+}
+
+.xp-wmp-dropdown-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  padding: 4px 12px 2px;
+  font-weight: bold;
+}
+
+/* Main Layout: Nav Tabs + Canvas + Playlist */
+.xp-wmp-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Left Navigation Tabs */
+.xp-wmp-nav-tabs {
+  width: 130px;
+  background: linear-gradient(180deg, #1b2c4e 0%, #101c33 100%);
+  border-right: 1px solid #0a1324;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.xp-wmp-nav-btn {
+  background: transparent;
+  border: none;
+  color: #9cb5db;
+  text-align: left;
+  padding: 6px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.xp-wmp-nav-btn:hover {
+  background: rgba(72, 115, 189, 0.25);
+  color: #ffffff;
+}
+
+.xp-wmp-nav-btn.active {
+  background: linear-gradient(90deg, #2b4b85 0%, #1c325c 100%);
+  color: #60a5fa;
+  font-weight: bold;
+  border-left: 3px solid #38bdf8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.xp-wmp-nav-quick-actions {
+  margin-top: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.xp-wmp-quick-open-btn,
+.xp-wmp-quick-sample-btn {
+  padding: 4px 6px;
+  font-size: 10px;
+  background: linear-gradient(180deg, #385994 0%, #1e3357 100%);
+  border: 1px solid #4f73b3;
+  color: #e2e8f0;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+}
+
+.xp-wmp-quick-open-btn:hover,
+.xp-wmp-quick-sample-btn:hover {
+  background: linear-gradient(180deg, #4f73b3 0%, #2b4878 100%);
+  color: #38bdf8;
+}
+
+/* Center Stage: Visualizer & Track Details */
+.xp-wmp-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at center, #162444 0%, #090e1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-wmp-stage-header {
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+
+.xp-wmp-header-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.xp-wmp-track-title {
+  font-weight: bold;
+  font-size: 12px;
+  color: #67e8f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-wmp-track-meta {
+  font-size: 10px;
+  color: #8da4c4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.xp-wmp-viz-mode-badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  background: #1e3a6a;
+  border: 1px solid #3b82f6;
+  border-radius: 3px;
+  color: #93c5fd;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.xp-wmp-viz-mode-badge:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Error Banner */
+.xp-wmp-error-banner {
+  background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 100%);
+  color: #fecaca;
+  padding: 5px 12px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #b91c1c;
+}
+
+.xp-wmp-error-icon {
+  font-size: 14px;
+}
+
+.xp-wmp-error-text {
+  flex: 1;
+}
+
+.xp-wmp-error-dismiss {
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #f87171;
+  color: #ffffff;
+  border-radius: 2px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Visualizer Canvas Area */
+.xp-wmp-visualizer-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-wmp-viz-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Welcome / Empty Stage Presentation */
+.xp-wmp-welcome-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  max-width: 480px;
+  margin: auto;
+}
+
+.xp-wmp-welcome-logo {
+  margin-bottom: 14px;
+}
+
+.xp-wmp-logo-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #60a5fa 0%, #1d4ed8 70%, #0c1a30 100%);
+  border: 2px solid #93c5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.xp-wmp-logo-play {
+  color: #ffffff;
+  font-size: 22px;
+  margin-left: 3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.xp-wmp-welcome-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+
+.xp-wmp-welcome-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.xp-wmp-welcome-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.xp-wmp-welcome-btn {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.xp-wmp-welcome-btn.primary {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border: 1px solid #7dd3fc;
+  color: #0c1a30;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.xp-wmp-welcome-btn.primary:hover {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0369a1 100%);
+  color: #ffffff;
+}
+
+.xp-wmp-welcome-btn.secondary {
+  background: linear-gradient(180deg, #3b578c 0%, #1e3357 100%);
+  border: 1px solid #4f73b3;
+  color: #f1f5f9;
+}
+
+.xp-wmp-welcome-btn.secondary:hover {
+  background: linear-gradient(180deg, #4f73b3 0%, #2b4878 100%);
+  color: #38bdf8;
+}
+
+.xp-wmp-welcome-formats {
+  font-size: 10px;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+/* Media Library View */
+.xp-wmp-library-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #0d1627;
+  overflow: hidden;
+}
+
+.xp-wmp-library-toolbar {
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #22375e 0%, #152542 100%);
+  border-bottom: 1px solid #09111e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-wmp-lib-tool-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  background: linear-gradient(180deg, #3b578c 0%, #1e3357 100%);
+  border: 1px solid #4f73b3;
+  color: #f8fafc;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.xp-wmp-lib-tool-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4f73b3 0%, #2b4878 100%);
+  color: #38bdf8;
+}
+
+.xp-wmp-lib-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.xp-wmp-lib-stats {
+  margin-left: auto;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.xp-wmp-library-table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+.xp-wmp-library-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.xp-wmp-library-table th {
+  background: #182846;
+  color: #93c5fd;
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid #253a63;
+  font-weight: normal;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.xp-wmp-library-row {
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.xp-wmp-library-row:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.xp-wmp-library-row.active {
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.xp-wmp-library-table td {
+  padding: 5px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-wmp-empty-table-cell {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Skin Chooser View */
+.xp-wmp-skin-pane {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #0d1627;
+}
+
+.xp-wmp-skin-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.xp-wmp-skin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xp-wmp-skin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: #15233d;
+  border: 1px solid #233a63;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.xp-wmp-skin-card:hover {
+  background: #1d3155;
+  border-color: #3b82f6;
+}
+
+.xp-wmp-skin-card.active {
+  background: #1e3a6a;
+  border-color: #60a5fa;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+.xp-wmp-skin-preview {
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.xp-wmp-skin-preview.luna-blue {
+  background: linear-gradient(90deg, #2a416d 0%, #38bdf8 50%, #1c2d4f 100%);
+}
+
+.xp-wmp-skin-preview.classic-silver {
+  background: linear-gradient(90deg, #71717a 0%, #d4d4d8 50%, #52525b 100%);
+}
+
+.xp-wmp-skin-preview.royale {
+  background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 50%, #172554 100%);
+}
+
+.xp-wmp-skin-name {
+  font-weight: bold;
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.xp-wmp-skin-desc {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* Right Playlist Pane */
+.xp-wmp-playlist-pane {
+  width: 220px;
+  background: #0d1627;
+  border-left: 1px solid #070d17;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.xp-wmp-playlist-header {
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #22375e 0%, #152542 100%);
+  border-bottom: 1px solid #09111e;
+  font-weight: bold;
+  font-size: 11px;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.xp-wmp-playlist-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.xp-wmp-pl-action-btn {
+  padding: 1px 5px;
+  font-size: 9px;
+  background: #1e3357;
+  border: 1px solid #3b82f6;
+  color: #93c5fd;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.xp-wmp-pl-action-btn:hover:not(:disabled) {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.xp-wmp-pl-action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xp-wmp-playlist-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.xp-wmp-playlist-empty {
+  padding: 24px 12px;
+  text-align: center;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.xp-wmp-playlist-item {
+  padding: 5px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+}
+
+.xp-wmp-playlist-item:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.xp-wmp-playlist-item.active {
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.xp-wmp-item-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.xp-wmp-item-dur {
+  font-size: 10px;
+  color: #718096;
+}
+
+.xp-wmp-playlist-item.active .xp-wmp-item-dur {
+  color: #93c5fd;
+}
+
+/* Bottom Controls Section */
+.xp-wmp-bottom-bar {
+  background: linear-gradient(180deg, #273d66 0%, #162440 50%, #0d1629 100%);
+  border-top: 1px solid #385994;
+  padding: 6px 14px 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Scrubber / Progress Bar */
+.xp-wmp-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.xp-wmp-time-text {
+  font-family: monospace;
+  font-size: 10px;
+  color: #67e8f9;
+  min-width: 80px;
+}
+
+.xp-wmp-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #0f1c33;
+  border: 1px solid #334d7d;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.xp-wmp-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xp-wmp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 12px;
+  background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
+  border: 1px solid #1e293b;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+/* Button Controls Row */
+.xp-wmp-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.xp-wmp-transport-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xp-wmp-ctrl-btn {
+  background: linear-gradient(180deg, #3b578c 0%, #1e3357 100%);
+  border: 1px solid #4f73b3;
+  border-radius: 4px;
+  color: #f8fafc;
+  width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.xp-wmp-ctrl-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4f73b3 0%, #2b4878 100%);
+  border-color: #60a5fa;
+  color: #38bdf8;
+}
+
+.xp-wmp-ctrl-btn:active:not(:disabled) {
+  background: linear-gradient(180deg, #152542 0%, #2b4878 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.xp-wmp-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.xp-wmp-ctrl-btn.play-btn {
+  width: 38px;
+  height: 30px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border-color: #7dd3fc;
+  color: #0c1a30;
+  font-size: 14px;
+}
+
+.xp-wmp-ctrl-btn.play-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0369a1 100%);
+  color: #032b43;
+}
+
+.xp-wmp-status-badge {
+  font-size: 10px;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xp-wmp-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  box-shadow: 0 0 4px #64748b;
+}
+
+.xp-wmp-status-dot.playing {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.xp-wmp-status-dot.paused {
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+}
+
+.xp-wmp-status-dot.error {
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+.xp-wmp-status-label {
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-wmp-volume-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 140px;
+}
+
+.xp-wmp-vol-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #0f1c33;
+  border: 1px solid #334d7d;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.xp-wmp-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 10px;
+  background: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 1px;
+}
+
+.xp-wmp-engine-disclaimer {
+  font-size: 9px;
+  color: #64748b;
+  padding: 2px 4px 0;
+  text-align: center;
+  letter-spacing: 0.02em;
+}

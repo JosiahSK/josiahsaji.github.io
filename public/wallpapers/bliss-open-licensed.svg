@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" width="100%" height="100%">
+  <!--
+    Bliss Landscape Vector Illustration
+    Author: Josiah Saji
+    License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+    Description: Clean-room procedural vector recreation of rolling green hills under a blue cumulus sky for the Windows XP desktop shell recreation. Created without incorporating proprietary photographic scans.
+  -->
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:cc="http://creativecommons.org/ns#">
+      <cc:Work rdf:about="">
+        <dc:title>Bliss Landscape Vector Illustration</dc:title>
+        <dc:creator><cc:Agent><dc:title>Josiah Saji</dc:title></cc:Agent></dc:creator>
+        <dc:rights><cc:Agent><dc:title>Josiah Saji</dc:title></cc:Agent></dc:rights>
+        <cc:license rdf:resource="http://creativecommons.org/licenses/by/4.0/" />
+      </cc:Work>
+      <cc:License rdf:about="http://creativecommons.org/licenses/by/4.0/">
+        <cc:permits rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:permits rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+        <cc:requires rdf:resource="http://creativecommons.org/ns#Notice" />
+        <cc:requires rdf:resource="http://creativecommons.org/ns#Attribution" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <!-- Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e5cb8" />
+      <stop offset="35%" stop-color="#2c7be5" />
+      <stop offset="65%" stop-color="#5aa5f8" />
+      <stop offset="85%" stop-color="#9ecdfa" />
+      <stop offset="100%" stop-color="#cae6fc" />
+    </linearGradient>
+
+    <!-- Far Hill Gradient -->
+    <linearGradient id="farHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#387a22" />
+      <stop offset="50%" stop-color="#2d6819" />
+      <stop offset="100%" stop-color="#235213" />
+    </linearGradient>
+
+    <!-- Main Rolling Hill Gradient (Lush Sunny Green) -->
+    <linearGradient id="mainHillGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#78be20" />
+      <stop offset="25%" stop-color="#64a718" />
+      <stop offset="60%" stop-color="#4c8b13" />
+      <stop offset="100%" stop-color="#36680c" />
+    </linearGradient>
+
+    <!-- Foreground Sunlight Crest Gradient -->
+    <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#8ed429" />
+      <stop offset="40%" stop-color="#78be20" />
+      <stop offset="100%" stop-color="#559614" />
+    </linearGradient>
+
+    <!-- Soft Cloud Filter -->
+    <filter id="cloudBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="cloudSubtle" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1920" height="1200" fill="url(#skyGrad)" />
+
+  <!-- Clouds (Fluffy Cumulus Clouds) -->
+  <g opacity="0.88" filter="url(#cloudBlur)">
+    <!-- Cloud Cluster 1 (Left High) -->
+    <ellipse cx="280" cy="180" rx="160" ry="35" fill="#ffffff" />
+    <ellipse cx="360" cy="165" rx="110" ry="45" fill="#ffffff" />
+    <ellipse cx="200" cy="190" rx="90" ry="25" fill="#ffffff" />
+
+    <!-- Cloud Cluster 2 (Center Low) -->
+    <ellipse cx="980" cy="380" rx="220" ry="40" fill="#ffffff" />
+    <ellipse cx="1080" cy="360" rx="140" ry="50" fill="#ffffff" />
+    <ellipse cx="880" cy="390" rx="120" ry="30" fill="#ffffff" />
+
+    <!-- Cloud Cluster 3 (Right High) -->
+    <ellipse cx="1520" cy="150" rx="180" ry="40" fill="#ffffff" />
+    <ellipse cx="1620" cy="130" rx="130" ry="50" fill="#ffffff" />
+    <ellipse cx="1400" cy="165" rx="100" ry="28" fill="#ffffff" />
+
+    <!-- Cloud Cluster 4 (Right Mid) -->
+    <ellipse cx="1720" cy="320" rx="140" ry="35" fill="#ffffff" />
+    <ellipse cx="1800" cy="305" rx="100" ry="45" fill="#ffffff" />
+
+    <!-- Cloud Cluster 5 (Center-Left High Wisps) -->
+    <ellipse cx="640" cy="120" rx="130" ry="22" fill="#ffffff" opacity="0.6" />
+    <ellipse cx="720" cy="110" rx="90" ry="30" fill="#ffffff" opacity="0.6" />
+  </g>
+
+  <!-- Subtle Cloud Layer 2 for depth -->
+  <g opacity="0.75" filter="url(#cloudSubtle)">
+    <ellipse cx="380" cy="270" rx="130" ry="28" fill="#f0f7ff" />
+    <ellipse cx="1200" cy="460" rx="190" ry="32" fill="#e8f3ff" />
+    <ellipse cx="1680" cy="230" rx="150" ry="35" fill="#f0f7ff" />
+  </g>
+
+  <!-- Distant Background Mountain / Far Hills (Right Horizon) -->
+  <path d="M1400,660 Q1600,640 1800,650 Q1880,655 1920,660 L1920,1200 L1400,1200 Z" fill="#3a5a78" opacity="0.3" />
+
+  <!-- Midground Rolling Hill (Right Back) -->
+  <path d="M1050,710 Q1450,630 1920,670 L1920,1200 L1050,1200 Z" fill="url(#farHillGrad)" />
+
+  <!-- Main Rolling Hill (Left-to-Right iconic Bliss slope) -->
+  <path d="M0,640 Q450,560 920,590 Q1420,620 1920,740 L1920,1200 L0,1200 Z" fill="url(#mainHillGrad)" />
+
+  <!-- Foreground Sunlight Crest (Vibrant Green Sweeping Ridge) -->
+  <path d="M0,730 Q420,640 850,680 Q1350,730 1920,860 L1920,1200 L0,1200 Z" fill="url(#crestGrad)" opacity="0.9" />
+
+  <!-- Foreground Lower Swell (Adding rich organic depth) -->
+  <path d="M0,860 Q520,780 1100,850 Q1550,910 1920,990 L1920,1200 L0,1200 Z" fill="#447e12" opacity="0.4" />
+</svg>

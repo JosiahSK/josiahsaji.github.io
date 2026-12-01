@@ -1,0 +1,584 @@
+/**
+ * Authentic Windows XP Professional Welcome Screen Styling.
+ * Faithfully recreating the Luna blue Welcome Screen layout.
+ * Responsive across mobile (390px), tablet (768px), and 4K desktop (1920px+).
+ */
+
+.xp-login-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #00138c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: var(--xp-font-family);
+  color: #ffffff;
+  z-index: 9998;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* -------------------------------------------------------------------------
+   Top Header Strip
+   Dark-blue upper horizontal strip with warm golden/orange hairline separator
+   ------------------------------------------------------------------------- */
+.xp-welcome-top {
+  height: clamp(65px, 8.5vh, 85px);
+  background: linear-gradient(180deg, #001a88 0%, #00259e 50%, #001880 100%);
+  border-bottom: 2px solid #f28014;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   Middle Dual-Column Content
+   Deep blue radial/linear gradient with vertical divider hairline
+   ------------------------------------------------------------------------- */
+.xp-welcome-middle {
+  flex: 1;
+  display: flex;
+  background: radial-gradient(circle at 50% 50%, #295ce0 0%, #0d3db7 45%, #001b96 85%, #001170 100%);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-items: center;
+}
+
+/* Left Column: Authentic Windows XP Branding & Instruction */
+.xp-welcome-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding-right: clamp(24px, 4.5vw, 65px);
+  padding-left: clamp(16px, 3vw, 40px);
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.xp-welcome-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: clamp(18px, 3vh, 30px);
+}
+
+.xp-welcome-ms-wordmark {
+  font-family: var(--xp-font-family);
+  font-size: 13px;
+  font-weight: normal;
+  color: #ffffff;
+  letter-spacing: 0.6px;
+  opacity: 0.92;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+  margin-bottom: 2px;
+}
+
+.xp-welcome-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xp-welcome-flag {
+  width: clamp(34px, 4.5vw, 44px);
+  height: clamp(34px, 4.5vw, 44px);
+  flex-shrink: 0;
+  display: block;
+}
+
+.xp-welcome-brand-text {
+  font-family: 'Franklin Gothic Medium', 'Trebuchet MS', var(--xp-font-family);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+}
+
+.xp-welcome-brand-xp {
+  font-family: 'Franklin Gothic Medium', 'Trebuchet MS', var(--xp-font-family);
+  font-size: clamp(30px, 4.3vw, 42px);
+  font-weight: 300;
+  font-style: italic;
+  color: #ff5010;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+  margin-left: 2px;
+}
+
+.xp-welcome-brand-sub {
+  font-family: var(--xp-font-family);
+  font-size: clamp(11.5px, 1.5vw, 13.5px);
+  font-weight: bold;
+  color: #ff9d42;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.75);
+  margin-top: 4px;
+}
+
+.xp-welcome-instruction-box {
+  margin-top: 6px;
+}
+
+.xp-welcome-instruction {
+  font-family: var(--xp-font-family);
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: normal;
+  color: #ffffff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Center Vertical Divider Hairline */
+.xp-welcome-divider {
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.45) 15%, rgba(255, 255, 255, 0.45) 85%, transparent 100%);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.28);
+  height: 60%;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* Right Column (Accounts List) */
+.xp-welcome-right {
+  flex: 1.15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: clamp(24px, 4.5vw, 65px);
+  padding-right: clamp(16px, 3vw, 40px);
+  gap: clamp(10px, 2vw, 18px);
+  box-sizing: border-box;
+}
+
+.xp-account-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 6px 8px;
+  width: fit-content;
+  min-width: 260px;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.xp-account-tile:hover,
+.xp-account-tile.selected {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.xp-account-tile:focus-visible {
+  outline: 1px dotted #ffffff;
+  outline-offset: 2px;
+}
+
+.xp-avatar-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 2px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.xp-account-tile:hover .xp-avatar-box,
+.xp-account-tile.selected .xp-avatar-box {
+  border-color: #ffd800;
+  box-shadow: 0 0 0 1px #ff9900, 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.xp-account-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.xp-account-name {
+  color: #ffffff;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-large);
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.xp-account-sub {
+  color: #adcaff;
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Bottom Footer Strip
+   Dark-blue footer band with warm golden/orange hairline separator on top
+   ------------------------------------------------------------------------- */
+.xp-welcome-bottom {
+  height: clamp(65px, 8.5vh, 85px);
+  background: linear-gradient(180deg, #001880 0%, #00259e 55%, #001a88 100%);
+  border-top: 2px solid #f28014;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 50px);
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.xp-welcome-footer-left {
+  display: flex;
+  align-items: center;
+}
+
+.xp-power-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #ffffff;
+  font-family: var(--xp-font-family);
+  font-size: 13.5px;
+  font-weight: bold;
+  cursor: pointer;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.1s ease;
+}
+
+.xp-power-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.xp-power-btn:focus-visible {
+  outline: 2px dotted #ffcc00;
+  outline-offset: 2px;
+}
+
+.xp-power-icon {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #e62200 0%, #a61200 100%);
+  border: 2px solid #ffffff;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.xp-welcome-footer-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.xp-welcome-accounts-hint {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  color: #adcaff;
+  font-family: var(--xp-font-family);
+  font-size: 11px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  line-height: 1.35;
+}
+
+.xp-welcome-accounts-hint .xp-link-em {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.xp-standard-link {
+  color: #adcaff;
+  font-family: var(--xp-font-family);
+  font-size: 13px;
+  text-decoration: none;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+}
+
+.xp-standard-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.xp-standard-link:focus-visible {
+  outline: 2px dotted #ffcc00;
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Mobile Responsive Adjustments
+   ------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .xp-welcome-top,
+  .xp-welcome-bottom {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .xp-welcome-middle {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    gap: 20px;
+  }
+
+  .xp-welcome-left {
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    flex: unset;
+  }
+
+  .xp-welcome-branding {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .xp-welcome-divider {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 20%, rgba(255, 255, 255, 0.45) 80%, transparent 100%);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    align-self: center;
+  }
+
+  .xp-welcome-right {
+    align-items: center;
+    padding: 0;
+    flex: unset;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .xp-account-tile {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .xp-welcome-accounts-hint {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Windows XP Authentic Welcome & Logging Off Transitions
+   ------------------------------------------------------------------------- */
+.xp-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #00138c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: var(--xp-font-family);
+  color: #ffffff;
+  z-index: 10000;
+  overflow: hidden;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
+}
+
+.xp-welcome-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xp-logging-off-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #00138c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: var(--xp-font-family);
+  color: #ffffff;
+  z-index: 10000;
+  overflow: hidden;
+  user-select: none;
+  opacity: 1;
+  animation: xpOverlayFadeIn 0.25s ease-out;
+}
+
+.xp-transition-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, #295ce0 0%, #0d3db7 45%, #001b96 85%, #001170 100%);
+  text-align: center;
+  gap: 20px;
+  position: relative;
+}
+
+.xp-transition-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.xp-transition-card .active-avatar {
+  border-color: #ffd800;
+  box-shadow: 0 0 0 1px #ff9900, 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.xp-transition-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.xp-transition-name {
+  color: #ffffff;
+  font-family: var(--xp-font-family);
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.xp-transition-status {
+  color: #adcaff;
+  font-family: var(--xp-font-family);
+  font-size: 13.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.xp-transition-dots {
+  display: inline-flex;
+  width: 14px;
+  letter-spacing: 1px;
+}
+
+.xp-transition-dots span {
+  animation: xpDotBlink 1.4s infinite;
+  opacity: 0;
+}
+
+.xp-transition-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.xp-transition-dots span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.xp-transition-dots span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes xpDotBlink {
+  0%, 20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  80%, 100% {
+    opacity: 0;
+  }
+}
+
+.xp-account-tile.logging-in {
+  pointer-events: none;
+}
+
+.xp-account-tile.logging-in .xp-avatar-box {
+  border-color: #ffd800;
+  box-shadow: 0 0 0 2px #ff9900, 0 0 10px rgba(255, 216, 0, 0.8);
+}
+
+.xp-account-tile.tile-dimmed {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.desktop-workspace-underlay {
+  width: 100%;
+  height: 100%;
+}
+
+.desktop-reveal {
+  width: 100%;
+  height: 100%;
+  animation: xpDesktopReveal 0.4s ease-out;
+}
+
+@keyframes xpDesktopReveal {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xpOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-welcome-overlay,
+  .xp-logging-off-overlay,
+  .desktop-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+  .xp-transition-dots span {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

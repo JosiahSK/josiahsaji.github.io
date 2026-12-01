@@ -1,0 +1,351 @@
+/* Windows XP Luna - Interactive Robotics Showcases Styling */
+
+.showcase-container {
+  display: flex;
+  flex-direction: column;
+  background: #ece9d8;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  overflow: hidden;
+  font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #000;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #d4d0c8;
+}
+
+.showcase-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: linear-gradient(to bottom, #f6f8fb 0%, #e2e8f2 100%);
+  border-bottom: 1px solid #99aabf;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.showcase-title-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  color: #003399;
+}
+
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.showcase-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: inherit;
+  color: #000;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #d4d0c8;
+}
+
+.showcase-btn:hover {
+  background: linear-gradient(to bottom, #f5faff 0%, #d8e8f8 100%);
+  border-color: #2e6cb5;
+}
+
+.showcase-btn:active,
+.showcase-btn.active {
+  background: linear-gradient(to bottom, #dbe4ee 0%, #ffffff 100%);
+  border-color: #003399;
+  box-shadow: inset 1px 1px #8090a0;
+}
+
+.showcase-btn.primary {
+  font-weight: bold;
+  color: #002277;
+  border-color: #0044aa;
+}
+
+.showcase-body {
+  display: flex;
+  flex-direction: row;
+  min-height: 380px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .showcase-body {
+    flex-direction: column;
+    min-height: auto;
+  }
+}
+
+.showcase-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: auto;
+  background: #fdfdfd;
+}
+
+.showcase-sidebar {
+  width: 260px;
+  border-left: 1px solid #d4d0c8;
+  background: #f7f6f0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+  overflow-y: auto;
+  box-shadow: inset 1px 0 #fff;
+}
+
+@media (max-width: 680px) {
+  .showcase-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #d4d0c8;
+  }
+}
+
+.showcase-panel-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #003399;
+  border-bottom: 1px solid #b5c7de;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.showcase-info-card {
+  background: #ffffff;
+  border: 1px solid #c8d2e0;
+  border-radius: 3px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.showcase-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.showcase-info-label {
+  color: #556677;
+  font-weight: 500;
+}
+
+.showcase-info-val {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: bold;
+  color: #002288;
+}
+
+.showcase-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.showcase-badge.reliable {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+}
+
+.showcase-badge.best-effort {
+  background: #fef7e0;
+  color: #b06000;
+  border: 1px solid #feefc3;
+}
+
+.showcase-badge.hardware {
+  background: #e8f0fe;
+  color: #1a73e8;
+  border: 1px solid #d2e3fc;
+}
+
+/* Node graph styling */
+.ros2-graph-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background: #f9fbfd;
+  user-select: none;
+}
+
+.graph-node {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.graph-node:hover {
+  filter: brightness(1.05);
+}
+
+.graph-node.active rect {
+  stroke: #ff6600 !important;
+  stroke-width: 2.5px !important;
+}
+
+.graph-edge {
+  stroke: #7f9db9;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.graph-edge.active {
+  stroke: #ff6600;
+  stroke-width: 2.5;
+  stroke-dasharray: 4, 3;
+  animation: edgePulse 1s linear infinite;
+}
+
+@keyframes edgePulse {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Simulation Canvas */
+.amr-canvas {
+  width: 100%;
+  height: 360px;
+  background: #1a2228;
+  display: block;
+  cursor: crosshair;
+}
+
+.amr-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #252e36;
+  border-top: 1px solid #3d4a56;
+  color: #c9d8e8;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.amr-hud-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.amr-hud-label {
+  font-size: 9px;
+  color: #8da4be;
+  text-transform: uppercase;
+}
+
+.amr-hud-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4df0a0;
+}
+
+/* Code Walkthrough styling */
+.code-viewer-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.code-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #252526;
+  border-bottom: 1px solid #333333;
+}
+
+.code-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.code-tab-btn {
+  padding: 4px 10px;
+  background: #2d2d2d;
+  color: #999999;
+  border: none;
+  border-top: 2px solid transparent;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.code-tab-btn.active {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top: 2px solid #007acc;
+}
+
+.code-pre-block {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.code-comment {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.code-keyword {
+  color: #569cd6;
+  font-weight: bold;
+}
+
+.code-function {
+  color: #dcdcaa;
+}
+
+.code-number {
+  color: #b5cea8;
+}
+
+.code-string {
+  color: #ce9178;
+}
+
+.code-type {
+  color: #4ec9b0;
+}
+
+.code-annotation-box {
+  margin: 8px 12px;
+  padding: 8px 12px;
+  background: #2a2d32;
+  border-left: 3px solid #007acc;
+  color: #d8e4f0;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+}

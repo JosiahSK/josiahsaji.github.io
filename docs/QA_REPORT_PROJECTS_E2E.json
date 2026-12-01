@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-22T17:32:34.714Z",
+  "viewports": {
+    "1280x800": "PASS",
+    "1024x768": "PASS",
+    "768x900": "PASS",
+    "767x900": "PASS",
+    "390x844": "PASS",
+    "320x640": "PASS"
+  },
+  "features": {
+    "catalogue_cards_count": 5,
+    "filter_quadruped_count": 1,
+    "search_lifepo4_slug": "tilling-robot",
+    "quadruped_cta_withheld_notice": true,
+    "quadruped_nav_repo_link_absent": true,
+    "quadruped_all_repo_links_withheld": true,
+    "quadruped_evidence_details_temporarily_unavailable_notice": true,
+    "ros2_mobile_robot_schematic": true,
+    "ros2_mobile_robot_repo_link": true
+  },
+  "memory": {
+    "usedMB": 5.26,
+    "totalMB": 8
+  },
+  "consoleErrors": [],
+  "pass": true
+}

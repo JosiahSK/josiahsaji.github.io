@@ -1,0 +1,142 @@
+/* Windows XP Luna - System Properties / System Information Dialog */
+
+.system-info-dialog {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ece9d8;
+  font-family: 'Tahoma', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #000000;
+  padding: 10px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.system-info-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #919b9c;
+  padding-left: 6px;
+}
+
+.system-info-tab-btn {
+  padding: 4px 12px;
+  background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #919b9c;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  position: relative;
+  bottom: -1px;
+}
+
+.system-info-tab-btn.active {
+  background: #ffffff;
+  border-bottom: 1px solid #ffffff;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.system-info-body {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #919b9c;
+  border-top: none;
+  padding: 14px;
+  overflow-y: auto;
+  box-shadow: inset 1px 1px #fff;
+}
+
+.system-info-section {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.system-info-icon-area {
+  flex-shrink: 0;
+}
+
+.system-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.system-info-heading {
+  font-weight: bold;
+  font-size: 12px;
+  color: #003399;
+}
+
+.system-info-divider {
+  height: 1px;
+  background: #d4d0c8;
+  margin: 10px 0;
+}
+
+/* Device Manager Tree */
+.device-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.device-category {
+  font-weight: bold;
+  color: #002277;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.device-items {
+  list-style: none;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.device-item {
+  padding: 3px 0;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Environment Variable Table */
+.env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  background: #fff;
+  border: 1px solid #d4d0c8;
+}
+
+.env-table th {
+  background: #ece9d8;
+  border-bottom: 1px solid #b5b5b5;
+  padding: 4px 8px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.env-table td {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 4px 8px;
+  font-family: 'Consolas', monospace;
+}
+
+.system-info-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}

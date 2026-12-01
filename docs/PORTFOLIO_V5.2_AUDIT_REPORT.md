@@ -251,7 +251,7 @@ Target PDF: D:\Documents\Antigravity_project\Interactive_Website\josiahsaji.gith
     [OK] Leadership Role ('Robotics Society') found.
     [OK] Project: Quadruped ('Quadruped Locomotion') found.
     [OK] Project: micro-ROS 2WD Car ('micro-ROS') found.
-    [OK] Project: ROS 2 AMR ('Autonomous Mobile Robot') found.
+    [OK] Project: ROS 2 2WD Robot ('Autonomous Mobile Robot') found.
     [OK] Project: Tilling Robot ('Autonomous Tilling Robot') found.
     [OK] Hardware: RPLidar A1 ('RPLidar A1') found.
     [OK] Laser mapping range ('8m') found.

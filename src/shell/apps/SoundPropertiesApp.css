@@ -1,0 +1,250 @@
+/* Windows XP Professional Luna — Sounds and Audio Devices Properties */
+
+.xp-sound-properties {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ece9d8;
+  font-family: var(--xp-font-family, Tahoma, Geneva, sans-serif);
+  font-size: 8pt;
+  color: #000000;
+  user-select: none;
+  padding: 8px 10px 10px 10px;
+  box-sizing: border-box;
+}
+
+/* Tab Strip Header */
+.xp-sound-tabs {
+  display: flex;
+  margin-bottom: -1px;
+  z-index: 2;
+  gap: 2px;
+}
+
+.xp-sound-tab {
+  padding: 3px 12px 4px 12px;
+  background: #ece9d8;
+  border: 1px solid #919b9c;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 8pt;
+  color: #000000;
+}
+
+.xp-sound-tab.active {
+  background: #ffffff;
+  border-top: 2px solid #ff9900;
+  border-bottom: 1px solid #ffffff;
+  font-weight: bold;
+  padding-bottom: 5px;
+}
+
+/* Tab Content Box */
+.xp-sound-tab-content {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #919b9c;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+/* Groupbox Container */
+.xp-groupbox {
+  border: 1px solid #d0d0bf;
+  border-radius: 4px;
+  padding: 8px 10px;
+  position: relative;
+  background: #fafaf8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-groupbox-legend {
+  font-weight: bold;
+  color: #003399;
+  font-size: 8pt;
+  padding: 0 4px;
+  background: #ffffff;
+  position: absolute;
+  top: -8px;
+  left: 8px;
+}
+
+/* Schemes section */
+.xp-scheme-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.xp-scheme-select {
+  flex: 1;
+  height: 22px;
+  font-family: inherit;
+  font-size: 8pt;
+  padding: 1px 4px;
+  border: 1px solid #7f9db9;
+  background: #ffffff;
+}
+
+/* Button style */
+.xp-dialog-btn {
+  font-family: inherit;
+  font-size: 8pt;
+  min-width: 68px;
+  height: 22px;
+  padding: 2px 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.xp-dialog-btn:hover {
+  background: linear-gradient(180deg, #fafafa 0%, #e0ddd0 100%);
+}
+
+.xp-dialog-btn:active {
+  background: #dedcd0;
+  box-shadow: inset 1px 1px 1px #888888;
+}
+
+.xp-dialog-btn:disabled {
+  color: #888888;
+  border-color: #aca899;
+  background: #ece9d8;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Program Events List */
+.xp-events-container {
+  height: 120px;
+  border: 1px solid #7f9db9;
+  background: #ffffff;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.xp-event-item {
+  display: flex;
+  align-items: center;
+  padding: 2px 6px;
+  gap: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.xp-event-item:hover {
+  background: #eef3fa;
+}
+
+.xp-event-item.selected {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+.xp-event-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xp-event-name {
+  flex: 1;
+}
+
+.xp-event-sound-name {
+  color: #555555;
+  font-size: 7.5pt;
+}
+
+.xp-event-item.selected .xp-event-sound-name {
+  color: #e0e8f8;
+}
+
+/* Sound Preview Box */
+.xp-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.xp-preview-input {
+  flex: 1;
+  height: 22px;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 8pt;
+  border: 1px solid #7f9db9;
+  background: #f4f4f4;
+  color: #333333;
+}
+
+.xp-play-btn {
+  width: 26px;
+  height: 24px;
+  min-width: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Volume Slider in Dialog */
+.xp-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.xp-volume-slider {
+  flex: 1;
+  accent-color: #2b78e4;
+  height: 18px;
+  cursor: pointer;
+}
+
+.xp-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8pt;
+  cursor: pointer;
+}
+
+.xp-checkbox-row input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  opacity: 1 !important;
+  position: static !important;
+  display: inline-block !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+/* Bottom Dialog Action Buttons */
+.xp-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}

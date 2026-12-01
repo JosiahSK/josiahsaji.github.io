@@ -48,7 +48,7 @@ This release executes a max-depth forensic audit, technical grounding pass, real
 | `quadruped-locomotion.html` | Quadruped Case Study | Architecture SVG lacked 200 Hz manager label; specs table listed only 100 Hz | Added 200 Hz manager / 100 Hz state pub to SVG & specs table; fixed SVG clone ID collision; added TechArticle JSON-LD |
 | `esp32-microros-robot.html` | ESP32 micro-ROS Case Study | SVG `.click()` error on Enter key; missing JSON-LD | Fixed trigger keydown to call `triggerZoom()`; namespace SVG clone IDs; added TechArticle JSON-LD; responsive metrics grid |
 | `tilling-robot.html` | Tilling Robot Case Study | Outdated "and demo video" meta description; mobile metrics grid horizontal overflow; SVG `.click()` error | Updated meta description; added responsive mobile CSS to `.metrics-grid`; fixed triggerZoom; added TechArticle JSON-LD |
-| `ros2-mobile-robot.html` | ROS 2 AMR Case Study | SVG `.click()` error on Enter key; missing JSON-LD | Fixed trigger keydown to call `triggerZoom()`; namespace SVG clone IDs; added TechArticle JSON-LD |
+| `ros2-mobile-robot.html` | ROS 2 2WD Robot Case Study | SVG `.click()` error on Enter key; missing JSON-LD | Fixed trigger keydown to call `triggerZoom()`; namespace SVG clone IDs; added TechArticle JSON-LD |
 | `404.html` | Custom Error Route | Missing in previous releases | Created industrial-styled 404 page with navigation landmarks and back-to-home actions |
 | `robots.txt` | Crawler Directive | Missing in previous releases | Created robots.txt with sitemap declaration |
 | `sitemap.xml` | Search Engine Sitemap | Missing in previous releases | Created sitemap.xml with all 5 canonical production URLs |

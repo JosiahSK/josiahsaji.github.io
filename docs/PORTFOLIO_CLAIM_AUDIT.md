@@ -1,8 +1,8 @@
 # Portfolio Engineering Claim Audit
 
-**Document:** `docs/PORTFOLIO_CLAIM_AUDIT.md`  
-**Revision:** V4.2.3 — Manufacturer Specification Precision Fix  
-**Date:** October 2026  
+**Document:** `docs/PORTFOLIO_CLAIM_AUDIT.md`
+**Revision:** V4.2.3 — Manufacturer Specification Precision Fix
+**Date:** October 2026
 **Audited Repositories:**
 1. [`JosiahSK/ros2-quadruped-locomotion`](https://github.com/JosiahSK/ros2-quadruped-locomotion)
 2. [`JosiahSK/esp32-microros-2wd-car`](https://github.com/JosiahSK/esp32-microros-2wd-car)
@@ -69,7 +69,7 @@ Every technical statement is classified into one of six evidence categories:
   - Vertical lift: $z(\tau) = H \cdot \frac{1}{2}(1 - \cos(2\pi\tau)) \implies \dot{z}(0)=0, \dot{z}(1)=0$.
   - Boundary reality: Horizontal velocity and horizontal acceleration both equal zero at touchdown ($\tau=1$). Vertical velocity smoothly reaches zero at touchdown ($\tau=1$). Vertical impact acceleration is physically non-zero upon terrain impact.
 - **Verification Status:** **[CATEGORY 1 & MATH — VERIFIED]**
-- **Qualification:** Strictly defined as $C^1$ velocity continuity and zero horizontal/vertical velocity boundary conditions at touchdown.
+- **Qualification:** Position continuous ($C^0$): In the actual implementation, stance phase is active for leg_phase < duty (linear interpolation); liftoff occurs at leg_phase = duty (stance to swing); swing phase is active for leg_phase in [duty, 1.0) with normalized cycloidal swing; touchdown occurs at cycle wrap 1.0 -> 0.0 (swing to stance). For a nonzero stride vector, the horizontal velocity vector generated in robot-relative trajectory coordinates exhibits a finite step discontinuity at both transitions because stance interpolation is linear while cycloidal swing has zero horizontal relative velocity at its endpoints. This discontinuity characterizes the software trajectory generation in robot-relative coordinates, not physical foot-ground velocity.
 
 ### Claim 2.5: Physical vs. Simulation Validation
 - **Claim on site:** Full 12-DOF dynamic simulation in Gazebo Classic with RViz2 visualization.
@@ -151,13 +151,42 @@ Every technical statement is classified into one of six evidence categories:
 - **Factual Evidence Rule Applied (V4.2.3):** Because the physical revision cannot be confirmed from committed artifacts, the portfolio explicitly treats the revision as unverified and removes any guarantee that the physical unit achieves a 12 m range. The **8.0 m** parameter is strictly retained and explicitly identified **ONLY as the configured mapping range** in SLAM Toolbox (`max_laser_range: 8.0 m` in `mapper_params_online_async.yaml`) to reject far-field ambient noise. It is never represented as an experimentally measured sensor range.
 - **Verification Status:** **[CATEGORY 1 & 2 — CONFIG & SPEC SHEET; REVISION UNVERIFIED]**
 
-### Claim 5.3: SLAM Toolbox & Nav2 Mapping Validation
-- **Claim on site:** 2D occupancy grid mapping and Nav2 autonomous navigation.
+### Claim 5.3: SLAM Toolbox Mapping Configuration
+- **Claim on site:** 2D occupancy grid mapping and teleoperated navigation exercises.
 - **Source files:**
   - `04_slam_navigation/config/slam_toolbox/mapper_params_online_async.yaml`
   - `04_slam_navigation/launch/slam.launch.py`
   - `05_gazebo_simulation/worlds/simple_room.world`
 - **Verification Status:** **[CATEGORY 1, 2, & 3 — CODE, PARAMS & SIMULATION]**
+
+### Claim 5.4: Upstream Gazebo DiffDrive Plugin Architecture & Acceleration Semantics
+- **Audit Context:** The 2WD mobile robot package was authored targeting ROS 2 Jazzy, with launch and world resources utilizing Gazebo Sim (`gz sim`). However, `02_robot_description/urdf/gazebo_control.xacro` specifies the Gazebo Classic plugin `libgazebo_ros_diff_drive.so`.
+- **Exact Upstream Source Reference:**
+  - Upstream Repository: `ros-simulation/gazebo_ros_pkgs`
+  - Exact Commit SHA: `59467572f89b22b273b9d6bc05484ccc7f6ec072`
+  - Package Manifest: `gazebo_plugins/package.xml` (version 3.9.0)
+  - Source File: `gazebo_plugins/src/gazebo_ros_diff_drive.cpp`
+- **Source Traceability & Line Mapping:**
+  - **Line 257:** Reads `max_wheel_acceleration` from SDF/Xacro (`sdf->Get<double>("max_wheel_acceleration", max_wheel_accel_).first`).
+  - **Lines 491–493:** In the main update loop (`OnUpdate`), calculates current wheel surface speed:
+    `current_speed[i] = joints_[i]->GetVelocity(0) * (wheel_diameter_ / 2.0);`
+  - **Lines 510–524:** Applies the acceleration increment to wheel surface speed:
+    `wheel_speed_instr_[i] += fmin(fmax(desired_wheel_speed_[i] - wheel_speed_instr_[i], -max_wheel_accel_ * seconds_since_last_update), max_wheel_accel_ * seconds_since_last_update);`
+  - **Lines 528–530:** Converts surface speed into angular joint velocity:
+    `joints_[i]->SetParam("vel", 0, wheel_speed_instr_[i] / (wheel_diameter_ / 2.0));`
+  - **Lines 537 onward:** Begins `UpdateWheelVelocities()`.
+  - **Lines 545–546:** Computes desired wheel surface speeds:
+    `desired_wheel_speed_[LEFT] = target_x_ - target_rot_ * wheel_separation_ / 2.0;`
+    `desired_wheel_speed_[RIGHT] = target_x_ + target_rot_ * wheel_separation_ / 2.0;`
+- **Crucial Distinction:** Current-speed feedback (lines 491–493) and acceleration ramping (lines 510–524) occur in the main update loop, **not** in `UpdateWheelVelocities()`. `UpdateWheelVelocities()` strictly computes desired surface speeds from commanded twist inputs.
+- **Acceleration Semantics & Dimensional Analysis:**
+  - The upstream Classic implementation treats the value of 1.0 from `<max_wheel_acceleration>` as a **wheel-surface acceleration limit in $\text{m/s}^2$** (applied directly to surface velocity `wheel_speed_instr_` in $\text{m/s}$).
+  - This is fundamentally distinct from Gazebo Sim's `gz::sim::systems::DiffDrive` parameter `<max_linear_acceleration>`, which limits chassis-level vehicle linear acceleration in $\text{m/s}^2$.
+  - Neither 1.0 nor 0.065 is a confirmed migration equivalent; mapping requires runtime validation in Gazebo Sim.
+- **Portfolio Policy & Disclosure:**
+  - No unverified numerical migration value is included in the rendered portfolio project cards.
+  - The portfolio disclosure states that acceleration-limit mapping needs validation during the Gazebo Sim migration.
+  - A strict distinction is maintained between launch resources, model-spawn configuration, differential-drive actuation, odometry generation, TF generation, and ROS/Gazebo bridge configuration.
 
 ---
 
@@ -184,12 +213,12 @@ Every technical statement is classified into one of six evidence categories:
 | :--- | :--- | :--- | :--- | :--- |
 | **Quadruped Kinematics** | `< 10 µs compiled` | Pure Python `leg_ik.py` (~25–26 µs CPython 3.12) | Category 1 (Code) | "Sub-30 µs in Python (~25–26 µs CPython 3.12 benchmark)" |
 | **Quadruped Kinematics** | "Zero iterative numerical divergence" | Analytical trigonometric formulation | Category 1 & Math | "Direct trigonometric solutions without iterative Jacobian matrix inversion" |
-| **Quadruped Trajectory** | "Zero impact acceleration" | $\dot{x}=0, \ddot{x}=0, \dot{z}=0$ at touchdown; $\ddot{z} \ne 0$ | Category 1 & Math | "$C^1$ velocity continuity and zero horizontal/vertical velocity boundary conditions" |
+| **Quadruped Trajectory** | "Zero impact acceleration" | $\dot{x}=0, \ddot{x}=0, \dot{z}=0$ at touchdown; $\ddot{z} \ne 0$ | Category 1 & Math | "$C^0$ position continuity with zero-velocity swing boundary conditions (velocity step at linear stance)" |
 | **Quadruped Deployment** | Hardware walking claims | Gazebo Classic simulation | Category 3 (Sim) | "Simulation-Validated (Gazebo Classic 11 & RViz2)" |
 | **ESP32 micro-ROS 2WD** | "Sub-8ms latency" / "<8ms" | No benchmark logs in repo | Category 1 & 5 | "Reliable UDP command execution via micro-ROS agent" / "Local Wi-Fi UDP link" |
 | **Tilling Robot** | "Selected for YIP 7.0" | Project submitted to YIP 7.0 | Category 5 & 6 | "Developed and submitted for YIP 7.0" / "Hardware Prototype · YIP 7.0 Entry" |
 | **Mobile Robot RPLidar** | 12m unqualified hardware guarantee | Physical revision unverified (A1M8-R4 vs R5); config sets 8.0m in SLAM Toolbox | Category 2 & 5 | "Mfr Spec: 0.15–6.0 m (A1M8-R4 and below) / 0.15–12.0 m (A1M8-R5) · Configured Mapping Range: 8.0 m · 5.5–10 Hz (Revision Unverified)" |
-| **Mobile Robot SLAM** | "Validated across office mazes with 0 TF discontinuity" | Configured in code and simulated in Gazebo `simple_room.world` | Category 1, 2, & 3 | "Configured & Simulation-Modeled in ROS 2 Jazzy & Gazebo Harmonic" |
+| **Mobile Robot SLAM** | "Validated across office mazes with 0 TF discontinuity" | Configured in code and simulated in Gazebo `simple_room.world`; DiffDrive actuation requires Gazebo Sim migration | Category 1, 2, & 3 | "Configured & Simulation-Modeled in ROS 2 Jazzy & Gazebo Sim" |
 | **ESP32 micro-ROS 2WD** | Autonomous mobile robot | Open-loop teleoperated differential drive | Category 1 & 5 | "Hardware Benchtop Tested (Open-Loop Teleop)" |
 | **Tilling Robot** | Fixed numeric depth/acreage | Prototype under field calibration | Category 5 | "Hardware Prototype · Field Trial Calibration" |
 | **Leadership Scope** | "100+ engineering students" | Unsubstantiated headcount metric | Category 6 | "Hands-on technical workshops for undergraduate engineering students" |

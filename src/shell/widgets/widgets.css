@@ -1,0 +1,1297 @@
+/* =====================================================================
+   Windows XP Desktop Gadgets & Widgets Sizing System & Styling
+   ===================================================================== */
+
+:root {
+  --xp-gadget-col-width: 230px;
+  --xp-gadget-width: 220px;
+  --xp-clock-size: 150px;
+  --xp-gadget-gap: 12px;
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --xp-gadget-col-width: 240px;
+    --xp-gadget-width: 228px;
+    --xp-clock-size: 156px;
+    --xp-gadget-gap: 14px;
+  }
+}
+
+@media (max-width: 1400px) and (min-width: 1100px) {
+  :root {
+    --xp-gadget-col-width: 220px;
+    --xp-gadget-width: 212px;
+    --xp-clock-size: 144px;
+    --xp-gadget-gap: 10px;
+  }
+}
+
+@media (max-width: 1099px) and (min-width: 768px) {
+  :root {
+    --xp-gadget-col-width: 216px;
+    --xp-gadget-width: 206px;
+    --xp-clock-size: 138px;
+    --xp-gadget-gap: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --xp-gadget-col-width: 240px;
+    --xp-gadget-width: 224px;
+    --xp-clock-size: 145px;
+    --xp-gadget-gap: 10px;
+  }
+}
+
+.xp-desktop-widgets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* Mobile Toggle Bar */
+.xp-mobile-gadget-bar {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.xp-mobile-gadget-btn {
+  background: rgba(0, 36, 128, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Main Desktop Gadget Column (Docked Upper Right) */
+.xp-desktop-widgets-column {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: var(--xp-gadget-col-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--xp-gadget-gap);
+  pointer-events: auto;
+  user-select: none;
+  max-height: calc(100vh - 65px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+
+.xp-desktop-widgets-column::-webkit-scrollbar {
+  width: 6px;
+}
+.xp-desktop-widgets-column::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.xp-gadget-top-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--xp-gadget-gap);
+  width: 100%;
+}
+
+.xp-gadget-slot {
+  width: var(--xp-gadget-width);
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+/* Options trigger button */
+.xp-gadget-more-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+.xp-gadget-slot:hover .xp-gadget-more-btn,
+.xp-gadget-more-btn:focus-visible,
+.xp-gadget-more-btn:active,
+.mobile-open .xp-gadget-more-btn {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------
+   1. Analog Clock Widget
+   --------------------------------------------------------------------- */
+.xp-analog-clock-container {
+  cursor: pointer;
+  border-radius: 50%;
+  width: var(--xp-clock-size);
+  height: var(--xp-clock-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  transition: transform 0.15s ease;
+  outline: none;
+}
+
+.xp-analog-clock-container:hover {
+  transform: scale(1.02);
+}
+
+.xp-analog-clock-container.always-on-top {
+  z-index: 25;
+  filter: drop-shadow(0 6px 14px rgba(0, 60, 200, 0.65));
+}
+
+.xp-analog-clock-container:focus-visible {
+  outline: 2px dotted #ffcc00;
+  outline-offset: 4px;
+}
+
+.xp-analog-clock-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xp-clock-date-badge {
+  position: absolute;
+  bottom: -16px;
+  background: rgba(14, 48, 128, 0.88);
+  color: #ffffff;
+  font-family: Tahoma, sans-serif;
+  font-size: 9.5px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   2. Orange Tear-Off Calendar Widget
+   --------------------------------------------------------------------- */
+.xp-calendar-widget-root {
+  position: relative;
+  width: var(--xp-gadget-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.xp-calendar-pad {
+  position: relative;
+  width: var(--xp-gadget-width);
+  background: transparent;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.12s ease;
+  outline: none;
+}
+
+.xp-calendar-pad:hover {
+  transform: translateY(-2px);
+}
+
+.xp-calendar-pad:focus-visible {
+  outline: 2px dotted #ffcc00;
+  outline-offset: 2px;
+}
+
+/* Spiral / Comb Binding: Exactly 11 Metallic Silver Rings */
+.xp-calendar-binding {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 16px;
+  padding: 0 10px;
+  position: relative;
+  z-index: 5;
+  margin-bottom: -6px;
+  pointer-events: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.xp-calendar-ring {
+  width: 8px;
+  height: 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring-shadow {
+  position: absolute;
+  top: 1px;
+  left: -1px;
+  width: 3px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  filter: blur(1px);
+}
+
+.ring-body {
+  width: 7px;
+  height: 16px;
+  background: linear-gradient(90deg, #666666 0%, #dcdcdc 25%, #ffffff 50%, #c0c0c0 75%, #555555 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  border: 0.5px solid rgba(0, 0, 0, 0.2);
+}
+
+.ring-hole {
+  width: 7px;
+  height: 3px;
+  background: #2a0e00;
+  border-radius: 2px;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+}
+
+/* Orange Tear-Off Desk-Pad Header */
+.xp-calendar-header {
+  background: linear-gradient(180deg, #f26b1d 0%, #e25a12 35%, #c84605 100%);
+  border-radius: 6px 6px 0 0;
+  border: 1px solid #993300;
+  border-bottom: 1px solid #b03c00;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.25);
+  padding: 4px 6px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+button.xp-cal-header-nav-btn,
+.xp-cal-header-nav-btn {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+button.xp-cal-header-nav-btn:hover,
+.xp-cal-header-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+button.xp-calendar-header-title,
+.xp-calendar-header-title {
+  background: transparent !important;
+  border: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 1px 4px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--xp-font-family);
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  border-radius: 2px;
+  outline: none;
+  white-space: nowrap;
+}
+
+.xp-calendar-header-title:hover {
+  text-decoration: underline;
+}
+
+/* Desk-Pad Paper Face with Month Grid */
+.xp-calendar-paper {
+  background: linear-gradient(180deg, #fdfdfb 0%, #f7f5ed 100%);
+  border: 1px solid #c0b8ac;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05), 0 3px 6px rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.xp-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-family: var(--xp-font-family);
+  font-size: 10px;
+  font-weight: bold;
+  color: #555555;
+  padding: 2px 0 4px 0;
+  margin-bottom: 2px;
+  border-bottom: 1px solid #e0dbce;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.xp-cal-wd-col {
+  padding: 1px 0;
+}
+
+.xp-cal-wd-sun {
+  color: #b83400;
+}
+
+.xp-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+button.xp-cal-day,
+.xp-cal-day {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-family: var(--xp-font-family) !important;
+  font-size: 10.5px !important;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  box-sizing: border-box !important;
+}
+
+.xp-cal-day.out-of-month {
+  color: #b5b0a5 !important;
+  cursor: default;
+  pointer-events: none;
+}
+
+.xp-cal-day.in-month {
+  color: #222222 !important;
+  font-weight: 500;
+}
+
+.xp-cal-day.in-month:hover {
+  background: #e0ecff !important;
+  border-color: #7f9db9 !important;
+}
+
+.xp-cal-day.today {
+  background: #e65c00 !important;
+  color: #ffffff !important;
+  font-weight: bold !important;
+  border-radius: 2px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+.xp-cal-day.selected:not(.today) {
+  background: #316ac5 !important;
+  color: #ffffff !important;
+  font-weight: bold !important;
+  border-radius: 2px !important;
+}
+
+.xp-cal-day .cal-note-dot {
+  position: absolute;
+  bottom: 1.5px;
+  width: 3.5px;
+  height: 3.5px;
+  background: #ffcc00;
+  border-radius: 50%;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.xp-cal-footer-note {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #e4dfd4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+}
+
+.xp-cal-note-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbe8;
+  border: 1px solid #e8deb0;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-size: 9.5px;
+  color: #5a4b12;
+}
+
+.xp-cal-note-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 175px;
+}
+
+.xp-cal-note-icon-btn {
+  background: none;
+  border: none;
+  color: #990000;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.xp-cal-add-note-btn {
+  background: transparent;
+  border: 1px dashed #c0b8ac;
+  border-radius: 3px;
+  color: #777777;
+  font-family: var(--xp-font-family);
+  font-size: 9.5px;
+  padding: 2px 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.xp-cal-add-note-btn:hover {
+  background: #f0ece0;
+  color: #333333;
+}
+
+.xp-cal-inline-note-form {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.xp-cal-inline-input {
+  flex: 1;
+  font-family: var(--xp-font-family);
+  font-size: 10px;
+  padding: 2px 4px;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  outline: none;
+}
+
+.xp-cal-inline-save {
+  background: #ece9d8;
+  border: 1px solid #716f64;
+  border-radius: 2px;
+  font-family: var(--xp-font-family);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.xp-cal-inline-save:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------
+   3. Digital Photo Frame Widget
+   --------------------------------------------------------------------- */
+.xp-photo-frame-root {
+  width: var(--xp-gadget-width);
+  position: relative;
+}
+
+.xp-photo-frame-border {
+  background: linear-gradient(135deg, #dcd9d0 0%, #f4f2ee 25%, #c8c5bc 75%, #a8a49c 100%);
+  border: 2px solid #5a574f;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-photo-frame-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.xp-photo-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.xp-photo-tab {
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid #99958b;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 8px;
+  cursor: pointer;
+  color: #333333;
+}
+
+.xp-photo-tab.active {
+  background: #316ac5;
+  color: #ffffff;
+  border-color: #1a428a;
+}
+
+.xp-photo-counter {
+  font-size: 10px;
+  color: #555555;
+  font-weight: bold;
+}
+
+.xp-photo-matte {
+  background: #111316;
+  border: 1px solid #44423c;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+  border-radius: 3px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.xp-photo-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.xp-photo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.xp-photo-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #a0c4ff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  font-size: 8.5px;
+  font-weight: bold;
+  padding: 1px 4px;
+}
+
+.xp-photo-empty-state {
+  padding: 12px;
+  color: #cccccc;
+  text-align: center;
+  font-size: 10.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.xp-photo-empty-state .empty-icon {
+  font-size: 20px;
+}
+
+.xp-photo-empty-state strong {
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.xp-photo-empty-state code {
+  background: #222222;
+  color: #ffaa33;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 9.5px;
+}
+
+.xp-photo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  padding: 4px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.xp-photo-caption-col {
+  display: flex;
+  flex-direction: column;
+  max-width: 145px;
+}
+
+.xp-photo-title {
+  font-size: 10.5px;
+  font-weight: bold;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-photo-cat {
+  font-size: 9px;
+  color: #555555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-photo-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.xp-photo-btn {
+  background: #ece9d8;
+  border: 1px solid #716f64;
+  border-radius: 2px;
+  font-size: 9px;
+  padding: 2px 6px;
+  cursor: pointer;
+  color: #222222;
+}
+.xp-photo-btn:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+/* Lightbox Modal */
+.xp-photo-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(3px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.xp-lightbox-card {
+  background: #ece9d8;
+  border: 2px solid #0050ee;
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.xp-lightbox-titlebar {
+  background: linear-gradient(180deg, #0058e6 0%, #0036b5 100%);
+  color: #ffffff;
+  padding: 4px 8px;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.xp-lightbox-close {
+  background: #d82000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size: 10px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+.xp-lightbox-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  overflow: auto;
+}
+
+.xp-lightbox-img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.xp-lightbox-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #333333;
+  text-align: center;
+  max-width: 600px;
+}
+
+/* ---------------------------------------------------------------------
+   4. Yellow Sticky Notes Widget
+   --------------------------------------------------------------------- */
+.xp-sticky-widget-root {
+  width: var(--xp-gadget-width);
+  position: relative;
+}
+
+.xp-sticky-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px 4px 4px;
+}
+
+.xp-sticky-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.xp-sticky-add-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: bold;
+  padding: 2px 6px;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+.xp-sticky-add-btn:hover {
+  background: #ffcc00;
+  color: #000000;
+  text-shadow: none;
+}
+
+.xp-sticky-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xp-sticky-card {
+  border-radius: 2px 2px 6px 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  padding: 4px 6px 8px 6px;
+  transition: all 0.12s ease;
+}
+
+.xp-sticky-card.yellow {
+  background: linear-gradient(180deg, #ffff99 0%, #fffa80 8%, #fff060 100%);
+  border: 1px solid #e0d040;
+}
+
+.xp-sticky-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 18px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.15);
+  margin-bottom: 4px;
+}
+
+.xp-sticky-pin {
+  font-size: 11px;
+}
+
+.xp-sticky-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.xp-sticky-action-btn {
+  background: transparent;
+  border: none;
+  font-size: 9px;
+  cursor: pointer;
+  color: #555544;
+  padding: 0 2px;
+}
+.xp-sticky-action-btn:hover {
+  color: #000000;
+}
+
+.xp-sticky-action-btn.delete-btn:hover {
+  color: #cc0000;
+}
+
+.xp-sticky-textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  font-family: 'Comic Sans MS', Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  color: #111111;
+  outline: none;
+  line-height: 1.35;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------
+   5. Robotics Project Spotlight Widget
+   --------------------------------------------------------------------- */
+.xp-spotlight-root {
+  width: var(--xp-gadget-width);
+  position: relative;
+}
+
+.xp-spotlight-card {
+  background: linear-gradient(180deg, #f4f6fa 0%, #e2e8f4 100%);
+  border: 1px solid #7188b8;
+  border-radius: 5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #b8c8e8;
+  padding-bottom: 4px;
+}
+
+.xp-spotlight-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 160px;
+}
+
+.xp-spotlight-icon {
+  font-size: 14px;
+}
+
+.xp-spotlight-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #0b3482;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-spotlight-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.xp-spotlight-nav-btn {
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  font-size: 8.5px;
+  cursor: pointer;
+  padding: 1px 4px;
+}
+.xp-spotlight-nav-btn:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+.xp-spotlight-counter {
+  font-size: 9px;
+  color: #666666;
+}
+
+.xp-spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xp-spotlight-badge {
+  background: #2566c7;
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.xp-spotlight-summary {
+  font-size: 10px;
+  color: #222222;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.xp-spotlight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.xp-spotlight-tag {
+  background: #ffffff;
+  border: 1px solid #c0d0ee;
+  border-radius: 2px;
+  font-size: 8.5px;
+  color: #335588;
+  padding: 1px 4px;
+}
+
+.xp-spotlight-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.xp-spotlight-btn {
+  background: linear-gradient(180deg, #388e3c 0%, #2e7d32 100%);
+  color: #ffffff;
+  border: 1px solid #1b5e20;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: bold;
+  padding: 3px 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.xp-spotlight-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------------------------------------------------------------------
+   6. Gadget Settings Footer Tool
+   --------------------------------------------------------------------- */
+.xp-gadget-footer-tools {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.xp-gadget-settings-pill {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: Tahoma, sans-serif;
+  font-size: 9.5px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.xp-gadget-settings-pill:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------
+   7. Gadget Manager Modal Dialog
+   --------------------------------------------------------------------- */
+.xp-widget-mgr-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: auto;
+}
+
+.xp-widget-mgr-window {
+  width: 360px;
+  max-width: 95vw;
+}
+
+.xp-widget-mgr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.xp-widget-mgr-intro {
+  font-size: 11px;
+  color: #222222;
+  margin: 0;
+}
+
+.xp-widget-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  padding: 8px;
+}
+
+.xp-widget-toggle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.xp-widget-toggle-item input {
+  margin-top: 2px;
+}
+
+.toggle-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+}
+
+.toggle-label strong {
+  color: #0b3482;
+}
+
+.toggle-label small {
+  font-size: 9.5px;
+  color: #666666;
+}
+
+.xp-widget-mgr-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.xp-btn-default {
+  background: #ece9d8;
+  border: 1px solid #716f64;
+  border-radius: 3px;
+  padding: 4px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.xp-btn-default:hover {
+  background: #dfdbcc;
+}
+
+.xp-btn-primary {
+  background: #ece9d8;
+  border: 2px solid #0050ee;
+  border-radius: 3px;
+  padding: 4px 16px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.xp-btn-primary:hover {
+  background: #dfdbcc;
+}
+
+.xp-gadget-more-btn-inline {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #555544;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.xp-gadget-more-btn-inline:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+/* ---------------------------------------------------------------------
+   Windows XP Gadget Context Menu
+   --------------------------------------------------------------------- */
+.xp-gadget-context-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 175px;
+  max-width: 260px;
+  background: #ffffff;
+  border: 1px solid #716f64;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  color: #000000;
+  padding: 2px 0;
+  box-sizing: border-box;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.xp-gadget-menu-header {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-xs);
+  font-weight: bold;
+  color: #555555;
+  padding: 3px 10px 3px 24px;
+  background: #ece9d8;
+  border-bottom: 1px solid #d4d0c8;
+  margin-bottom: 2px;
+}
+
+.xp-gadget-menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.xp-gadget-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0 !important;
+  min-height: 20px !important;
+  padding: 2px 14px 2px 4px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  font-family: var(--xp-font-family) !important;
+  font-size: var(--xp-font-size-small) !important;
+  color: #000000;
+  outline: none;
+}
+
+.xp-gadget-menu-item:hover,
+.xp-gadget-menu-item.active {
+  background-color: #316ac5 !important;
+  color: #ffffff !important;
+}
+
+.xp-gadget-menu-gutter {
+  width: 18px;
+  text-align: center;
+  font-family: var(--xp-font-family);
+  font-size: 11px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.xp-gadget-menu-item:hover .xp-gadget-menu-gutter,
+.xp-gadget-menu-item.active .xp-gadget-menu-gutter {
+  color: #ffffff;
+}
+
+.xp-gadget-menu-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.xp-gadget-menu-separator {
+  height: 1px;
+  background-color: #aca899;
+  border-bottom: 1px solid #ffffff;
+  margin: 3px 1px;
+}
+
+.xp-gadget-menu-item.danger:hover,
+.xp-gadget-menu-item.danger.active {
+  background-color: #316ac5 !important;
+  color: #ffffff !important;
+}
+
+/* =====================================================================
+   Responsive Adjustments across Viewports
+   ===================================================================== */
+@media (max-width: 1024px) {
+  .xp-desktop-widgets-column {
+    width: 220px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .xp-mobile-gadget-bar {
+    display: block;
+  }
+
+  .xp-desktop-widgets-column {
+    display: none;
+    top: 40px;
+    right: 12px;
+    width: 240px;
+    background: rgba(0, 20, 70, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .xp-desktop-widgets-column.mobile-open {
+    display: flex;
+  }
+}

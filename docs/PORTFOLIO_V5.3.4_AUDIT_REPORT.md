@@ -96,7 +96,7 @@ The status distribution in `docs/PORTFOLIO_CLAIMS_REGISTER.md` was programmatica
 | `DATASHEET_SPECIFICATION` | 3 | Manufacturer published specifications (A1M8-R4, A1M8-R5, ESP32) |
 | `USER_CONFIRMED_NOT_INDEPENDENTLY_VERIFIED` | 1 | Author-asserted project submission without public third-party receipt (`CLM-TILL-01`) |
 | `ILLUSTRATIVE` | 1 | Conceptual / interactive UI schematic (`CLM-UI-01`) |
-| `UNVERIFIED` | 1 | Hardware revision unconfirmed from code (`CLM-AMR-01`) |
+| `UNVERIFIED` | 1 | Hardware revision unconfirmed from code (`CLM-2WD-01`) |
 | `REMOVED` | 6 | Historical unevidenced claims permanently purged from public pages |
 | **Total Registered Entries** | **34** | **100% Accounted For** |
 

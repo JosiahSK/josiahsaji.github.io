@@ -1,0 +1,139 @@
+/**
+ * Windows XP Luna — Windows Picture and Fax Viewer Styling
+ */
+
+.xp-image-viewer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #0c1017;
+  user-select: none;
+  overflow: hidden;
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+}
+
+.xp-iv-header {
+  height: 28px;
+  background: linear-gradient(180deg, #ece9d8 0%, #dcd7c8 100%);
+  border-bottom: 1px solid #999999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #333333;
+}
+
+.xp-iv-title {
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xp-iv-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  position: relative;
+  background: radial-gradient(circle at center, #232832 0%, #0c1017 100%);
+}
+
+.xp-iv-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease-out;
+}
+
+.xp-iv-img {
+  max-width: 90%;
+  max-height: 80%;
+  object-fit: contain;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+}
+
+/* Fallback SVG illustration for project diagrams */
+.xp-iv-diagram-fallback {
+  width: 480px;
+  height: 320px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+  color: #222;
+}
+
+/* Bottom Toolbar — Authentic Windows Picture and Fax Viewer Pill */
+.xp-iv-toolbar-container {
+  height: 48px;
+  background: linear-gradient(180deg, #ece9d8 0%, #dcd7c8 100%);
+  border-top: 1px solid #999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.xp-iv-toolbar-pill {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 4px;
+  padding: 2px 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.xp-iv-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #333333;
+  padding: 0;
+  transition: all 0.1s ease;
+}
+
+.xp-iv-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e5f1fb 0%, #cce2fd 100%);
+  border-color: #316ac5;
+}
+
+.xp-iv-btn:active:not(:disabled) {
+  background: #cce2fd;
+  border-color: #1a4f9c;
+}
+
+.xp-iv-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.xp-iv-separator {
+  width: 1px;
+  height: 18px;
+  background: #b0cbe8;
+  margin: 0 2px;
+}
+
+.xp-iv-caption {
+  font-size: 11px;
+  color: #555555;
+  margin-left: 12px;
+}

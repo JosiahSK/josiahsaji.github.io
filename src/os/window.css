@@ -1,0 +1,130 @@
+/* Layout rules only. Load XP.css separately; XP.css is global, not CSS-Module scoped. */
+.desktop {
+  position: absolute;
+  inset: 0 0 40px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.window-shell {
+  position: absolute;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: visible;
+  touch-action: none;
+  box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+.window-title-glyph {
+  margin-right: 6px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.window-shell[hidden] {
+  display: none !important;
+}
+
+.window-shell > .title-bar {
+  flex: 0 0 auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  font-family: var(--xp-font-titlebar);
+  font-size: var(--xp-font-size-medium);
+  font-weight: bold;
+}
+
+.window-shell .title-bar-text {
+  font-family: var(--xp-font-titlebar);
+  font-size: var(--xp-font-size-medium);
+  font-weight: bold;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+}
+
+.window-shell > .title-bar:active {
+  cursor: grabbing;
+}
+
+.window-shell > .window-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  touch-action: pan-x pan-y;
+}
+
+.window-resize-handle {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+
+.resize-n,
+.resize-s {
+  right: 7px;
+  left: 7px;
+  height: 7px;
+  cursor: ns-resize;
+}
+
+.resize-n { top: -3px; }
+.resize-s { bottom: -3px; }
+
+.resize-e,
+.resize-w {
+  top: 7px;
+  bottom: 7px;
+  width: 7px;
+  cursor: ew-resize;
+}
+
+.resize-e { right: -3px; }
+.resize-w { left: -3px; }
+
+.resize-ne,
+.resize-nw,
+.resize-se,
+.resize-sw {
+  width: 12px;
+  height: 12px;
+}
+
+.resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.resize-nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.resize-se { right: -4px; bottom: -4px; cursor: nwse-resize; }
+.resize-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+
+.window-shell:focus-visible,
+.window-shell button:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .desktop {
+    inset: 0 0 40px;
+  }
+
+  .window-shell {
+    max-width: 100%;
+    border-radius: 0;
+    touch-action: auto;
+  }
+
+  .window-shell > .title-bar {
+    cursor: default;
+    touch-action: auto;
+  }
+
+  .window-resize-handle {
+    display: none;
+  }
+}

@@ -1,0 +1,116 @@
+/**
+ * Windows XP Professional Luna Design System
+ * Centralized Typography, Geometry, and Icon Tokens
+ */
+
+:root {
+  /* Windows XP System Typefaces */
+  --xp-font-family: Tahoma, Geneva, sans-serif;
+  --xp-font-titlebar: 'Trebuchet MS', Tahoma, sans-serif;
+  --xp-font-heading: 'Franklin Gothic Medium', Tahoma, sans-serif;
+  --xp-font-mono: 'Lucida Console', Consolas, Monaco, monospace;
+
+  /* Windows XP Point-Based Type Scale (96 DPI Standard Reference)
+   * 7pt  ≈ 9.33 CSS px
+   * 8pt  ≈ 10.67 CSS px
+   * 9pt  = 12.00 CSS px
+   * 10pt ≈ 13.33 CSS px
+   * 11pt ≈ 14.67 CSS px
+   * 14pt ≈ 18.67 CSS px
+   */
+  --xp-font-size-xs: 7pt;
+  --xp-font-size-small: 8pt;
+  --xp-font-size-normal: 9pt;
+  --xp-font-size-medium: 10pt;
+  --xp-font-size-large: 11pt;
+  --xp-font-size-title: 14pt;
+
+  /* Windows XP Standard Icon Dimensions */
+  --xp-icon-size-small: 16px;
+  --xp-icon-size-medium: 24px;
+  --xp-icon-size-desktop: 32px;
+  --xp-icon-size-large: 48px;
+
+  /* Windows XP Luna Classic Palette */
+  --xp-blue-taskbar: #2456db;
+  --xp-blue-selection: #316ac5;
+  --xp-blue-selection-desktop: rgba(10, 36, 106, 0.75);
+  --xp-blue-header: #1852c7;
+  --xp-blue-window-border: #0055ea;
+  --xp-silver-face: #ece9d8;
+  --xp-silver-light: #ffffff;
+  --xp-silver-shadow: #aca899;
+  --xp-silver-dark: #716f64;
+  --xp-menu-bg: #ffffff;
+  --xp-menu-border: #716f64;
+  --xp-menu-sidebar-bg: #d3e5fa;
+  --xp-text-main: #000000;
+  --xp-text-light: #ffffff;
+  --xp-text-muted: #666666;
+  --xp-text-disabled: #888888;
+}
+
+/* Universal Base Rule for XP Shell Components */
+.xp-shell,
+.xp-window,
+.xp-start-menu,
+.xp-context-menu,
+.xp-gadget,
+.shell-workspace,
+.shell-taskbar,
+.shell-start-menu,
+.desktop-context-menu,
+.xp-gadget-context-menu,
+.xp-paint-root {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utility Classes */
+.xp-text-small {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  font-weight: 400;
+}
+
+.xp-text-normal {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-normal);
+  font-weight: 400;
+}
+
+.xp-text-bold {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  font-weight: 700;
+}
+
+.xp-titlebar-text {
+  font-family: var(--xp-font-titlebar);
+  font-size: var(--xp-font-size-medium);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.2px;
+}
+
+.xp-menu-item-text {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  font-weight: 400;
+  color: var(--xp-text-main);
+  line-height: 1.2;
+}
+
+.xp-desktop-label {
+  font-family: var(--xp-font-family);
+  font-size: var(--xp-font-size-small);
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px #000000, 0 0 2px #000000;
+  text-align: center;
+  line-height: 1.25;
+}

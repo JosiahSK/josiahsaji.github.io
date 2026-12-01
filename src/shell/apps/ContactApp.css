@@ -1,0 +1,242 @@
+/* Contact App Outlook Express Address Book Styling */
+.contact-app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #ece9d8;
+  font-family: var(--xp-font-family);
+  padding: 10px;
+  gap: 10px;
+  color: #000000;
+  font-size: var(--xp-font-size-small);
+}
+
+.contact-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+.contact-avatar-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #316ac5;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #ffffff;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.contact-identity {
+  flex: 1;
+}
+
+.contact-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #0b3888;
+}
+
+.contact-role {
+  margin: 2px 0 4px;
+  font-size: 11px;
+  color: #444444;
+}
+
+.contact-meta-row {
+  display: flex;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #666666;
+}
+
+.xp-contact-groupbox {
+  border: 1px solid #d0d0bf;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 0;
+  background-color: #ffffff;
+}
+
+.xp-contact-groupbox legend {
+  font-weight: bold;
+  color: #0b3888;
+  padding: 0 4px;
+}
+
+.channels-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  background-color: #f7f6f0;
+  border: 1px solid #e0dfd5;
+  border-radius: 3px;
+}
+
+.channel-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.channel-info {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.channel-label {
+  color: #555555;
+  font-size: 10.5px;
+}
+
+.channel-value {
+  color: #103878;
+  font-size: 11px;
+}
+
+.channel-action-btn {
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 10.5px;
+  color: #000000;
+  text-decoration: none;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 86%, #d4d0c8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.channel-action-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e3e0cc 86%, #c8c4bc 100%);
+  border-color: #316ac5;
+}
+
+.channel-action-btn:active {
+  background: #d4d0c8;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.form-row label {
+  font-weight: bold;
+  color: #333333;
+}
+
+.xp-input {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.xp-input:focus {
+  border-color: #316ac5;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.xp-textarea {
+  flex: 1;
+  min-height: 70px;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  background-color: #ffffff;
+  resize: none;
+  outline: none;
+}
+
+.xp-textarea:focus {
+  border-color: #316ac5;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.xp-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 14px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 86%, #d4d0c8 100%);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.xp-send-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e3e0cc 86%, #c8c4bc 100%);
+  border-color: #316ac5;
+}
+
+.xp-send-btn:active {
+  background: #d4d0c8;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.message-sent-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  height: 100%;
+}
+
+.sent-icon {
+  font-size: 32px;
+}
+
+.message-sent-banner strong {
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+.message-sent-banner p {
+  margin: 0;
+  color: #555555;
+  max-width: 380px;
+}

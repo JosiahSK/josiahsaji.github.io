@@ -1,0 +1,206 @@
+/**
+ * Windows XP Luna — Authentic Explorer Toolbar Styling
+ * Shared across Recycle Bin, My Computer, and other Explorer shell windows.
+ */
+
+.xp-explorer-toolbar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #f7f6f0 0%, #ece9d8 100%);
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #d4d0c8;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 4px;
+  gap: 2px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  user-select: none;
+  position: relative;
+}
+
+/* Grip handle at the far left */
+.xp-toolbar-grip {
+  width: 3px;
+  height: 22px;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #aca899;
+  margin: 0 4px 0 2px;
+  flex-shrink: 0;
+}
+
+/* Logical Groups */
+.xp-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Separator between groups */
+.xp-toolbar-separator,
+.xp-explorer-toolbar .xp-tool-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #c0c0c0;
+  border-right: 1px solid #ffffff;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Toolbar Buttons */
+.xp-toolbar-btn,
+.xp-explorer-toolbar .xp-tool-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 6px !important;
+  margin: 0 !important;
+  gap: 4px;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif !important;
+  font-size: 11px !important;
+  color: #000000 !important;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+/* Button Hover State */
+.xp-toolbar-btn:hover:not(:disabled):not(.disabled),
+.xp-explorer-toolbar .xp-tool-btn:hover:not(:disabled):not(.disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #d8e5f8 100%) !important;
+  border: 1px solid #316ac5 !important;
+  box-shadow: 0 1px 2px rgba(49, 106, 197, 0.2) !important;
+}
+
+/* Button Active / Pressed State */
+.xp-toolbar-btn:active:not(:disabled):not(.disabled),
+.xp-toolbar-btn.active,
+.xp-explorer-toolbar .xp-tool-btn:active:not(:disabled):not(.disabled),
+.xp-explorer-toolbar .xp-tool-btn.active {
+  background: #c1d2ee !important;
+  border: 1px solid #316ac5 !important;
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Button Disabled State */
+.xp-toolbar-btn:disabled,
+.xp-toolbar-btn.disabled,
+.xp-explorer-toolbar .xp-tool-btn:disabled,
+.xp-explorer-toolbar .xp-tool-btn.disabled {
+  opacity: 0.45 !important;
+  cursor: default !important;
+  pointer-events: none;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Navigation Circular Icons */
+.xp-toolbar-circle-back {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7ee680 0%, #2ea032 65%, #156218 100%);
+  border: 1px solid #0e5210;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.xp-toolbar-circle-back.disabled {
+  background: radial-gradient(circle at 35% 35%, #e8e8e8 0%, #c4c4c4 70%, #9e9e9e 100%);
+  border-color: #888888;
+  box-shadow: none;
+  color: #707070;
+}
+
+.xp-toolbar-circle-forward {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7ee680 0%, #2ea032 65%, #156218 100%);
+  border: 1px solid #0e5210;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.xp-toolbar-circle-forward.disabled {
+  background: radial-gradient(circle at 35% 35%, #e8e8e8 0%, #c4c4c4 70%, #9e9e9e 100%);
+  border-color: #888888;
+  box-shadow: none;
+  color: #707070;
+}
+
+/* Dropdown Arrow */
+.xp-toolbar-dropdown-arrow {
+  font-size: 8px;
+  color: #444444;
+  margin-left: 2px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Views Menu Container */
+.xp-toolbar-views-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.xp-toolbar-views-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #0055ea;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35);
+  padding: 2px 0;
+  min-width: 110px;
+  z-index: 250;
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+}
+
+.xp-toolbar-views-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 6px;
+  cursor: pointer;
+  color: #000000;
+}
+
+.xp-toolbar-views-menu-item:hover {
+  background-color: #316ac5;
+  color: #ffffff;
+}
+
+.xp-toolbar-views-bullet {
+  width: 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+}

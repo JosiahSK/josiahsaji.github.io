@@ -1,0 +1,200 @@
+/* Resume App WordPad Styling */
+.resume-app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #d4d0c8;
+  font-family: var(--xp-font-family);
+  color: #000000;
+  font-size: var(--xp-font-size-small);
+}
+
+.resume-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background-color: #ece9d8;
+  border-bottom: 1px solid #7f9db9;
+  box-shadow: inset 0 1px 0 #ffffff;
+  flex-shrink: 0;
+}
+
+.resume-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  color: #000000;
+  text-decoration: none;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 86%, #d4d0c8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.resume-tool-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e3e0cc 86%, #c8c4bc 100%);
+  border-color: #316ac5;
+}
+
+.resume-tool-btn:active {
+  background: #d4d0c8;
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.resume-tool-separator {
+  width: 1px;
+  height: 18px;
+  background-color: #9c9a91;
+  border-right: 1px solid #ffffff;
+  margin: 0 4px;
+}
+
+.resume-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.filter-label {
+  font-size: 11px;
+  color: #444444;
+}
+
+.resume-filter-btn {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: inherit;
+  background: #f0ede0;
+  border: 1px solid #9c9a91;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.resume-filter-btn.active {
+  background: #316ac5;
+  color: #ffffff;
+  border-color: #173f82;
+  font-weight: bold;
+}
+
+.resume-document-workspace {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background-color: #7f9db9;
+  display: flex;
+  justify-content: center;
+}
+
+.resume-sheet {
+  width: 100%;
+  max-width: 680px;
+  background-color: #ffffff;
+  padding: 24px 32px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+  border: 1px solid #335577;
+  box-sizing: border-box;
+  color: #1a1a1a;
+  line-height: 1.45;
+}
+
+.resume-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.resume-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #0b3888;
+}
+
+.resume-title {
+  margin: 4px 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #444444;
+}
+
+.resume-meta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #666666;
+}
+
+.resume-divider {
+  border: none;
+  border-top: 2px solid #0b3888;
+  margin: 12px 0 16px;
+}
+
+.resume-section {
+  margin-bottom: 16px;
+}
+
+.resume-section-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0b3888;
+  border-bottom: 1px solid #c0d0e6;
+  padding-bottom: 3px;
+  margin: 0 0 8px;
+}
+
+.resume-paragraph {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.skill-category strong {
+  color: #222222;
+  margin-right: 4px;
+}
+
+.resume-entry {
+  margin-bottom: 10px;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.entry-header strong {
+  color: #103878;
+}
+
+.entry-tag,
+.entry-date {
+  font-size: 10.5px;
+  color: #666666;
+  font-style: italic;
+}
+
+.entry-desc {
+  margin: 0;
+  font-size: 11px;
+  color: #333333;
+}
