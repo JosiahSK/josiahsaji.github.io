@@ -257,9 +257,9 @@ describe('ProjectsApp Component & Architectural Contracts', () => {
     expect(detail?.textContent).toContain('4c61e1db1d8b972105a25da21d83b4cf61699147');
     expect(detail?.textContent).toContain('Repository details temporarily unavailable');
 
-    // 4 diagrams in gallery
+    // 11 diagrams and CAD visuals in gallery
     const figures = detail?.querySelectorAll('.project-figure');
-    expect(figures).toHaveLength(4);
+    expect(figures).toHaveLength(11);
 
     // No microsecond IK claims
     const fullText = detail?.textContent ?? '';

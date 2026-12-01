@@ -42,9 +42,9 @@ const ProjectCardThumbnail: React.FC<ThumbnailProps> = ({ thumbnail, title, onSe
       aria-label={`View ${title} preview thumbnail`}
     >
       {hasFailed ? (
-        <div className="project-card-thumbnail-placeholder" title={`Awaiting photograph: ${thumbnail.alt}`}>
-          <XpAppIcon id="camera" size={24} />
-          <span className="placeholder-view-type">{thumbnail.viewType || 'Photograph'}</span>
+        <div className="project-card-thumbnail-placeholder" title={`Unavailable visual: ${thumbnail.alt}`}>
+          <XpAppIcon id="image-viewer" size={24} />
+          <span className="placeholder-view-type">{thumbnail.viewType || 'Visual'}</span>
           <span className="placeholder-file-hint">{thumbnail.publicPath.split('/').pop()}</span>
         </div>
       ) : (
@@ -52,7 +52,7 @@ const ProjectCardThumbnail: React.FC<ThumbnailProps> = ({ thumbnail, title, onSe
           <img
             src={src}
             alt={thumbnail.alt}
-            className="project-card-thumbnail-img"
+            className={`project-card-thumbnail-img${thumbnail.isTechnicalVisual ? ' project-card-thumbnail-img--contain' : ''}`}
             loading="lazy"
             onError={handleError}
           />
@@ -64,6 +64,40 @@ const ProjectCardThumbnail: React.FC<ThumbnailProps> = ({ thumbnail, title, onSe
     </div>
   );
 };
+
+interface NeutralPreviewProps {
+  title: string;
+  hasSchematic: boolean;
+  onSelect: () => void;
+}
+
+const ProjectCardNeutralPreview: React.FC<NeutralPreviewProps> = ({
+  title,
+  hasSchematic,
+  onSelect,
+}) => (
+  <div
+    className="project-card-thumbnail-container project-card-thumbnail-neutral"
+    onClick={onSelect}
+    role="button"
+    tabIndex={0}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onSelect();
+      }
+    }}
+    aria-label={`Open ${title} architecture and specifications`}
+  >
+    <div className="project-card-thumbnail-placeholder">
+      <XpAppIcon id={hasSchematic ? 'image-viewer' : 'projects'} size={24} />
+      <span className="placeholder-view-type">
+        {hasSchematic ? 'Interactive System Schematic' : 'Engineering Specifications'}
+      </span>
+      <span className="placeholder-file-hint">Architecture &amp; Evidence Dossier</span>
+    </div>
+  </div>
+);
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
   const category = getProjectCategory(project.slug);
@@ -80,10 +114,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
       data-slug={project.slug}
       aria-label={`Project: ${project.title}`}
     >
-      {thumbnail && (
+      {thumbnail ? (
         <ProjectCardThumbnail
           thumbnail={thumbnail}
           title={project.title}
+          onSelect={() => onSelect(project.slug)}
+        />
+      ) : (
+        <ProjectCardNeutralPreview
+          title={project.title}
+          hasSchematic={Boolean(project.schematic)}
           onSelect={() => onSelect(project.slug)}
         />
       )}

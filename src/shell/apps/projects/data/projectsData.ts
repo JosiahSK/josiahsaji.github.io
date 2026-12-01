@@ -390,44 +390,149 @@ const quadrupedRecord: ProjectRecord = {
         verificationState: 'verified-in-code',
       },
     },
+    {
+      publicPath: 'images/projects/quadruped-robot/chassis-top.jpg',
+      alt: 'Annotated 3D CAD assembly of the quadruped main body labeling body_bridge_1, pcb_holder, body_frame_1, body_frame_2, joint_ab_holder, and leg mounts',
+      width: 1496,
+      height: 1044,
+      caption: 'CAD assembly diagram: Labeled quadruped body frame, PCB mount, and hip abduction holder geometry.',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-BODY',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/body_ass_1.jpg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/leg-cad-assembly.jpg',
+      alt: 'Annotated 3D CAD subassembly of a single 3-DOF quadruped leg labeling servo_1, servo_2, servo_3, hip holders, leg_link_1, leg_1, leg_2, and leg_tip',
+      width: 1520,
+      height: 992,
+      caption: 'CAD subassembly diagram: Exploded 3-DOF leg servo mounting and two-link actuation geometry.',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-LEG',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/leg_ass_1.jpg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/full-cad-render.jpg',
+      alt: 'Isometric 3D CAD assembly render of the full 12-DOF quadruped chassis and four articulated legs',
+      width: 1070,
+      height: 748,
+      caption: 'CAD assembly render: Complete 12-DOF quadruped robot mechanical design prior to fabrication.',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-FULL',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/quad_servo_cad.jpg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/joint-range-abduction.jpeg',
+      alt: 'CAD front-view mechanical deflection limit diagram for ab_joint showing +27 degrees and -33 degrees range',
+      width: 1920,
+      height: 1080,
+      caption: 'Mechanical CAD limit study: Hip abduction/adduction (ab_joint) angular clearance (+27 deg to -33 deg).',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-AB',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/m_range_ab.jpeg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/joint-range-hip.jpeg',
+      alt: 'CAD side-view mechanical sweep diagram for hip_joint showing -90 degrees to +12 degrees angular travel',
+      width: 1920,
+      height: 1080,
+      caption: 'Mechanical CAD limit study: Hip pitch (hip_joint) rotational travel (-90 deg to +12 deg).',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-HIP',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/m_range_hip.jpeg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/joint-range-knee.jpeg',
+      alt: 'CAD side-view mechanical flexion limit diagram for knee_joint showing -145 degrees to -42 degrees travel',
+      width: 1919,
+      height: 824,
+      caption: 'Mechanical CAD limit study: Knee pitch (knee_joint) flexion range (-145 deg to -42 deg).',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-CAD-KNEE',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/m_range_knee.jpeg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/system-block-diagram.jpg',
+      alt: 'Hardware electrical block diagram linking IMU, controller, 12 servos, and power subsystem',
+      width: 930,
+      height: 448,
+      caption: 'Hardware block diagram: Power subsystem, IMU feedback, central controller, and 12 servo actuators.',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'QUAD-HW-BLK',
+        repoId: 'quadruped',
+        commitHash: QUAD_COMMIT,
+        filePath: 'assets/projects/quadruped-robot/images/System Block Diagram update.jpg',
+        verificationState: 'documented-in-repo',
+      },
+    },
   ],
 
   photos: [
     {
-      publicPath: 'images/projects/quadruped-robot/sim.gif',
-      alt: 'Gazebo simulation animation: Trotting gait cycle and balance recovery',
-      caption: 'Dynamic trotting gait cycle and balance recovery in Gazebo simulation.',
-      viewType: 'Simulation Animation',
-    },
-    {
       publicPath: 'images/projects/quadruped-robot/overview.jpg',
-      alt: 'ROS 2 quadruped robot locomotion prototype assembly',
-      caption: 'Full quadruped robot physical prototype showing 3-DOF leg links and central chassis',
+      alt: 'Assembled 3D-printed 12-DOF quadruped robot prototype standing upright on workbench',
+      caption: 'Full 3D-printed quadruped hardware prototype standing upright in workbench assembly view',
       viewType: 'Overview',
     },
     {
       publicPath: 'images/projects/quadruped-robot/leg-mechanism.jpg',
-      alt: 'Detailed close-up of 3-DOF leg mechanism with coaxial joint servos',
-      caption: '3-DOF leg linkage assembly illustrating co-axial hip, upper leg, and lower leg structure',
+      alt: 'Side elevation photograph of 3D-printed quadruped prototype showing leg linkage geometry and servo cables',
+      caption: 'Side view of physical quadruped build illustrating coaxial hip, upper thigh, and lower shank links',
       viewType: 'Leg Mechanism',
     },
     {
       publicPath: 'images/projects/quadruped-robot/kinematics-test.jpg',
-      alt: 'Kinematics joint position verification on test stand',
-      caption: 'Analytical inverse kinematics closed-form joint positioning verification on test fixture',
-      viewType: 'Kinematics Verification',
+      alt: '3D-printed quadruped leg and chassis subassemblies wired on workbench during integration',
+      caption: 'Benchtop subassembly view showing quadruped body frame, attached legs, and servo harness wiring',
+      viewType: 'Bench Assembly',
     },
     {
       publicPath: 'images/projects/quadruped-robot/gait-execution.jpg',
-      alt: 'Quadruped walking gait cycle in locomotion test',
-      caption: 'Trot and crawl gait cycle progression during locomotion stability testing',
-      viewType: 'Gait Execution',
+      alt: 'Assembled quadruped robot prototype in static resting stance next to bench servo power supply',
+      caption: 'Assembled quadruped prototype positioned in static resting stance on bench beside external power supply (not dynamic gait footage)',
+      viewType: 'Resting Stance',
     },
     {
-      publicPath: 'images/projects/quadruped-robot/chassis-top.jpg',
-      alt: 'Top view of quadruped chassis compartment',
-      caption: 'Upper body chassis frame showing controller compartment and battery placement',
-      viewType: 'Chassis & Electronics',
+      publicPath: 'images/projects/quadruped-robot/top-down-wiring.jpg',
+      alt: 'Overhead photograph of 3D-printed quadruped chassis showing central controller PCB and routed servo cables',
+      caption: 'Top-down hardware view showing central controller PCB mounted inside chassis with 12-servo wire harness',
+      viewType: 'Wiring & Electronics',
+    },
+    {
+      publicPath: 'images/projects/quadruped-robot/sim.gif',
+      alt: 'Gazebo simulation animation: Simulated quadruped trotting gait cycle in software physics environment',
+      caption: 'Simulated trotting gait cycle captured inside Gazebo physics environment (software simulation only)',
+      viewType: 'Gazebo Simulation',
     },
   ],
 
@@ -829,10 +934,10 @@ const mobileRobotRecord: ProjectRecord = {
   images: [
     {
       publicPath: 'images/projects/ros2-mobile-robot/slam-mapping.png',
-      alt: 'RViz2 live mapping session using RPLIDAR A1 and online async SLAM',
-      width: 1280,
-      height: 720,
-      caption: 'Technical visual: RViz2 real-time 2D occupancy grid mapping and laser scan registration.',
+      alt: 'RViz2 live 2D SLAM occupancy grid mapping and LiDAR laser scan visualization',
+      width: 1024,
+      height: 1024,
+      caption: 'Technical visual (simulation): RViz2 real-time 2D occupancy grid mapping and laser scan registration.',
       classification: 'generated-illustrative-diagram',
       evidence: {
         evidenceId: '2WD-SLAM-MAP',
@@ -843,11 +948,26 @@ const mobileRobotRecord: ProjectRecord = {
       },
     },
     {
+      publicPath: 'images/projects/ros2-mobile-robot/gazebo-world.png',
+      alt: 'Gazebo Sim indoor simulation world showing differential-drive mobile robot and obstacle layout',
+      width: 1100,
+      height: 621,
+      caption: 'Technical visual (simulation): Gazebo simulated indoor environment with 2WD mobile robot model (software simulation, not physical robot photograph).',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: '2WD-GAZEBO-WORLD',
+        repoId: 'ros2-2wd',
+        commitHash: ROS2_2WD_COMMIT,
+        filePath: 'docs/images/gazebo_house_world.png',
+        verificationState: 'documented-in-repo',
+      },
+    },
+    {
       publicPath: 'images/projects/ros2-mobile-robot/map-example.png',
-      alt: 'Generated 2D occupancy grid map output with wall boundaries and free space',
-      width: 800,
-      height: 800,
-      caption: 'Technical visual: Completed 2D occupancy grid map generated via SLAM Toolbox.',
+      alt: '2D occupancy grid floorplan map showing free space, walls, and unknown cells with legend',
+      width: 1024,
+      height: 1024,
+      caption: 'Technical visual: Illustrative 2D occupancy grid floorplan showing free (254), occupied (0), and unknown (127) cells.',
       classification: 'generated-illustrative-diagram',
       evidence: {
         evidenceId: '2WD-MAP-EX',
@@ -859,10 +979,10 @@ const mobileRobotRecord: ProjectRecord = {
     },
     {
       publicPath: 'images/projects/ros2-mobile-robot/tf-tree.png',
-      alt: 'ROS 2 TF coordinate frame transform tree linking map, odom, base_footprint, and laser frames',
-      width: 1200,
-      height: 400,
-      caption: 'Technical visual: ROS 2 TF transform tree linking map, odom, base_footprint, and laser frames.',
+      alt: 'ROS 2 TF coordinate transform diagram connecting map, odom, base_link, and laser frames',
+      width: 1024,
+      height: 1024,
+      caption: 'Technical visual: ROS 2 TF transform hierarchy connecting map, odom, base_link, and laser frames.',
       classification: 'generated-illustrative-diagram',
       evidence: {
         evidenceId: '2WD-TF-TREE',
@@ -872,67 +992,9 @@ const mobileRobotRecord: ProjectRecord = {
         verificationState: 'documented-in-repo',
       },
     },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/gazebo-world.png',
-      alt: 'Gazebo simulation house world environment with obstacle layouts and indoor corridors',
-      width: 1280,
-      height: 720,
-      caption: 'Technical visual: Gazebo simulated indoor environment for SLAM and mapping benchmarking.',
-      classification: 'generated-illustrative-diagram',
-      evidence: {
-        evidenceId: '2WD-GAZEBO-WORLD',
-        repoId: 'ros2-2wd',
-        commitHash: ROS2_2WD_COMMIT,
-        filePath: 'docs/images/gazebo_house_world.png',
-        verificationState: 'documented-in-repo',
-      },
-    },
   ],
 
-  photos: [
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/overview.jpg',
-      alt: 'ROS 2 2WD differential-drive robot platform overview',
-      caption: 'Two-wheel differential drive educational mobile platform with caster wheel support',
-      viewType: 'Overview',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/front-view.jpg',
-      alt: 'Front view of differential-drive robot chassis and optical sensor mount',
-      caption: 'Front elevation showing front caster wheel, bumper profile, and sensor mounting plate',
-      viewType: 'Front view',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/chassis.jpg',
-      alt: '300 x 200 x 80 mm differential-drive chassis assembly',
-      caption: 'Chassis structural plate with 65 mm drive wheels and 0.226 m wheel separation',
-      viewType: 'Chassis',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/gazebo-simulation.jpg',
-      alt: 'Simulation capture: URDF differential-drive robot model simulated in Gazebo',
-      caption: 'Gazebo simulation environment with diff-drive plugin and simulated lidar sensor plugin (software simulation, not physical hardware)',
-      viewType: 'Gazebo simulation',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/navigation-rviz.jpg',
-      alt: 'Simulation visualization: RViz2 visualization showing robot transforms and 2D laser scan data',
-      caption: 'RViz2 interface displaying coordinate frames (TF tree), robot model, and 2D laser scan streams (visualization interface)',
-      viewType: 'Navigation and RViz',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/electronics.jpg',
-      alt: 'Electronics mounting tray showing motor drivers and compute board',
-      caption: 'Hardware layer showing motor control interfaces, logic power wiring, and compute connections',
-      viewType: 'Electronics',
-    },
-    {
-      publicPath: 'images/projects/ros2-mobile-robot/testing.jpg',
-      alt: 'Differential-drive robot operational teleoperation testing',
-      caption: 'Verification of cmd_vel velocity command subscription and wheel motor response',
-      viewType: 'Testing',
-    },
-  ],
+  photos: [],
 
   schematic: {
     caption: 'Illustrative data-flow schematic representing educational module components documented in the repository.',
@@ -1289,44 +1351,7 @@ const esp32Record: ProjectRecord = {
 
   images: [],
 
-  photos: [
-    {
-      publicPath: 'images/projects/esp32-microros-robot/overview.jpg',
-      alt: 'ESP32 micro-ROS 2WD robot platform overview',
-      caption: 'Complete ESP32-based mobile robot integrating Wi-Fi micro-ROS client',
-      viewType: 'Overview',
-    },
-    {
-      publicPath: 'images/projects/esp32-microros-robot/front-view.jpg',
-      alt: 'Front view of compact differential-drive robot base',
-      caption: 'Front perspective displaying low-profile chassis and caster support',
-      viewType: 'Front view',
-    },
-    {
-      publicPath: 'images/projects/esp32-microros-robot/chassis.jpg',
-      alt: 'Differential-drive robot chassis and drive motors',
-      caption: 'Under-chassis view showing gearmotors and differential wheel mounts',
-      viewType: 'Chassis',
-    },
-    {
-      publicPath: 'images/projects/esp32-microros-robot/microcontroller.jpg',
-      alt: 'ESP32 development board and interface wiring',
-      caption: 'ESP32 microcontroller running FreeRTOS and micro-ROS Wi-Fi transport client',
-      viewType: 'Microcontroller Board',
-    },
-    {
-      publicPath: 'images/projects/esp32-microros-robot/electronics.jpg',
-      alt: '4-pin PWM motor control wiring connected to GPIO 25, 26, 27, and 14',
-      caption: '4-pin PWM motor control circuitry connected to GPIO 25, 26 (Left) and GPIO 27, 14 (Right)',
-      viewType: 'Electronics',
-    },
-    {
-      publicPath: 'images/projects/esp32-microros-robot/testing.jpg',
-      alt: 'micro-ROS Wi-Fi ping and 500 ms software command-timeout motor cutoff test',
-      caption: 'Real-time micro-ROS agent connection and 500 ms application-level software command-timeout check commanding zero PWM to motor driver inputs',
-      viewType: 'Testing',
-    },
-  ],
+  photos: [],
 
   schematic: {
     caption: 'Illustrative data-flow schematic representing verified firmware architecture from ROS 2 velocity subscriber to GPIO PWM outputs.',
@@ -1829,7 +1854,23 @@ const tillingRobotRecord: ProjectRecord = {
     },
   ],
 
-  images: [],
+  images: [
+    {
+      publicPath: 'images/projects/tilling-robot/field-testing.jpg',
+      alt: 'Autonomous Tilling UGV Robot technical poster presenting key features, technology stack, schematic diagram, 3D model, and engineering team',
+      width: 1280,
+      height: 904,
+      caption: 'Technical project poster summarizing the Autonomous Tilling UGV subsystem overview, hardware stack, schematic, and 3D CAD renders.',
+      classification: 'generated-illustrative-diagram',
+      evidence: {
+        evidenceId: 'TILL-POSTER-01',
+        repoId: 'tilling',
+        commitHash: TILL_COMMIT,
+        filePath: 'assets/projects/tilling-robot/images/WhatsApp Image 2025-05-20 at 12.22.49_c505d585.jpg',
+        verificationState: 'documented-in-repo',
+      },
+    },
+  ],
 
   videos: [
     {
@@ -1879,33 +1920,39 @@ const tillingRobotRecord: ProjectRecord = {
   photos: [
     {
       publicPath: 'images/projects/tilling-robot/overview.jpg',
-      alt: 'Agricultural tilling robot prototype overview',
-      caption: 'Full assembly of the agricultural tilling prototype platform',
+      alt: 'Agricultural tilling UGV semi-assembled steel frame with red 2-stroke engine and front rotary blades indoors',
+      caption: 'Semi-assembled tilling UGV steel frame showing red 2-stroke tiller engine, handlebar structure, and front rotary blades',
       viewType: 'Overview',
     },
     {
       publicPath: 'images/projects/tilling-robot/tool-mechanism.jpg',
-      alt: 'Agricultural soil tilling and furrowing mechanism',
-      caption: 'Custom mechanical furrowing tool and rotary tilling attachment',
-      viewType: 'Tool Mechanism',
+      alt: 'Completed agricultural tilling UGV on outdoor soil terrain with white rear electronics enclosure and front rotary head',
+      caption: 'Assembled tilling prototype outdoors with white electronics enclosure mounted behind the 2-stroke engine and rotary blades',
+      viewType: 'Outdoor Prototype',
     },
     {
-      publicPath: 'images/projects/tilling-robot/chassis.jpg',
-      alt: 'Rugged agricultural robot chassis frame',
-      caption: 'Reinforced chassis frame engineered for high-traction agricultural terrain',
-      viewType: 'Chassis Frame',
+      publicPath: 'images/projects/tilling-robot/side-profile.jpg',
+      alt: 'Side profile of the agricultural tilling UGV prototype showing engine mount, rear driven wheels, and front cultivator head',
+      caption: 'Side elevation showing rear drive axle, handlebar frame, throttle linkage, and front tilling tines',
+      viewType: 'Side Profile',
     },
     {
       publicPath: 'images/projects/tilling-robot/power-subsystem.jpg',
-      alt: 'Heavy-duty motor drivers and power management enclosure',
-      caption: 'Power distribution stage and motor control subsystem for high-torque drives',
-      viewType: 'Electronics & Power',
+      alt: 'Top-down open view inside white electronics enclosure showing Raspberry Pi, relay module, motor driver wiring, and power distribution',
+      caption: 'Open control enclosure showing onboard Raspberry Pi, relay/driver boards, and DC power distribution wiring',
+      viewType: 'Electronics Enclosure',
     },
     {
-      publicPath: 'images/projects/tilling-robot/field-testing.jpg',
-      alt: 'Field trial and soil traversal demonstration',
-      caption: 'Field trial recorded in repository testing notes evaluating prototype soil traversal',
-      viewType: 'Field Testing',
+      publicPath: 'images/projects/tilling-robot/bench-integration.jpg',
+      alt: 'Engineering team wiring and inspecting the rear electronics enclosure on the agricultural tilling UGV indoors',
+      caption: 'Indoor lab bench integration and wiring checkout of the rear control box and drivetrain',
+      viewType: 'Bench Integration',
+    },
+    {
+      publicPath: 'images/projects/tilling-robot/chassis.jpg',
+      alt: 'Four student engineering team members standing behind the completed agricultural tilling UGV prototype indoors',
+      caption: 'Project engineering team with the completed agricultural tilling UGV hardware prototype',
+      viewType: 'Team & Prototype',
     },
   ],
 
@@ -2262,50 +2309,7 @@ const nivaRecord: ProjectRecord = {
 
   images: [],
 
-  photos: [
-    {
-      publicPath: 'images/projects/niva/overview.jpg',
-      alt: 'NIVA wearable fall detection system overview',
-      caption: 'Complete wearable prototype assembly integrating ESP32-C3, MPU6050, and alert buzzer',
-      viewType: 'Overview',
-    },
-    {
-      publicPath: 'images/projects/niva/prototype.jpg',
-      alt: 'NIVA wearable prototype enclosure and form factor',
-      caption: 'Compact form-factor wearable enclosure and mounting strap assembly',
-      viewType: 'Prototype',
-    },
-    {
-      publicPath: 'images/projects/niva/esp32-c3.jpg',
-      alt: 'ESP32-C3 RISC-V microcontroller development board',
-      caption: 'ESP32-C3 processing board handling real-time sensor sampling and fall detection logic',
-      viewType: 'Microcontroller Board',
-    },
-    {
-      publicPath: 'images/projects/niva/mpu6050.jpg',
-      alt: 'MPU6050 6-axis motion tracking sensor module',
-      caption: 'MPU6050 sensor board measuring 3-axis linear acceleration and angular velocity via I2C',
-      viewType: 'IMU Sensor',
-    },
-    {
-      publicPath: 'images/projects/niva/electronics.jpg',
-      alt: 'Wiring and power circuit for ESP32-C3 and MPU6050',
-      caption: 'Interconnect wiring, power conditioning, and buzzer interface circuit',
-      viewType: 'Electronics',
-    },
-    {
-      publicPath: 'images/projects/niva/web-interface.jpg',
-      alt: 'Web interface for real-time status and alerts',
-      caption: 'Web monitoring interface demonstrating Wi-Fi telemetry and alert state visualization',
-      viewType: 'Web Interface',
-    },
-    {
-      publicPath: 'images/projects/niva/fall-detection-test.jpg',
-      alt: 'Fall detection threshold verification on test bench',
-      caption: 'Bench verification of acceleration vector spike detection and buzzer trigger on simulated fall',
-      viewType: 'Fall Detection Test',
-    },
-  ],
+  photos: [],
 
   schematic: {
     caption: 'Illustrative data-flow schematic representing wearable sensor acquisition and alert signaling.',
@@ -2595,20 +2599,7 @@ const warehouseAmrRecord: ProjectRecord = {
   ],
 
   images: [],
-  photos: [
-    {
-      publicPath: 'images/projects/amr/overview.jpg',
-      alt: 'Warehouse Autonomous Mobile Robot architecture and simulation overview',
-      caption: 'Simulation and architectural model of the warehouse autonomous mobile robot platform',
-      viewType: 'Overview',
-    },
-    {
-      publicPath: 'images/projects/amr/simulation.jpg',
-      alt: 'Warehouse AMR 2D kinematic simulation and LiDAR obstacle avoidance demonstration',
-      caption: 'Real-time 2D simulation environment with ray-cast LiDAR and Nav2 obstacle avoidance',
-      viewType: 'Simulation',
-    },
-  ],
+  photos: [],
   videos: [],
 
   schematic: {

@@ -455,13 +455,15 @@ export function getAllDisplayableStrings(project: ProjectRecord): string[] {
 
 /**
  * Returns the primary visual thumbnail for a project card.
- * Prefers the first project photograph; falls back to the first technical diagram.
+ * Prefers the first genuine project photograph; falls back to the first technical diagram/visual.
+ * Returns null if no real image asset exists so cards render a clean neutral state without 404 requests.
  */
 export function getProjectPrimaryThumbnail(project: ProjectRecord): {
   publicPath: string;
   alt: string;
   viewType?: string;
   fallbackPath?: string;
+  isTechnicalVisual?: boolean;
 } | null {
   if (project.photos && project.photos.length > 0) {
     const p = project.photos[0];
@@ -471,6 +473,7 @@ export function getProjectPrimaryThumbnail(project: ProjectRecord): {
         alt: p.alt,
         viewType: p.viewType,
         fallbackPath: p.fallbackPath,
+        isTechnicalVisual: false,
       };
     }
   }
@@ -480,7 +483,11 @@ export function getProjectPrimaryThumbnail(project: ProjectRecord): {
       return {
         publicPath: img.publicPath,
         alt: img.alt,
-        viewType: 'Technical Diagram',
+        viewType:
+          img.classification === 'generated-illustrative-diagram'
+            ? 'Technical Visual'
+            : 'Project Visual',
+        isTechnicalVisual: img.classification === 'generated-illustrative-diagram',
       };
     }
   }

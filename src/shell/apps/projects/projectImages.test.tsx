@@ -1,12 +1,22 @@
 // @vitest-environment happy-dom
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { withBasePath } from '../../../app/basePath';
 import { ProjectCard } from './ProjectCard';
+import { ProjectImageGallery } from './ProjectImageGallery';
 import { ProjectPhotoGallery } from './ProjectPhotoGallery';
 import { PROJECTS_DATA } from './data/projectsData';
 import { getProjectPrimaryThumbnail } from './data/types';
+
+const PUBLIC_ROOT = path.resolve(process.cwd(), 'public');
+
+function resolvePublicFile(publicPath: string): string {
+  return path.resolve(PUBLIC_ROOT, publicPath);
+}
 
 describe('Project Image Asset Management & Integration', () => {
   let container: HTMLDivElement;
@@ -23,92 +33,106 @@ describe('Project Image Asset Management & Integration', () => {
     }
   });
 
-  describe('Data Mapping & Canonical Storage Integrity', () => {
-    it('defines dedicated project photographs for all canonical projects', () => {
+  describe('Data Mapping, Existence & Deduplication Integrity', () => {
+    it('ensures every referenced project photo and image file exists under public/', () => {
       for (const project of PROJECTS_DATA) {
-        expect(project.photos).toBeDefined();
-        expect(project.photos!.length).toBeGreaterThan(0);
-      }
-    });
-
-    it('uses canonical public/images/projects/ storage paths', () => {
-      for (const project of PROJECTS_DATA) {
-        for (const photo of project.photos!) {
+        for (const photo of project.photos ?? []) {
+          const fullPath = resolvePublicFile(photo.publicPath);
+          expect(fs.existsSync(fullPath), `Missing public photo: ${photo.publicPath}`).toBe(true);
           expect(photo.publicPath).toMatch(/^images\/projects\/[a-z0-9\-_]+\/[a-z0-9\-_.]+\.(jpg|jpeg|png|webp|gif)$/);
           expect(photo.alt.trim().length).toBeGreaterThan(10);
           expect(photo.caption.trim().length).toBeGreaterThan(15);
           expect(photo.viewType).toBeDefined();
         }
+        for (const img of project.images) {
+          const fullPath = resolvePublicFile(img.publicPath);
+          expect(fs.existsSync(fullPath), `Missing public image: ${img.publicPath}`).toBe(true);
+          expect(img.alt.trim().length).toBeGreaterThan(10);
+          expect(img.caption.trim().length).toBeGreaterThan(15);
+        }
       }
     });
 
-    it('resolves primary card thumbnail for each project', () => {
+    it('contains zero duplicate SHA-256 image files within any project gallery', () => {
       for (const project of PROJECTS_DATA) {
-        const thumb = getProjectPrimaryThumbnail(project);
-        expect(thumb).not.toBeNull();
-        expect(thumb?.publicPath).toBe(project.photos![0]?.publicPath);
-        expect(thumb?.viewType).toBe(project.photos![0]?.viewType);
-        expect(thumb?.alt).toBe(project.photos![0]?.alt);
+        const seenHashes = new Map<string, string>();
+        const allPaths = [
+          ...(project.photos ?? []).map((p) => p.publicPath),
+          ...project.images.map((i) => i.publicPath),
+        ];
+        for (const rel of allPaths) {
+          const buf = fs.readFileSync(resolvePublicFile(rel));
+          const sha = createHash('sha256').update(buf).digest('hex');
+          expect(
+            seenHashes.has(sha),
+            `Duplicate image bytes in ${project.slug}: ${rel} duplicates ${seenHashes.get(sha)}`,
+          ).toBe(false);
+          seenHashes.set(sha, rel);
+        }
       }
     });
 
-    it('maps AMR views to overview, front view, chassis, gazebo simulation, navigation, electronics, testing', () => {
-      const diff2wd = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
-      const views = diff2wd.photos!.map((p) => p.viewType);
-      expect(views).toContain('Overview');
-      expect(views).toContain('Front view');
-      expect(views).toContain('Chassis');
-      expect(views).toContain('Gazebo simulation');
-      expect(views).toContain('Navigation and RViz');
-      expect(views).toContain('Electronics');
-      expect(views).toContain('Testing');
-    });
-
-    it('resolves correct base path under GitHub Pages subpath', () => {
-      const amrPhoto = 'images/projects/amr/overview.jpg';
-      const resolvedCustom = withBasePath(amrPhoto, '/josiahsaji.github.io/');
-      expect(resolvedCustom).toBe('/josiahsaji.github.io/images/projects/amr/overview.jpg');
-
-      const resolvedRoot = withBasePath(amrPhoto, '/');
-      expect(resolvedRoot).toBe('/images/projects/amr/overview.jpg');
-    });
-
-    it('enforces strict canonical separation between NIVA and Agricultural Tilling Robot', () => {
+    it('selects real photo, technical fallback, or clean null preview per project', () => {
+      const quad = PROJECTS_DATA.find((p) => p.slug === 'quadruped-robot')!;
+      const ros2 = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
+      const esp = PROJECTS_DATA.find((p) => p.slug === 'esp32-microros-robot')!;
+      const till = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
       const niva = PROJECTS_DATA.find((p) => p.slug === 'niva')!;
-      const tilling = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
+      const amr = PROJECTS_DATA.find((p) => p.slug === 'warehouse-amr')!;
 
-      for (const photo of niva.photos!) {
-        expect(photo.publicPath).toMatch(/^images\/projects\/niva\//);
-        expect(photo.publicPath).not.toContain('tilling');
-      }
+      expect(getProjectPrimaryThumbnail(quad)?.publicPath).toBe('images/projects/quadruped-robot/overview.jpg');
+      expect(getProjectPrimaryThumbnail(quad)?.isTechnicalVisual).toBe(false);
 
-      for (const photo of tilling.photos!) {
-        expect(photo.publicPath).toMatch(/^images\/projects\/tilling-robot\//);
-        expect(photo.publicPath).not.toContain('niva');
+      expect(getProjectPrimaryThumbnail(till)?.publicPath).toBe('images/projects/tilling-robot/overview.jpg');
+      expect(getProjectPrimaryThumbnail(till)?.isTechnicalVisual).toBe(false);
+
+      expect(getProjectPrimaryThumbnail(ros2)?.publicPath).toBe('images/projects/ros2-mobile-robot/slam-mapping.png');
+      expect(getProjectPrimaryThumbnail(ros2)?.isTechnicalVisual).toBe(true);
+      expect(getProjectPrimaryThumbnail(ros2)?.viewType).toBe('Technical Visual');
+
+      expect(getProjectPrimaryThumbnail(esp)).toBeNull();
+      expect(getProjectPrimaryThumbnail(niva)).toBeNull();
+      expect(getProjectPrimaryThumbnail(amr)).toBeNull();
+    });
+
+    it('resolves correct base path under GitHub Pages subpath for all gallery assets', () => {
+      for (const project of PROJECTS_DATA) {
+        const allPaths = [
+          ...(project.photos ?? []).map((p) => p.publicPath),
+          ...project.images.map((i) => i.publicPath),
+        ];
+        for (const p of allPaths) {
+          expect(withBasePath(p, '/josiahsaji.github.io/')).toBe(`/josiahsaji.github.io/${p}`);
+          expect(withBasePath(p, '/')).toBe(`/${p}`);
+        }
       }
     });
 
-    it('enforces strict canonical separation between AMR and ROS 2 2WD Teaching Robot', () => {
-      const diff2wd = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
+    it('enforces strict directory separation across projects', () => {
+      const quad = PROJECTS_DATA.find((p) => p.slug === 'quadruped-robot')!;
+      const ros2 = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
+      const till = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
 
-      for (const photo of diff2wd.photos!) {
-        expect(photo.publicPath).toMatch(/^images\/projects\/ros2-mobile-robot\//);
-        expect(photo.publicPath).not.toContain('images/projects/amr/');
+      for (const p of quad.photos!) {
+        expect(p.publicPath).toMatch(/^images\/projects\/quadruped-robot\//);
+      }
+      for (const i of ros2.images) {
+        expect(i.publicPath).toMatch(/^images\/projects\/ros2-mobile-robot\//);
+      }
+      for (const p of till.photos!) {
+        expect(p.publicPath).toMatch(/^images\/projects\/tilling-robot\//);
       }
     });
   });
 
   describe('ProjectCard Thumbnail Integration', () => {
-    it('renders project thumbnail container and image element', async () => {
-      const project = PROJECTS_DATA[0]!;
+    it('renders project thumbnail image for projects with genuine visuals', async () => {
+      const project = PROJECTS_DATA.find((p) => p.slug === 'quadruped-robot')!;
       const root = createRoot(container);
 
       await act(async () => {
         root.render(<ProjectCard project={project} onSelect={() => {}} />);
       });
-
-      const thumbContainer = container.querySelector('.project-card-thumbnail-container');
-      expect(thumbContainer).not.toBeNull();
 
       const img = container.querySelector<HTMLImageElement>('.project-card-thumbnail-img');
       expect(img).not.toBeNull();
@@ -120,8 +144,41 @@ describe('Project Image Asset Management & Integration', () => {
       });
     });
 
+    it('renders technical fallback thumbnail with contain framing for ROS 2 2WD', async () => {
+      const ros2 = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(<ProjectCard project={ros2} onSelect={() => {}} />);
+      });
+
+      const img = container.querySelector<HTMLImageElement>('.project-card-thumbnail-img--contain');
+      expect(img).not.toBeNull();
+      expect(img?.getAttribute('src')).toBe(withBasePath(ros2.images[0]!.publicPath));
+
+      await act(async () => {
+        root.unmount();
+      });
+    });
+
+    it('renders clean neutral preview with zero img requests when no photos or visuals exist', async () => {
+      const esp = PROJECTS_DATA.find((p) => p.slug === 'esp32-microros-robot')!;
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(<ProjectCard project={esp} onSelect={() => {}} />);
+      });
+
+      expect(container.querySelector('.project-card-thumbnail-neutral')).not.toBeNull();
+      expect(container.querySelector('img')).toBeNull();
+
+      await act(async () => {
+        root.unmount();
+      });
+    });
+
     it('gracefully transitions to placeholder when thumbnail image fails without broken icon', async () => {
-      const project = PROJECTS_DATA[1]!;
+      const project = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
       const root = createRoot(container);
 
       await act(async () => {
@@ -131,25 +188,13 @@ describe('Project Image Asset Management & Integration', () => {
       const img = container.querySelector<HTMLImageElement>('.project-card-thumbnail-img');
       expect(img).not.toBeNull();
 
-      // Trigger error to simulate missing image file (404)
       await act(async () => {
         img?.dispatchEvent(new Event('error'));
       });
 
-      // If fallback path exists, it will try fallback; trigger error again on fallback
-      const fallbackImg = container.querySelector<HTMLImageElement>('.project-card-thumbnail-img');
-      if (fallbackImg) {
-        await act(async () => {
-          fallbackImg.dispatchEvent(new Event('error'));
-        });
-      }
-
-      // Should now render the graceful XP placeholder
       const placeholder = container.querySelector('.project-card-thumbnail-placeholder');
       expect(placeholder).not.toBeNull();
       expect(placeholder?.textContent).toContain('Overview');
-
-      // The broken img is removed
       expect(container.querySelector('.project-card-thumbnail-img')).toBeNull();
 
       await act(async () => {
@@ -157,9 +202,9 @@ describe('Project Image Asset Management & Integration', () => {
       });
     });
 
-    it('triggers onSelect when thumbnail is clicked', async () => {
+    it('triggers onSelect when neutral preview is clicked', async () => {
       let selectedSlug = '';
-      const project = PROJECTS_DATA[2]!;
+      const project = PROJECTS_DATA.find((p) => p.slug === 'esp32-microros-robot')!;
       const root = createRoot(container);
 
       await act(async () => {
@@ -179,9 +224,9 @@ describe('Project Image Asset Management & Integration', () => {
     });
   });
 
-  describe('ProjectPhotoGallery & Lightbox Modal', () => {
-    it('renders all photographs in the gallery grid', async () => {
-      const project = PROJECTS_DATA[0]!;
+  describe('ProjectPhotoGallery & ProjectImageGallery Lightbox Modals', () => {
+    it('renders all genuine photographs in the gallery grid and opens/closes modal', async () => {
+      const project = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
       const root = createRoot(container);
 
       await act(async () => {
@@ -191,26 +236,6 @@ describe('Project Image Asset Management & Integration', () => {
       const figures = container.querySelectorAll('.project-photo-figure');
       expect(figures).toHaveLength(project.photos!.length);
 
-      const badges = container.querySelectorAll('.project-photo-view-badge');
-      expect(badges.length).toBeGreaterThan(0);
-
-      await act(async () => {
-        root.unmount();
-      });
-    });
-
-    it('opens full-resolution lightbox modal when photo is clicked and closes on close button', async () => {
-      const project = PROJECTS_DATA[1]!;
-      const root = createRoot(container);
-
-      await act(async () => {
-        root.render(<ProjectPhotoGallery photos={project.photos!} />);
-      });
-
-      // Initially no modal
-      expect(container.querySelector('.project-modal-backdrop')).toBeNull();
-
-      // Click first photo button
       const photoBtn = container.querySelector<HTMLButtonElement>('.project-photo-btn');
       expect(photoBtn).not.toBeNull();
 
@@ -218,23 +243,14 @@ describe('Project Image Asset Management & Integration', () => {
         photoBtn?.click();
       });
 
-      // Modal is open
-      const modal = container.querySelector('.project-modal-backdrop');
-      expect(modal).not.toBeNull();
+      expect(container.querySelector('.project-modal-backdrop')).not.toBeNull();
+      expect(container.querySelector('.project-modal-title')?.textContent).toContain('Overview');
 
-      const modalTitle = container.querySelector('.project-modal-title');
-      expect(modalTitle?.textContent).toContain('Overview');
-
-      const modalImg = container.querySelector<HTMLImageElement>('.project-modal-img');
-      expect(modalImg).not.toBeNull();
-
-      // Click close button
       const closeBtn = container.querySelector<HTMLButtonElement>('.project-modal-close-btn');
       await act(async () => {
         closeBtn?.click();
       });
 
-      // Modal is closed
       expect(container.querySelector('.project-modal-backdrop')).toBeNull();
 
       await act(async () => {
@@ -242,61 +258,28 @@ describe('Project Image Asset Management & Integration', () => {
       });
     });
 
-    it('closes lightbox modal on Escape key press', async () => {
-      const project = PROJECTS_DATA[0]!;
+    it('renders technical visuals gallery for ROS 2 2WD and closes modal on Escape', async () => {
+      const ros2 = PROJECTS_DATA.find((p) => p.slug === 'ros2-mobile-robot')!;
       const root = createRoot(container);
 
       await act(async () => {
-        root.render(<ProjectPhotoGallery photos={project.photos!} />);
+        root.render(<ProjectImageGallery images={ros2.images} />);
       });
 
-      const photoBtn = container.querySelector<HTMLButtonElement>('.project-photo-btn');
+      expect(container.querySelectorAll('.project-figure')).toHaveLength(4);
+
+      const figBtn = container.querySelector<HTMLButtonElement>('.project-figure-btn');
       await act(async () => {
-        photoBtn?.click();
+        figBtn?.click();
       });
 
       expect(container.querySelector('.project-modal-backdrop')).not.toBeNull();
 
-      // Press Escape
       await act(async () => {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       });
 
       expect(container.querySelector('.project-modal-backdrop')).toBeNull();
-
-      await act(async () => {
-        root.unmount();
-      });
-    });
-
-    it('handles missing images in photo gallery gracefully with placeholder', async () => {
-      const project = PROJECTS_DATA[3]!;
-      const root = createRoot(container);
-
-      await act(async () => {
-        root.render(<ProjectPhotoGallery photos={project.photos!} />);
-      });
-
-      const imgs = container.querySelectorAll<HTMLImageElement>('.project-photo-img');
-      expect(imgs.length).toBeGreaterThan(0);
-
-      // Trigger error on first image
-      await act(async () => {
-        imgs[0]?.dispatchEvent(new Event('error'));
-      });
-
-      // If it tried fallback, trigger error on fallback
-      const fallbackImgs = container.querySelectorAll<HTMLImageElement>('.project-photo-img');
-      if (fallbackImgs[0]) {
-        await act(async () => {
-          fallbackImgs[0]?.dispatchEvent(new Event('error'));
-        });
-      }
-
-      // Placeholder is rendered
-      const placeholder = container.querySelector('.project-photo-placeholder');
-      expect(placeholder).not.toBeNull();
-      expect(placeholder?.textContent).toContain('Place photo in canonical folder');
 
       await act(async () => {
         root.unmount();

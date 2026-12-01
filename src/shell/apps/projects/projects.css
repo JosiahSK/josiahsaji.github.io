@@ -232,6 +232,11 @@
   transition: transform 0.2s ease;
 }
 
+.project-card-thumbnail-img--contain {
+  object-fit: contain;
+  background: #101827;
+}
+
 .project-card-thumbnail-container:hover .project-card-thumbnail-img {
   transform: scale(1.02);
 }

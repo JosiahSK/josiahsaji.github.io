@@ -315,12 +315,12 @@ describe('PROJECT 1 — ROS 2 Quadruped Locomotion Framework', () => {
     expect(quad.repositoryUrl).toBeUndefined();
   });
 
-  it('includes exactly 4 verified diagrams classified as generated-illustrative-diagram', () => {
-    expect(quad.images).toHaveLength(4);
+  it('includes 11 verified diagrams and CAD visuals classified as generated-illustrative-diagram', () => {
+    expect(quad.images).toHaveLength(11);
     for (const img of quad.images) {
       expect(img.classification).toBe('generated-illustrative-diagram');
-      expect(img.publicPath).toContain('assets/projects/quadruped-robot/');
-      expect(img.evidence.verificationState).toBe('verified-in-code');
+      expect(img.publicPath).toMatch(/^(?:assets|images)\/projects\/quadruped-robot\//);
+      expect(['verified-in-code', 'documented-in-repo']).toContain(img.evidence.verificationState);
     }
   });
 
@@ -574,12 +574,11 @@ describe('PROJECT 5 — NIVA Wearable Fall Detection System', () => {
     expect(clinicalLimitation!.value).toContain('No clinical validation or medical certification');
   });
 
-  it('verifies dedicated NIVA photo views strictly located in niva directory', () => {
-    expect(niva.photos).toHaveLength(7);
-    for (const photo of niva.photos!) {
-      expect(photo.publicPath).toMatch(/^images\/projects\/niva\//);
-      expect(photo.publicPath).not.toContain('tilling');
-    }
+  it('contains zero broken photo placeholders while preserving NIVA schematic until photos are uploaded', () => {
+    expect(niva.photos).toHaveLength(0);
+    expect(niva.images).toHaveLength(0);
+    expect(niva.schematic).toBeDefined();
+    expect(niva.schematic!.nodes.length).toBeGreaterThan(0);
   });
 });
 
