@@ -49,7 +49,7 @@
     /* ── Case Study Styles ── */
     .cs-hero {
       padding: 120px 24px 64px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(0, 212, 255, 0.16) 0%, rgba(139, 92, 246, 0.08) 40%, transparent 70%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(84, 246, 255, 0.16) 0%, rgba(139, 92, 246, 0.08) 40%, transparent 70%);
       border-bottom: 1px solid var(--border);
     }
     .cs-back {
@@ -103,7 +103,7 @@
 
     /* ── Code Box ── */
     .code-snippet {
-      background: #060910;
+      background: #070D1D;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
@@ -205,6 +205,7 @@
 
   <!-- HERO -->
   <header class="cs-hero">
+    <canvas id="csAsciiCanvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="cs-hero-grid">
         <div class="cs-hero-content">
@@ -234,14 +235,14 @@
           </div>
 
           <div class="tech-figure-wrap">
-            <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" class="zoomable-figure" aria-label="ESP32 micro-ROS Embedded Hardware and Motor Control Architecture Schematic" style="width:100%;height:auto;background:#090d16;border-radius:8px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;">
+            <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" class="zoomable-figure" aria-label="ESP32 micro-ROS Embedded Hardware and Motor Control Architecture Schematic" style="width:100%;height:auto;background:#080F20;border-radius:8px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;">
               <defs>
                 <linearGradient id="espChipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#162032" />
                   <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
                 <marker id="arrow-emb-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00d4ff"/>
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#54F6FF"/>
                 </marker>
                 <marker id="arrow-emb-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f5a623"/>
@@ -259,13 +260,13 @@
               </g>
 
               <!-- Wireless Incoming Telemetry Link -->
-              <rect x="20" y="24" width="140" height="60" rx="6" fill="#111827" stroke="#00d4ff" stroke-width="1.2" />
-              <text x="30" y="44" fill="#00d4ff" font-size="9" font-weight="700">HOST ROS 2 JAZZY</text>
+              <rect x="20" y="24" width="140" height="60" rx="6" fill="#101A2E" stroke="#54F6FF" stroke-width="1.2" />
+              <text x="30" y="44" fill="#54F6FF" font-size="9" font-weight="700">HOST ROS 2 JAZZY</text>
               <text x="30" y="60" fill="#94a3b8" font-size="8">UDP Socket : 8888</text>
               <text x="30" y="74" fill="#a78bfa" font-size="7.5">/cmd_vel (Twist)</text>
 
               <!-- Wireless Path Arrow -->
-              <path d="M 160 54 L 200 54" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-emb-cyan)" />
+              <path d="M 160 54 L 200 54" stroke="#54F6FF" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-emb-cyan)" />
               <text x="168" y="46" fill="#64748b" font-size="7">Wi-Fi</text>
 
               <!-- ESP32 Main SoC Board -->
@@ -279,17 +280,17 @@
               <text x="215" y="72" fill="#94a3b8" font-size="7.5">Xtensa Dual-Core (up to 240 MHz)</text>
 
               <!-- Core 0 Block -->
-              <rect x="215" y="82" width="130" height="42" rx="4" fill="#0d1424" stroke="#00d4ff" stroke-width="1" />
-              <text x="222" y="96" fill="#00d4ff" font-size="8" font-weight="700">Core 0: micro-ROS</text>
+              <rect x="215" y="82" width="130" height="42" rx="4" fill="#0A1020" stroke="#54F6FF" stroke-width="1" />
+              <text x="222" y="96" fill="#54F6FF" font-size="8" font-weight="700">Core 0: micro-ROS</text>
               <text x="222" y="108" fill="#94a3b8" font-size="7">FreeRTOS rclc_node</text>
               <text x="222" y="118" fill="#64748b" font-size="6.8">XRCE-DDS Client</text>
 
               <!-- Core 1 Block -->
-              <rect x="215" y="130" width="130" height="52" rx="4" fill="#0d1424" stroke="#8b5cf6" stroke-width="1" />
+              <rect x="215" y="130" width="130" height="52" rx="4" fill="#0A1020" stroke="#8b5cf6" stroke-width="1" />
               <text x="222" y="144" fill="#a78bfa" font-size="8" font-weight="700">Core 1: Control Loop</text>
               <text x="222" y="156" fill="#94a3b8" font-size="7">Kinematic Deconstruction</text>
               <text x="222" y="166" fill="#64748b" font-size="6.8">Deadband Stiction Filter</text>
-              <text x="222" y="176" fill="#00d4ff" font-size="6.8">LEDC 1 kHz · 8-bit PWM</text>
+              <text x="222" y="176" fill="#54F6FF" font-size="6.8">LEDC 1 kHz · 8-bit PWM</text>
 
               <!-- Failsafe Subsystem -->
               <rect x="215" y="188" width="130" height="28" rx="4" fill="#061a14" stroke="#10b981" stroke-width="1" />
@@ -316,20 +317,20 @@
               <text x="405" y="196" fill="#f5a623" font-size="7.5">2x TT Gearmotors</text>
 
               <!-- Motor Symbols -->
-              <circle cx="430" cy="255" r="14" fill="#111827" stroke="#00d4ff" stroke-width="1.5" />
-              <text x="430" y="259" fill="#00d4ff" font-size="9" text-anchor="middle" font-weight="700">M1</text>
+              <circle cx="430" cy="255" r="14" fill="#101A2E" stroke="#54F6FF" stroke-width="1.5" />
+              <text x="430" y="259" fill="#54F6FF" font-size="9" text-anchor="middle" font-weight="700">M1</text>
               <text x="430" y="280" fill="#94a3b8" font-size="7" text-anchor="middle">Left Wheel</text>
 
-              <circle cx="480" cy="255" r="14" fill="#111827" stroke="#00d4ff" stroke-width="1.5" />
-              <text x="480" y="259" fill="#00d4ff" font-size="9" text-anchor="middle" font-weight="700">M2</text>
+              <circle cx="480" cy="255" r="14" fill="#101A2E" stroke="#54F6FF" stroke-width="1.5" />
+              <text x="480" y="259" fill="#54F6FF" font-size="9" text-anchor="middle" font-weight="700">M2</text>
               <text x="480" y="280" fill="#94a3b8" font-size="7" text-anchor="middle">Right Wheel</text>
 
-              <line x1="430" y1="215" x2="430" y2="241" stroke="#00d4ff" stroke-width="1.2" />
-              <line x1="480" y1="215" x2="480" y2="241" stroke="#00d4ff" stroke-width="1.2" />
+              <line x1="430" y1="215" x2="430" y2="241" stroke="#54F6FF" stroke-width="1.2" />
+              <line x1="480" y1="215" x2="480" y2="241" stroke="#54F6FF" stroke-width="1.2" />
 
               <!-- Power Domain Bus Legend at Bottom -->
-              <rect x="20" y="275" width="220" height="48" rx="6" fill="#111827" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
-              <line x1="30" y1="292" x2="55" y2="292" stroke="#00d4ff" stroke-width="2" />
+              <rect x="20" y="275" width="220" height="48" rx="6" fill="#101A2E" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+              <line x1="30" y1="292" x2="55" y2="292" stroke="#54F6FF" stroke-width="2" />
               <text x="62" y="295" fill="#94a3b8" font-size="7.5">Logic Rail: 3.3V Regulated (AMS1117)</text>
               <line x1="30" y1="310" x2="55" y2="310" stroke="#f5a623" stroke-width="2" />
               <text x="62" y="313" fill="#94a3b8" font-size="7.5">Motor Supply: DC Power Source</text>
@@ -390,7 +391,7 @@
 
       <!-- Accurate SVG System Architecture Diagram -->
       <div class="svg-diagram-card">
-        <svg viewBox="0 0 980 410" xmlns="http://www.w3.org/2000/svg" style="background:#090d16;border-radius:12px;font-family:'JetBrains Mono',monospace;">
+        <svg viewBox="0 0 980 410" xmlns="http://www.w3.org/2000/svg" style="background:#080F20;border-radius:12px;font-family:'JetBrains Mono',monospace;">
           <defs>
             <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#06b6d4"/>
@@ -861,5 +862,7 @@
       });
     })();
   </script>
+  <script src="cybernetic-fx.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

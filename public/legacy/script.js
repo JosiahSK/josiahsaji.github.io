@@ -2,275 +2,89 @@
    Josiah Saji Portfolio - script.js
    ====================================== */
 
-// ---- HERO CANVAS (starfield + grid + particle network) -----------------
+// ---- CYBERNETIC HERO FX (Interactive ASCII Field + 3D Point Cloud) -----
 try {
-  (function initCanvas() {
-    var canvas = document.getElementById('heroCanvas');
-    if (!canvas) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ctx = canvas.getContext('2d');
+  (function initCyberneticHero() {
+    var fx = window.CyberneticFX;
+    if (!fx) return;
 
-    // ── dimensions ──────────────────────────────────────────────────────
-    var W, H;
+    var heroSection = document.getElementById('hero') || document.querySelector('.cs-hero') || document.querySelector('.error-wrapper');
+    var asciiCanvas = document.getElementById('asciiCanvas') || document.getElementById('csAsciiCanvas');
+    var pcCanvas = document.getElementById('pointCloudCanvas');
+    var pcWrap = document.getElementById('pointCloudWrap');
+    var stageCoords = document.getElementById('stageCoords');
 
-    // ── particle network (existing) ──────────────────────────────────────
-    var particles = [];
-    var PARTICLE_COUNT = 55;
+    var asciiCtrl = asciiCanvas
+      ? fx.createAsciiFieldController({
+          canvas: asciiCanvas,
+          host: heroSection || asciiCanvas.parentElement,
+        })
+      : null;
 
-    // ── starfield ────────────────────────────────────────────────────────
-    var stars = [];
-    var STAR_COUNT = 190;
+    var lastTelemDomUpdate = 0;
+    var pcCtrl = pcCanvas
+      ? fx.createPointCloudController({
+          canvas: pcCanvas,
+          host: pcWrap || pcCanvas.parentElement,
+          onTelemetry: function (info) {
+            if (!stageCoords) return;
+            var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            if (now - lastTelemDomUpdate < 90) return;
+            lastTelemDomUpdate = now;
+            var yawStr = (info.rotY >= 0 ? '+' : '') + info.rotY.toFixed(2);
+            var pitchStr = (info.rotX >= 0 ? '+' : '') + info.rotX.toFixed(2);
+            stageCoords.textContent = '[YAW ' + yawStr + ' // PITCH ' + pitchStr + ' // ' + info.nodeCount + ' PTS]';
+          },
+        })
+      : null;
 
-    // ── parallax ─────────────────────────────────────────────────────────
-    var mouseX = 0, mouseY = 0;
-    var parallaxX = 0, parallaxY = 0;
-    var MAX_SHIFT = 12; // px
+    var modeChips = document.querySelectorAll('#heroStage .telem-chip[data-pc-mode]');
+    for (var i = 0; i < modeChips.length; i++) {
+      (function (chip) {
+        chip.setAttribute('tabindex', '0');
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false');
 
-    // ── shooting stars ───────────────────────────────────────────────────
-    var shooters = [];
-    var nextShooterAt = 0; // timestamp
-
-    // ── RAF handle for cleanup ────────────────────────────────────────────
-    var rafId = null;
-
-    // ────────────────────────────────────────────────────────────────────
-    function resize() {
-      W = canvas.width  = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-
-    // ── particle network helpers ─────────────────────────────────────────
-    function makeParticle() {
-      return {
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.5 + 0.5,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        alpha: Math.random() * 0.5 + 0.1,
-        color: Math.random() > 0.5 ? '124,58,237' : '6,182,212'
-      };
-    }
-    function resetParticle(p) {
-      p.x = Math.random() * W;
-      p.y = Math.random() * H;
-    }
-    function initParticles() {
-      particles = [];
-      for (var i = 0; i < PARTICLE_COUNT; i++) particles.push(makeParticle());
-    }
-
-    // ── star helpers ─────────────────────────────────────────────────────
-    function makeStar() {
-      var base = Math.random() * 0.5 + 0.08; // 0.08 – 0.58
-      return {
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.5 + 0.5,        // 0.5 – 2 px
-        baseOpacity: base,
-        twinkleOffset: Math.random() * Math.PI * 2,
-        twinkleSpeed:  Math.random() * 0.008 + 0.003, // slow sine
-        depth: Math.random()                  // 0-1 for parallax depth
-      };
-    }
-    function initStars() {
-      stars = [];
-      for (var i = 0; i < STAR_COUNT; i++) stars.push(makeStar());
-    }
-
-    // ── shooting star helpers ─────────────────────────────────────────────
-    function spawnShooter() {
-      // Start from a random point along the top/left edges, streak diagonally
-      var startX = Math.random() * W * 1.2 - W * 0.1;
-      var startY = Math.random() * H * 0.4;
-      var angle  = (Math.random() * 30 + 20) * Math.PI / 180; // 20-50°
-      var length = Math.random() * 90 + 70;                    // 70-160 px
-      shooters.push({
-        x: startX, y: startY,
-        dx: Math.cos(angle),
-        dy: Math.sin(angle),
-        length: length,
-        speed: Math.random() * 4 + 5,   // px per frame
-        life: 0,                          // 0 → 1
-        lifeRate: 1 / (Math.random() * 18 + 22) // total frame duration ≈ 22-40 frames
-      });
-    }
-    function scheduleNextShooter(now) {
-      // fire next one in 3–6 seconds
-      nextShooterAt = now + 3000 + Math.random() * 3000;
-    }
-
-    // ── draw helpers ─────────────────────────────────────────────────────
-    function drawGrid() {
-      var step = 50;
-      ctx.strokeStyle = 'rgba(124,58,237,0.06)';
-      ctx.lineWidth = 1;
-      for (var x = 0; x < W; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (var y = 0; y < H; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
-    }
-
-    function drawConnections() {
-      var DIST = 120;
-      for (var i = 0; i < particles.length; i++) {
-        for (var j = i + 1; j < particles.length; j++) {
-          var dx   = particles[i].x - particles[j].x;
-          var dy   = particles[i].y - particles[j].y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < DIST) {
-            var alpha = (1 - dist / DIST) * 0.15;
-            ctx.strokeStyle = 'rgba(124,58,237,' + alpha + ')';
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
+        function activateMode() {
+          var nextMode = chip.getAttribute('data-pc-mode');
+          if (!pcCtrl) return;
+          if (nextMode === 'reset') {
+            pcCtrl.recenter();
+            return;
           }
-        }
-      }
-    }
-
-    function drawStars(tick) {
-      var px = parallaxX, py = parallaxY;
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        // Twinkle: sine wave on opacity
-        var opacity = s.baseOpacity * (0.35 + 0.65 *
-          (0.5 + 0.5 * Math.sin(tick * s.twinkleSpeed + s.twinkleOffset)));
-        // Parallax offset — deeper stars shift more
-        var ox = px * s.depth * MAX_SHIFT;
-        var oy = py * s.depth * MAX_SHIFT;
-        ctx.beginPath();
-        ctx.arc(s.x + ox, s.y + oy, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(220,230,255,' + opacity + ')';
-        ctx.fill();
-      }
-    }
-
-    function drawShooters() {
-      for (var i = shooters.length - 1; i >= 0; i--) {
-        var sh = shooters[i];
-        sh.life += sh.lifeRate;
-        sh.x += sh.dx * sh.speed;
-        sh.y += sh.dy * sh.speed;
-
-        // fade: in during first 30%, out during last 30%
-        var fade;
-        if (sh.life < 0.3)      fade = sh.life / 0.3;
-        else if (sh.life > 0.7) fade = (1 - sh.life) / 0.3;
-        else                     fade = 1;
-        fade = Math.max(0, Math.min(1, fade));
-
-        var tailX = sh.x - sh.dx * sh.length;
-        var tailY = sh.y - sh.dy * sh.length;
-
-        var grad = ctx.createLinearGradient(tailX, tailY, sh.x, sh.y);
-        grad.addColorStop(0, 'rgba(255,255,255,0)');
-        grad.addColorStop(0.6, 'rgba(180,200,255,' + (fade * 0.35) + ')');
-        grad.addColorStop(1,   'rgba(255,255,255,' + (fade * 0.9) + ')');
-
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(sh.x, sh.y);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // draw a small bright dot at the head
-        ctx.beginPath();
-        ctx.arc(sh.x, sh.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,' + (fade * 0.9) + ')';
-        ctx.fill();
-
-        if (sh.life >= 1) shooters.splice(i, 1);
-      }
-    }
-
-    // ── main animation loop ───────────────────────────────────────────────
-    var tick = 0;
-    function animate(now) {
-      try {
-        tick++;
-
-        // ── ease parallax toward mouse target ──
-        var targetX = (mouseX / W) - 0.5;  // -0.5 to 0.5
-        var targetY = (mouseY / H) - 0.5;
-        parallaxX += (targetX - parallaxX) * 0.05;
-        parallaxY += (targetY - parallaxY) * 0.05;
-
-        // ── clear ──
-        ctx.clearRect(0, 0, W, H);
-
-        // ── grid (subtle, stays fixed) ──
-        drawGrid();
-
-        // ── centre radial glow ──
-        var grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
-        grad.addColorStop(0, 'rgba(124,58,237,0.06)');
-        grad.addColorStop(1, 'rgba(8,11,18,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        // ── stars (twinkle + parallax) ──
-        drawStars(tick);
-
-        // ── particle network ──
-        drawConnections();
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) resetParticle(p);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + p.color + ',' + p.alpha + ')';
-          ctx.fill();
+          for (var j = 0; j < modeChips.length; j++) {
+            var m = modeChips[j].getAttribute('data-pc-mode');
+            if (m !== 'reset') {
+              modeChips[j].classList.remove('active');
+              modeChips[j].setAttribute('aria-pressed', 'false');
+            }
+          }
+          chip.classList.add('active');
+          chip.setAttribute('aria-pressed', 'true');
+          pcCtrl.setMode(nextMode);
         }
 
-        // ── shooting stars ──
-        if (now && now >= nextShooterAt) {
-          spawnShooter();
-          scheduleNextShooter(now);
-        }
-        drawShooters();
-
-      } catch(e) {}
-      rafId = requestAnimationFrame(animate);
+        chip.addEventListener('click', activateMode);
+        chip.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateMode();
+          }
+        });
+      })(modeChips[i]);
     }
 
-    // ── mouse tracking ────────────────────────────────────────────────────
-    window.addEventListener('mousemove', function(e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+    window.__cyberneticFx = {
+      ascii: asciiCtrl,
+      pointCloud: pcCtrl,
+    };
 
-    // ── resize ────────────────────────────────────────────────────────────
-    window.addEventListener('resize', function() {
-      resize();
-      initParticles();
-      initStars();
+    window.addEventListener('pagehide', function () {
+      if (asciiCtrl) asciiCtrl.destroy();
+      if (pcCtrl) pcCtrl.destroy();
     });
-
-    // ── cleanup on page hide (memory safety) ─────────────────────────────
-    document.addEventListener('visibilitychange', function() {
-      if (document.hidden) {
-        cancelAnimationFrame(rafId);
-      } else {
-        scheduleNextShooter(performance.now());
-        rafId = requestAnimationFrame(animate);
-      }
-    });
-
-    // ── boot ─────────────────────────────────────────────────────────────
-    resize();
-    initParticles();
-    initStars();
-    scheduleNextShooter(performance.now());
-    rafId = requestAnimationFrame(animate);
   })();
-} catch(e) {}
+} catch (e) {}
 
 
 // ---- NAVBAR ------------------------------------------------------------
@@ -286,10 +100,10 @@ try {
 
     window.addEventListener('scroll', function() {
       if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(8,11,18,0.95)';
-        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+        navbar.style.background = 'rgba(5,8,22,0.94)';
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.45)';
       } else {
-        navbar.style.background = 'rgba(8,11,18,0.8)';
+        navbar.style.background = 'rgba(5,8,22,0.82)';
         navbar.style.boxShadow = 'none';
       }
     });
@@ -671,7 +485,7 @@ try {
 try {
   (function initHeroStage() {
     var stage = document.getElementById('heroStage');
-    if (!stage) return;
+    if (!stage || stage.querySelector('[data-pc-mode]')) return;
 
     var chips = stage.querySelectorAll('.telem-chip');
     var sweepBeam = document.getElementById('radarSweepBeam');
@@ -748,8 +562,6 @@ try {
       '.avatar-ring { animation: none !important; }',
       '.badge-dot { animation: none !important; }',
       '.scroll-line { animation: none !important; }',
-      '.lidar-sweep-group { animation: none !important; }',
-      '#heroCanvas { display: none !important; }',
     ].join('');
     document.head.appendChild(rm);
   }

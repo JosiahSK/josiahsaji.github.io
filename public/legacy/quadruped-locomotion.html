@@ -49,7 +49,7 @@
     /* ── Case Study Styles ── */
     .cs-hero {
       padding: 120px 24px 64px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.16) 0%, rgba(0, 212, 255, 0.08) 40%, transparent 70%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.16) 0%, rgba(84, 246, 255, 0.08) 40%, transparent 70%);
       border-bottom: 1px solid var(--border);
     }
     .cs-back {
@@ -103,7 +103,7 @@
 
     /* ── Code Box ── */
     .code-snippet {
-      background: #060910;
+      background: #070D1D;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
@@ -205,6 +205,7 @@
 
   <!-- HERO -->
   <header class="cs-hero">
+    <canvas id="csAsciiCanvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="cs-hero-grid">
         <div class="cs-hero-content">
@@ -307,7 +308,7 @@
 
       <!-- Accurate SVG System Architecture Diagram -->
       <div class="svg-diagram-card">
-        <svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" style="background:#090d16;border-radius:12px;font-family:'JetBrains Mono',monospace;">
+        <svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" style="background:#080F20;border-radius:12px;font-family:'JetBrains Mono',monospace;">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#06b6d4"/>
@@ -880,5 +881,7 @@ z_swing = default_z + step_height * (<span class="code-num">0.5</span> * (<span 
       });
     })();
   </script>
+  <script src="cybernetic-fx.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
