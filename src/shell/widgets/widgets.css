@@ -582,21 +582,28 @@ button.xp-cal-day,
   gap: 4px;
 }
 
+button.xp-photo-tab,
+button.xp-photo-tab:not(:disabled),
 .xp-photo-tab {
-  background: rgba(0, 0, 0, 0.08);
-  border: 1px solid #99958b;
-  border-radius: 3px;
-  font-size: 10px;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid #8a867c !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
   font-weight: bold;
-  padding: 2px 8px;
+  padding: 2px 8px !important;
   cursor: pointer;
-  color: #333333;
+  color: #222222 !important;
 }
 
+button.xp-photo-tab.active,
+button.xp-photo-tab:not(:disabled).active,
 .xp-photo-tab.active {
-  background: #316ac5;
-  color: #ffffff;
-  border-color: #1a428a;
+  background: #316ac5 !important;
+  color: #ffffff !important;
+  border-color: #1a428a !important;
 }
 
 .xp-photo-counter {

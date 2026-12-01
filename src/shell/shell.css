@@ -414,37 +414,46 @@ button.quick-launch-btn:active,
   margin: 0 4px;
 }
 
+button.taskbar-item,
+button.taskbar-item:not(:disabled),
 .taskbar-item {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 24px;
+  height: 24px !important;
   flex: 1 1 0;
-  min-width: 0;
+  min-width: 0 !important;
+  min-height: 0 !important;
   max-width: 160px;
-  padding: 0 8px;
+  padding: 0 8px !important;
   cursor: pointer;
   user-select: none;
   text-align: left;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #3a79eb 0%, #3069dd 45%, #2358cb 50%, #1944af 100%);
-  border: 1px solid #15378c;
-  border-radius: 3px;
-  color: #ffffff;
+  background: linear-gradient(180deg, #3a79eb 0%, #3069dd 45%, #2358cb 50%, #1944af 100%) !important;
+  border: 1px solid #15378c !important;
+  border-radius: 3px !important;
+  color: #ffffff !important;
   font-family: var(--xp-font-family);
   font-size: var(--xp-font-size-small);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.2) !important;
   transition: background 0.1s ease;
 }
 
+button.taskbar-item:hover,
+button.taskbar-item:not(:disabled):hover,
 .taskbar-item:hover {
-  background: linear-gradient(180deg, #4d8df8 0%, #3a76ea 50%, #1f51c6 100%);
+  background: linear-gradient(180deg, #4d8df8 0%, #3a76ea 50%, #1f51c6 100%) !important;
+  color: #ffffff !important;
 }
 
+button.taskbar-item.active,
+button.taskbar-item:not(:disabled).active,
 .taskbar-item.active {
-  background: linear-gradient(180deg, #19388a 0%, #1e45a8 45%, #183d9e 50%, #143282 100%);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.7), inset -1px -1px 1px rgba(255, 255, 255, 0.15);
-  border-color: #0c2054;
+  background: linear-gradient(180deg, #19388a 0%, #1e45a8 45%, #183d9e 50%, #143282 100%) !important;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.7), inset -1px -1px 1px rgba(255, 255, 255, 0.15) !important;
+  border-color: #0c2054 !important;
+  color: #ffffff !important;
   font-weight: bold;
 }
 

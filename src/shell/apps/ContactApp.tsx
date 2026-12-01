@@ -13,7 +13,7 @@ export function ContactApp() {
   });
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText('josiah.saji@example.com');
+    navigator.clipboard?.writeText('josiah.saji@example.com')?.catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };

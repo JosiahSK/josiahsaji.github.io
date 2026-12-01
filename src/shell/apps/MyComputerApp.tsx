@@ -537,7 +537,7 @@ export function MyComputerApp() {
                     <button
                       type="button"
                       className="xp-task-link"
-                      onClick={() => handleOpenApp('about', 'System Properties')}
+                      onClick={() => handleOpenApp('system-info', 'System Properties')}
                     >
                       <XpAppIcon id="system-properties" size={16} />
                       <span>View system information</span>
