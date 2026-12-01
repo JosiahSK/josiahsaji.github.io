@@ -53,12 +53,12 @@ const GALLERY_ITEMS: GalleryItem[] = [
     specs: '1440 × 900 • PNG image',
   },
   {
-    id: 'amr-overview',
-    title: 'amr_nav2_architecture.png',
-    src: 'assets/projects/quadruped-robot/control_architecture_diagram.png', // Fallback to tracked asset
-    category: 'Autonomous Mobile Robot',
-    description: 'Nav2 Costmap2D and DWB local planner pipeline on differential drive chassis',
-    specs: '1920 × 1080 • Schematic',
+    id: 'ros2-slam-mapping',
+    title: 'slam-mapping.png',
+    src: 'images/projects/ros2-mobile-robot/slam-mapping.png',
+    category: 'ROS 2 2WD Teaching Platform',
+    description: 'Asynchronous SLAM Toolbox mapping visualization with simulated differential-drive laser scan data in RViz2',
+    specs: '1024 × 1024 • PNG image',
   },
 ];
 

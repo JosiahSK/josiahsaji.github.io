@@ -2,6 +2,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { useWindowStore } from '../../os/windowStore';
 import { SystemInfoApp } from './SystemInfoApp';
 
 describe('SystemInfoApp Component', () => {
@@ -81,6 +82,32 @@ describe('SystemInfoApp Component', () => {
     expect(container.textContent).toContain('jazzy');
     expect(container.textContent).toContain('rmw_cyclonedds_cpp');
     expect(container.textContent).toContain('500');
+
+    await act(async () => {
+      root.unmount();
+    });
+  });
+
+  it('closes the System Properties window by window.id when OK is clicked', async () => {
+    useWindowStore.setState({ windows: [], focusedWindowId: null });
+    useWindowStore.getState().openWindow('system-info', 'System Properties');
+    expect(useWindowStore.getState().windows).toHaveLength(1);
+
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(<SystemInfoApp />);
+    });
+
+    const okBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => b.textContent?.trim() === 'OK',
+    );
+    expect(okBtn).toBeDefined();
+
+    await act(async () => {
+      okBtn?.click();
+    });
+
+    expect(useWindowStore.getState().windows).toHaveLength(0);
 
     await act(async () => {
       root.unmount();

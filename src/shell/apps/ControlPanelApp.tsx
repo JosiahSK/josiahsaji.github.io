@@ -44,7 +44,7 @@ export function ControlPanelApp() {
 
   const handleOpenSystemProperties = () => {
     soundManager.playSystemSound('click');
-    openWindow('about', 'System Properties');
+    openWindow('system-info', 'System Properties');
   };
 
   const switchView = (newMode: 'category' | 'classic') => {

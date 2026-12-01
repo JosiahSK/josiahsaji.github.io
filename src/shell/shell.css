@@ -952,6 +952,7 @@ button.taskbar-clock-btn[aria-expanded="true"],
 .start-menu-items {
   flex: 0 0 58%;
   width: 58%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 4px 3px 3px 3px;
@@ -1156,6 +1157,7 @@ button.start-menu-item,
 .start-menu-item {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 10px;
   width: 100%;
   padding: 6px 10px !important;
@@ -1248,6 +1250,8 @@ button.start-side-item,
 .start-side-item {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+  width: 100%;
   gap: 6px;
   padding: 4px 6px !important;
   border: 1px solid transparent !important;
@@ -1487,69 +1491,19 @@ button.start-footer-btn:hover,
   }
 }
 
-/* Dual-Experience Switcher Pill */
-.shell-experience-switcher {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-}
-
-.shell-recruiter-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: rgba(11, 34, 64, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 20px;
-  color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 12px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.shell-recruiter-pill-btn:hover {
-  background: rgba(14, 45, 86, 0.95);
-  border-color: #ff9900;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-}
-
-.shell-recruiter-pill-btn .pill-badge {
-  background: #ff9900;
-  color: #08182e;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 10px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.shell-recruiter-pill-btn .pill-label {
-  font-weight: 500;
-  color: #e2eeff;
-}
-
-@media (max-width: 480px) {
-  .shell-experience-switcher {
-    top: 6px;
-    right: 8px;
-  }
-  .shell-recruiter-pill-btn {
+/* Short-height landscape viewport Start Menu accessibility */
+@media (max-height: 520px) {
+  .start-menu-header {
+    height: 44px;
     padding: 4px 10px;
-    font-size: 11px;
   }
-  .shell-recruiter-pill-btn .pill-label {
-    display: none;
+  .start-menu-footer {
+    height: 36px;
+    padding: 2px 10px;
+  }
+  .all-programs-flyout {
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
   }
 }
 

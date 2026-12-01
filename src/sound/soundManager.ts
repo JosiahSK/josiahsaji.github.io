@@ -343,6 +343,10 @@ class SoundManager {
    * Caches successful AudioBuffers without permanently locking in transient AudioContext states.
    */
   public async loadAuthenticSound(filename: string): Promise<AudioBuffer | null> {
+    if (this.fileAvailability.get(filename) === false) {
+      return null;
+    }
+
     const cached = this.audioBuffers.get(filename);
     if (cached) {
       return cached;
@@ -514,7 +518,10 @@ class SoundManager {
       }
 
       if (this.audioCtx.state === 'suspended') {
-        await this.audioCtx.resume().catch(() => {});
+        await Promise.race([
+          this.audioCtx.resume().catch(() => {}),
+          new Promise<void>((resolve) => setTimeout(resolve, 150)),
+        ]);
       }
 
       if (this.settings.scheme === 'windows-original' || this.settings.scheme === 'windows-default') {
@@ -566,8 +573,8 @@ class SoundManager {
           return;
         }
 
-        // Re-check mute/disabled before playing
-        if (!this.settings.soundEnabled || this.settings.isMuted) {
+        // Re-check mute/disabled or autoplay-blocked suspended state before awaiting hardware playback
+        if (!this.settings.soundEnabled || this.settings.isMuted || this.audioCtx.state === 'suspended') {
           return;
         }
 

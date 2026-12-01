@@ -29,6 +29,8 @@ export function Shell({ persona, onLogOff }: ShellProps) {
   const prevWindowsRef = useRef(windows);
   const windowLaunchersRef = useRef<Map<string, OriginatingLauncher>>(new Map());
 
+  const requestProjectDetail = useWindowStore((state) => state.requestProjectDetail);
+
   const personaApps = getAppsForPersona(persona);
   const desktopApps = personaApps.filter((app) => app.onDesktop);
   const startMenuApps = personaApps.filter((app) => app.inStartMenu);
@@ -108,24 +110,11 @@ export function Shell({ persona, onLogOff }: ShellProps) {
           } as React.CSSProperties
         }
       >
-        {/* Recruiter Mode Floating Experience Switcher */}
-        <div className="shell-experience-switcher">
-          <button
-            type="button"
-            className="shell-recruiter-pill-btn"
-            onClick={() => handleLaunchFromDesktop('recruiter-mode')}
-            title="Open Streamlined Professional Recruiter Mode & Engineering Dossier"
-            aria-label="Open Recruiter Mode"
-          >
-            <span className="pill-badge">Recruiter Mode</span>
-            <span className="pill-label">Josiah Saji &bull; Robotics B.Tech</span>
-          </button>
-        </div>
-
         <DesktopIcons apps={desktopApps} onLaunchApp={handleLaunchFromDesktop} />
         <DesktopWidgetLayer
           persona={persona}
           onOpenProject={(projectId) => {
+            requestProjectDetail(projectId);
             handleLaunchFromDesktop('projects');
           }}
         />

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useWindowStore } from '../../../os/windowStore';
 import { PROJECTS_DATA } from './data/projectsData';
 import { ProjectDetail } from './ProjectDetail';
 import { ProjectsCatalogue } from './ProjectsCatalogue';
@@ -12,6 +13,15 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({ initialSlug = null }) 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const requestedProjectSlug = useWindowStore((state) => state.requestedProjectSlug);
+  const requestProjectDetail = useWindowStore((state) => state.requestProjectDetail);
+
+  useEffect(() => {
+    if (requestedProjectSlug !== null) {
+      setSelectedSlug(requestedProjectSlug || null);
+      requestProjectDetail(null);
+    }
+  }, [requestedProjectSlug, requestProjectDetail]);
 
   const selectedProject = selectedSlug
     ? PROJECTS_DATA.find((p) => p.slug === selectedSlug) ?? null

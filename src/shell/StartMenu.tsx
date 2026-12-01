@@ -527,7 +527,7 @@ export function StartMenu({
             type="button"
             className="start-side-item"
             onClick={() => {
-              onLaunchApp('resume');
+              onLaunchApp('my-documents');
               onClose();
             }}
           >

@@ -218,17 +218,17 @@ export function PhotoFrameWidget({
           }}
         >
           {hasItems && currentPhoto ? (
-            <div className="xp-photo-viewport">
+            <div className="xp-photo-content">
               <img
                 src={withBasePath(currentPhoto.src)}
                 alt={currentPhoto.title}
                 className="xp-photo-img"
               />
-              <span className="xp-photo-tag">{currentPhoto.type.toUpperCase()}</span>
+              <span className="xp-photo-badge">{currentPhoto.type.toUpperCase()}</span>
             </div>
           ) : (
-            <div className="xp-empty-box">
-              <span className="xp-empty-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="xp-photo-empty-state">
+              <span className="empty-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <XpAppIcon id="photos" size={32} />
               </span>
               <strong>Personal Photo Collection is Empty</strong>
@@ -241,10 +241,10 @@ export function PhotoFrameWidget({
 
         {/* Caption & Navigation Controls */}
         {hasItems && currentPhoto && (
-          <div className="xp-photo-bottom">
-            <div className="xp-photo-meta">
+          <div className="xp-photo-footer">
+            <div className="xp-photo-caption-col">
               <span className="xp-photo-title">{currentPhoto.title}</span>
-              <span className="xp-photo-sub">{currentPhoto.category}</span>
+              <span className="xp-photo-cat">{currentPhoto.category}</span>
             </div>
             <div className="xp-photo-controls">
               <button
@@ -300,7 +300,7 @@ export function PhotoFrameWidget({
             className="xp-lightbox-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="xp-lightbox-header">
+            <div className="xp-lightbox-titlebar">
               <span className="xp-lightbox-title">{currentPhoto.title}</span>
               <button
                 type="button"

@@ -15,7 +15,7 @@ export interface SpotlightProject {
 
 const SPOTLIGHT_PROJECTS: SpotlightProject[] = [
   {
-    slug: 'agricultural-tilling-robot',
+    slug: 'tilling-robot',
     title: 'Agricultural Tilling Robot',
     category: 'Hardware Prototype',
     tags: ['YIP 7.0', '24V Drivetrain', 'LiFePO4', 'GPS NMEA'],

@@ -149,4 +149,34 @@ describe('shell presentational rendering & ARIA contracts', () => {
     expect(desktopIndex).toBeGreaterThan(-1);
     expect(iconsIndex).toBeLessThan(desktopIndex);
   });
+
+  it('omits top floating Recruiter Mode pill while keeping Recruiter Mode accessible via Desktop, Start Menu, and Quick Launch', () => {
+    const shellMarkup = renderToStaticMarkup(createElement(Shell, { persona: 'personal' }));
+    expect(shellMarkup).not.toContain('shell-experience-switcher');
+    expect(shellMarkup).not.toContain('shell-recruiter-pill-btn');
+
+    expect(shellMarkup).toContain('aria-label="Recruiter Mode"');
+
+    const startMarkup = renderToStaticMarkup(
+      createElement(StartMenu, {
+        isOpen: true,
+        apps: getAppsForPersona('personal').filter((a) => a.inStartMenu),
+        onClose: () => {},
+        onLaunchApp: () => {},
+      }),
+    );
+    expect(startMarkup).toContain('Recruiter Mode &amp; Engineering Dossier');
+
+    const taskbarMarkup = renderToStaticMarkup(
+      createElement(TaskbarView, {
+        windows: [],
+        focusedWindowId: null,
+        apps: appsRecord,
+        isStartOpen: false,
+        onToggleStart: () => {},
+        onWindowClick: () => {},
+      }),
+    );
+    expect(taskbarMarkup).toContain('aria-label="Recruiter Mode"');
+  });
 });

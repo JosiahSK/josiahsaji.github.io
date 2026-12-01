@@ -285,5 +285,29 @@ describe('Project Image Asset Management & Integration', () => {
         root.unmount();
       });
     });
+
+    it('renders fallback placeholder in photo gallery when an image fails to load at runtime', async () => {
+      const tilling = PROJECTS_DATA.find((p) => p.slug === 'tilling-robot')!;
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(<ProjectPhotoGallery photos={tilling.photos!} />);
+      });
+
+      const firstImg = container.querySelector<HTMLImageElement>('.project-photo-img');
+      expect(firstImg).not.toBeNull();
+
+      await act(async () => {
+        firstImg?.dispatchEvent(new Event('error'));
+      });
+
+      const placeholder = container.querySelector('.project-photo-placeholder');
+      expect(placeholder).not.toBeNull();
+      expect(placeholder?.textContent).toContain('Place photo in canonical folder');
+
+      await act(async () => {
+        root.unmount();
+      });
+    });
   });
 });

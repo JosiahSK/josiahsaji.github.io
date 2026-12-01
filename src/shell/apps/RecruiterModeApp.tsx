@@ -12,14 +12,16 @@ import './RecruiterModeApp.css';
 
 export const RecruiterModeApp: React.FC = () => {
   const openWindow = useWindowStore((state) => state.openWindow);
+  const requestProjectDetail = useWindowStore((state) => state.requestProjectDetail);
 
   const handleOpenContact = () => {
     soundManager.playSystemSound('click');
-    openWindow('contact', 'Contact Josiah Saji');
+    openWindow('contact', 'Contact');
   };
 
-  const handleOpenProjects = () => {
+  const handleOpenProjects = (slug?: string) => {
     soundManager.playSystemSound('click');
+    requestProjectDetail(slug ?? '');
     openWindow('projects', 'Projects');
   };
 
@@ -207,7 +209,7 @@ export const RecruiterModeApp: React.FC = () => {
 
         {/* Verified Engineering Projects Showcase */}
         <section className="recruiter-section" aria-labelledby="projects-title">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e1e8f0', paddingBottom: 6 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, borderBottom: '2px solid #e1e8f0', paddingBottom: 6 }}>
             <h2 id="projects-title" className="recruiter-section-title" style={{ border: 'none', padding: 0 }}>
               <XpAppIcon id="projects" size={18} />
               <span>Verified Engineering Projects &amp; Deployments</span>
@@ -216,7 +218,7 @@ export const RecruiterModeApp: React.FC = () => {
               type="button"
               className="recruiter-proj-btn"
               style={{ flex: 'none', padding: '4px 12px' }}
-              onClick={handleOpenProjects}
+              onClick={() => handleOpenProjects()}
             >
               Open Full Projects Explorer ↗
             </button>
@@ -243,7 +245,7 @@ export const RecruiterModeApp: React.FC = () => {
                 </div>
               </div>
               <div className="recruiter-proj-actions">
-                <button type="button" className="recruiter-proj-btn" onClick={handleOpenProjects}>
+                <button type="button" className="recruiter-proj-btn" onClick={() => handleOpenProjects('ros2-mobile-robot')}>
                   View Case Study
                 </button>
                 <a
@@ -277,7 +279,7 @@ export const RecruiterModeApp: React.FC = () => {
                 </div>
               </div>
               <div className="recruiter-proj-actions">
-                <button type="button" className="recruiter-proj-btn" onClick={handleOpenProjects}>
+                <button type="button" className="recruiter-proj-btn" onClick={() => handleOpenProjects('esp32-microros-robot')}>
                   View Case Study
                 </button>
                 <a
@@ -311,7 +313,7 @@ export const RecruiterModeApp: React.FC = () => {
                 </div>
               </div>
               <div className="recruiter-proj-actions">
-                <button type="button" className="recruiter-proj-btn" onClick={handleOpenProjects}>
+                <button type="button" className="recruiter-proj-btn" onClick={() => handleOpenProjects('tilling-robot')}>
                   View Case Study
                 </button>
                 <a
@@ -345,7 +347,7 @@ export const RecruiterModeApp: React.FC = () => {
                 </div>
               </div>
               <div className="recruiter-proj-actions">
-                <button type="button" className="recruiter-proj-btn" onClick={handleOpenProjects}>
+                <button type="button" className="recruiter-proj-btn" onClick={() => handleOpenProjects('niva')}>
                   View Case Study
                 </button>
                 <button type="button" className="recruiter-proj-btn" onClick={handleOpenContact}>

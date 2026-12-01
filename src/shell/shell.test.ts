@@ -328,4 +328,16 @@ describe('shell logic - focus recovery after closing a window', () => {
       (globalThis as unknown as Record<string, unknown>).document = originalDocument;
     }
   });
+
+  it('launches shared shell folders and Recruiter Mode across both personal and company personas and records requested project slug', () => {
+    expect(launchApp('my-documents', 'company')).not.toBeNull();
+    expect(launchApp('system-info', 'company')).not.toBeNull();
+    expect(launchApp('recruiter-mode', 'company')).not.toBeNull();
+    expect(launchApp('recruiter-mode', 'personal')).not.toBeNull();
+
+    useWindowStore.getState().requestProjectDetail('tilling-robot');
+    expect(useWindowStore.getState().requestedProjectSlug).toBe('tilling-robot');
+    useWindowStore.getState().requestProjectDetail(null);
+    expect(useWindowStore.getState().requestedProjectSlug).toBeNull();
+  });
 });

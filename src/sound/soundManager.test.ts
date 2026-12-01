@@ -225,4 +225,42 @@ describe('SoundManager', () => {
     // Synthesizer must NOT be called (no silent fallback to synthesis under authentic scheme)
     expect(synthLogonSpy).not.toHaveBeenCalled();
   });
+
+  it('caches missing authentic audio status without firing repeated 404 fetches', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      headers: new Headers(),
+    } as unknown as Response);
+    global.fetch = fetchMock;
+
+    await soundManager.loadAuthenticSound('Windows XP Menu Command.wav');
+    await soundManager.loadAuthenticSound('Windows XP Menu Command.wav');
+
+    expect(soundManager.isSoundFileAvailable('Windows XP Menu Command.wav')).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('resolves playSystemSoundWithCompletion without hanging when AudioContext.resume remains pending', async () => {
+    soundManager.setSoundScheme('windows-original');
+    (window as unknown as { AudioContext: unknown }).AudioContext = class {
+      state = 'suspended';
+      currentTime = 0;
+      destination = {};
+      resume = vi.fn(() => new Promise<void>(() => {}));
+      createGain = vi.fn().mockReturnValue({
+        gain: { setValueAtTime: vi.fn() },
+        connect: vi.fn(),
+      });
+    };
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      headers: new Headers(),
+    } as unknown as Response);
+
+    const start = Date.now();
+    await soundManager.playSystemSoundWithCompletion('logoff');
+    expect(Date.now() - start).toBeLessThan(1000);
+  });
 });

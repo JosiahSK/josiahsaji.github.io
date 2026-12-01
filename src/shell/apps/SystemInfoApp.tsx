@@ -12,10 +12,14 @@ import './SystemInfoApp.css';
 export const SystemInfoApp: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'general' | 'hardware' | 'ros2'>('general');
   const closeWindow = useWindowStore((state) => state.closeWindow);
+  const windows = useWindowStore((state) => state.windows);
+  const currentWindow = windows.find((w) => w.appId === 'system-info');
 
   const handleClose = () => {
     soundManager.playSystemSound('click');
-    closeWindow('system-info');
+    if (currentWindow) {
+      closeWindow(currentWindow.id);
+    }
   };
 
   return (

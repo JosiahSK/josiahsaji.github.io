@@ -16,7 +16,9 @@ interface WindowStoreState {
   windows: WindowInstance[];
   focusedWindowId: WindowId | null;
   viewport: Viewport;
+  requestedProjectSlug: string | null;
   openWindow: (appId: string, title?: string, options?: OpenWindowOptions) => WindowId;
+  requestProjectDetail: (slug: string | null) => void;
   closeWindow: (id: WindowId) => void;
   minimizeWindow: (id: WindowId) => void;
   maximizeWindow: (id: WindowId) => void;
@@ -89,6 +91,11 @@ export const useWindowStore = create<WindowStoreState>((set, get) => ({
   windows: [],
   focusedWindowId: null,
   viewport: INITIAL_VIEWPORT,
+  requestedProjectSlug: null,
+
+  requestProjectDetail: (slug) => {
+    set({ requestedProjectSlug: slug });
+  },
 
   openWindow: (appId, title = appId, options = {}) => {
     soundManager.playSystemSound('window-open');

@@ -361,24 +361,26 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack })
           <h2 id="validation-heading" className="project-section-heading">
             Verification, Validation &amp; Test Procedures
           </h2>
-          <table className="projects-evidence-table">
-            <thead>
-              <tr>
-                <th scope="col">Test Case</th>
-                <th scope="col">Empirical Procedure</th>
-                <th scope="col">Observed Outcome</th>
-              </tr>
-            </thead>
-            <tbody>
-              {project.validationTests.map((v, idx) => (
-                <tr key={idx}>
-                  <td><strong>{v.testCase}</strong></td>
-                  <td>{v.method}</td>
-                  <td style={{ color: '#006622', fontWeight: 500 }}>{v.outcome}</td>
+          <div className="projects-evidence-table-wrapper">
+            <table className="projects-evidence-table">
+              <thead>
+                <tr>
+                  <th scope="col">Test Case</th>
+                  <th scope="col">Empirical Procedure</th>
+                  <th scope="col">Observed Outcome</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {project.validationTests.map((v, idx) => (
+                  <tr key={idx}>
+                    <td><strong>{v.testCase}</strong></td>
+                    <td>{v.method}</td>
+                    <td style={{ color: '#006622', fontWeight: 500 }}>{v.outcome}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
 
