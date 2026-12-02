@@ -69,7 +69,6 @@ export class PinballAudio {
 
     switch (event.type) {
       case 'flipper': {
-        // Classic electro-mechanical flipper solenoid thump + micro latch click
         this.tone(ctx, now, 'triangle', 175, 62, 0.055, this.getVolume(0.7));
         this.tone(ctx, now, 'square', 980, 420, 0.018, this.getVolume(0.22));
         break;
@@ -108,14 +107,6 @@ export class PinballAudio {
         const startFreq = event.rampId === 'launch-ramp' ? 392 : 493.88;
         this.tone(ctx, now, 'triangle', startFreq, startFreq * 2.1, 0.16, this.getVolume(0.68));
         this.tone(ctx, now + 0.09, 'sine', startFreq * 1.5, startFreq * 2.6, 0.14, this.getVolume(0.5));
-        break;
-      }
-      case 'black-hole': {
-        if (event.phase === 'capture') {
-          this.tone(ctx, now, 'sawtooth', 340, 130, 0.19, this.getVolume(0.52));
-        } else {
-          this.tone(ctx, now, 'triangle', 220, 660, 0.16, this.getVolume(0.65));
-        }
         break;
       }
       case 'kickback': {
@@ -189,7 +180,7 @@ export class PinballAudio {
       osc.start(startAt);
       osc.stop(startAt + durationSec + 0.02);
     } catch {
-      // Fail safely on audio hardware restrictions
+      // Ignore hardware restrictions cleanly
     }
   }
 

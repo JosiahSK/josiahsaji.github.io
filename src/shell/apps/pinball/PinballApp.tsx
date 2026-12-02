@@ -9,14 +9,9 @@ import {
 } from 'react';
 import { WindowContext } from '../../../os/Window';
 import { PinballAudio } from './PinballAudio';
-import {
-  PinballGame,
-  SPACE_CADET_MISSIONS,
-  SPACE_CADET_RANKS,
-  TABLE_HEIGHT,
-  TABLE_WIDTH,
-} from './PinballGame';
-import { renderPinballScene } from './PinballRenderer';
+import { PinballGame, TABLE_HEIGHT } from './PinballGame';
+import { RENDER_CANVAS_WIDTH, renderPinballScene } from './PinballRenderer';
+import { SpaceCadetPanelArt } from './SpaceCadetPanelArt';
 import type { FlipperSide, PinballHudSnapshot } from './types';
 import './PinballApp.css';
 
@@ -57,7 +52,7 @@ export function PinballApp() {
   const gameRef = useRef<PinballGame | null>(null);
   if (!gameRef.current) {
     gameRef.current = new PinballGame({
-      onSound: (evt: import('./types').PinballSoundEvent) => audioRef.current?.play(evt),
+      onSound: (evt) => audioRef.current?.play(evt),
     });
   }
 
@@ -69,7 +64,7 @@ export function PinballApp() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasPxSizeRef = useRef<{ width: number; height: number }>({
-    width: TABLE_WIDTH,
+    width: RENDER_CANVAS_WIDTH,
     height: TABLE_HEIGHT,
   });
 
@@ -123,8 +118,8 @@ export function PinballApp() {
     const updateCanvasSize = (): void => {
       const rect = stage.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const scale = Math.min(rect.width / TABLE_WIDTH, rect.height / TABLE_HEIGHT);
-      const cssWidth = Math.max(120, Math.floor(TABLE_WIDTH * scale));
+      const scale = Math.min(rect.width / RENDER_CANVAS_WIDTH, rect.height / TABLE_HEIGHT);
+      const cssWidth = Math.max(120, Math.floor(RENDER_CANVAS_WIDTH * scale));
       const cssHeight = Math.max(194, Math.floor(TABLE_HEIGHT * scale));
       const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
       const backingWidth = Math.max(1, Math.round(cssWidth * dpr));
@@ -491,7 +486,6 @@ export function PinballApp() {
   };
 
   const canPause = hud.phase === 'playing' || hud.phase === 'paused' || hud.phase === 'launching';
-  const nextRank = SPACE_CADET_RANKS[hud.rankIndex + 1] ?? null;
 
   const centerDeckLabel =
     hud.phase === 'ready' || hud.phase === 'launching'
@@ -513,151 +507,38 @@ export function PinballApp() {
       data-mission={hud.missionId}
       onKeyDownCapture={onRootKeyDownCapture}
     >
-      <header className="pinball-hud" aria-label="Pinball Scoreboard and Controls">
-        <div className="pinball-stats-group">
-          <div className="pinball-marquee-plaque">
-            <span className="pinball-marquee-title">3D PINBALL</span>
-            <span className="pinball-marquee-sub">SPACE CADET</span>
-          </div>
+      {/* Classic thin Windows 95/XP Menu Strip matching Game | Options | Help */}
+      <nav className="pinball-menu-strip" aria-label="Pinball Game Menu">
+        <button
+          type="button"
+          className="pinball-tool-btn"
+          onClick={handleTogglePause}
+          disabled={!canPause}
+        >
+          {hud.phase === 'paused' ? 'Resume' : 'Pause'}
+        </button>
+        <button type="button" className="pinball-tool-btn" onClick={handleRequestRestart}>
+          Restart
+        </button>
+        <button
+          type="button"
+          className="pinball-tool-btn"
+          aria-pressed={soundEnabled}
+          onClick={handleToggleSound}
+        >
+          {soundEnabled ? 'Sound On' : 'Sound Off'}
+        </button>
+        <button
+          type="button"
+          className="pinball-tool-btn"
+          aria-pressed={showHelp}
+          onClick={handleToggleHelp}
+        >
+          Help
+        </button>
+      </nav>
 
-          <div className="pinball-led-grid">
-            <div className="pinball-stat-box pinball-stat-primary">
-              <span className="pinball-stat-label">Score</span>
-              <span className="pinball-stat-value" data-testid="pinball-score">
-                {hud.score.toLocaleString('en-US')}
-              </span>
-            </div>
-
-            <div className="pinball-stat-box">
-              <span className="pinball-stat-label">Best</span>
-              <span className="pinball-stat-value" data-testid="pinball-highscore">
-                {hud.highScore.toLocaleString('en-US')}
-              </span>
-            </div>
-
-            <div className="pinball-stat-box">
-              <span className="pinball-stat-label">Mult</span>
-              <span className="pinball-stat-value">{hud.multiplier}x</span>
-            </div>
-
-            <div
-              className="pinball-stat-box"
-              aria-label={`Balls remaining: ${hud.ballsRemaining} of ${hud.totalBalls}`}
-            >
-              <span className="pinball-stat-label">Ball</span>
-              <span className="pinball-balls-row" aria-hidden="true">
-                {Array.from({ length: hud.totalBalls }, (_, idx) => (
-                  <span
-                    key={idx}
-                    className={`pinball-ball-pip${idx >= hud.ballsRemaining ? ' spent' : ''}`}
-                  />
-                ))}
-              </span>
-            </div>
-
-            <div className="pinball-stat-box pinball-shield-cell">
-              <span className="pinball-stat-label">Shield</span>
-              <span
-                className={`pinball-stat-value ${hud.reEntryShieldActive ? 'pinball-shield-on' : 'pinball-shield-off'}`}
-              >
-                {hud.reEntryShieldActive ? 'ON' : 'OFF'}
-              </span>
-            </div>
-          </div>
-
-          <div className="pinball-mission-computer" aria-label="Rank and Mission Computer">
-            <div className="pinball-rank-row">
-              <span className="pinball-stat-label">Rank</span>
-              <span className="pinball-rank-value" data-testid="pinball-rank">
-                {hud.rankTitle}
-              </span>
-            </div>
-            <div className="pinball-mission-row">
-              <span className="pinball-mission-name">{hud.missionTitle}</span>
-              <span className="pinball-mission-count">
-                {hud.missionProgress}/{hud.missionTarget}
-              </span>
-            </div>
-            <div className="pinball-mission-objective">{hud.missionObjective}</div>
-            <div className="pinball-mission-leds" aria-label="Mission indicator lights">
-              {SPACE_CADET_MISSIONS.map((m) => {
-                const done = hud.completedMissions.includes(m.id);
-                const current = hud.missionId === m.id;
-                return (
-                  <span
-                    key={m.id}
-                    className={`pinball-mission-led${done ? ' done' : current ? ' current' : ''}`}
-                    title={m.title}
-                  >
-                    {m.shortLabel}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="pinball-desktop-telemetry" aria-label="Cadet Flight Telemetry">
-            <div className="pinball-telemetry-row">
-              <span className="pinball-stat-label">Next Rank</span>
-              <span className="pinball-telemetry-val">
-                {nextRank
-                  ? `${nextRank.title} (${nextRank.minScore.toLocaleString('en-US')})`
-                  : 'MAX RANK'}
-              </span>
-            </div>
-            <div className="pinball-plunger-meter-wrap">
-              <span className="pinball-stat-label">Booster Charge</span>
-              <div className="pinball-plunger-bar">
-                <div
-                  className="pinball-plunger-fill"
-                  style={{ width: `${Math.round(hud.plungerCharge * 100)}%` }}
-                />
-              </div>
-            </div>
-            <div className="pinball-key-legend">
-              <div><span>Left Flipper</span><span>Z / A / ◀</span></div>
-              <div><span>Right Flipper</span><span>/ / D / ▶</span></div>
-              <div><span>Launch Ball</span><span>Space</span></div>
-              <div><span>Pause / Reset</span><span>P / R</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div className="pinball-toolbar-actions">
-          <button
-            type="button"
-            className="pinball-tool-btn"
-            onClick={handleTogglePause}
-            disabled={!canPause}
-          >
-            {hud.phase === 'paused' ? 'Resume' : 'Pause'}
-          </button>
-          <button type="button" className="pinball-tool-btn" onClick={handleRequestRestart}>
-            Restart
-          </button>
-          <button
-            type="button"
-            className="pinball-tool-btn"
-            aria-pressed={soundEnabled}
-            onClick={handleToggleSound}
-          >
-            {soundEnabled ? 'Sound On' : 'Sound Off'}
-          </button>
-          <button
-            type="button"
-            className="pinball-tool-btn"
-            aria-pressed={showHelp}
-            onClick={handleToggleHelp}
-          >
-            Help
-          </button>
-        </div>
-      </header>
-
-      <div className="pinball-status-strip" role="status" aria-live="polite">
-        {hud.statusBanner}
-      </div>
-
+      {/* Left Main Area: Pure Black Cabinet Backdrop + Playfield Stage */}
       <div className="pinball-stage" ref={stageRef}>
         <canvas
           ref={canvasRef}
@@ -667,32 +548,23 @@ export function PinballApp() {
         />
 
         {hud.phase === 'ready' && !showHelp && !confirmRestart && (
-          <div className="pinball-overlay" role="dialog" aria-label="Windows XP Pinball Start Screen">
-            <div className="pinball-modal-card">
-              <div className="pinball-modal-crest">3D PINBALL FOR WINDOWS</div>
-              <h2 className="pinball-modal-title">Windows XP Pinball: Space Cadet</h2>
-              <p className="pinball-modal-subtitle">
-                Complete space missions, advance from Cadet to Fleet Admiral, and defend the galaxy!
-              </p>
-              <div className="pinball-help-panel pinball-classic-keys">
-                <div>Left Flipper: <strong>ArrowLeft / A / Z</strong></div>
-                <div>Right Flipper: <strong>ArrowRight / D / /</strong></div>
-                <div>Plunger: <strong>Hold Space</strong> or <strong>LAUNCH</strong></div>
+          <div
+            className="pinball-overlay pinball-overlay-ready"
+            role="dialog"
+            aria-label="Windows XP Pinball Start Screen"
+          >
+            <div className="pinball-ready-banner">
+              <div className="pinball-ready-title">Windows XP Pinball</div>
+              <div className="pinball-ready-hint">
+                Press <strong>Space</strong> to launch · <strong>Z</strong> / <strong>/</strong> flippers
               </div>
-              {hud.highScore > 0 && (
-                <div className="pinball-modal-score">
-                  High Score: {hud.highScore.toLocaleString('en-US')}
-                </div>
-              )}
-              <div className="pinball-modal-actions">
-                <button
-                  type="button"
-                  className="pinball-primary-btn"
-                  onClick={handleStartOrNewGame}
-                >
-                  Start Game
-                </button>
-              </div>
+              <button
+                type="button"
+                className="pinball-primary-btn"
+                onClick={handleStartOrNewGame}
+              >
+                Start Game
+              </button>
             </div>
           </div>
         )}
@@ -702,7 +574,7 @@ export function PinballApp() {
             <div className="pinball-modal-card">
               <h2 className="pinball-modal-title">Game Paused</h2>
               <p className="pinball-modal-subtitle">
-                Current Rank: <strong>{hud.rankTitle}</strong> — {hud.score.toLocaleString('en-US')} pts
+                Player 1 ({hud.rankTitle}) · {hud.score.toLocaleString('en-US')} pts
               </p>
               <div className="pinball-modal-actions">
                 <button
@@ -735,8 +607,7 @@ export function PinballApp() {
                 Final Score: {hud.score.toLocaleString('en-US')}
               </div>
               <p className="pinball-modal-subtitle">
-                Rank Achieved: <strong>{hud.rankTitle}</strong> · Best Score:{' '}
-                {hud.highScore.toLocaleString('en-US')}
+                Rank: <strong>{hud.rankTitle}</strong> · Best: {hud.highScore.toLocaleString('en-US')}
               </p>
               <div className="pinball-modal-actions">
                 <button
@@ -756,7 +627,7 @@ export function PinballApp() {
             <div className="pinball-modal-card">
               <h2 className="pinball-modal-title">Restart Game?</h2>
               <p className="pinball-modal-subtitle">
-                Your current score ({hud.score.toLocaleString('en-US')}) will reset for a fresh 3
+                Your current score ({hud.score.toLocaleString('en-US')}) will reset for 3 fresh
                 balls.
               </p>
               <div className="pinball-modal-actions">
@@ -786,17 +657,16 @@ export function PinballApp() {
               <div className="pinball-help-panel">
                 <strong>Keyboard:</strong>
                 <ul>
-                  <li>Left Flipper: ArrowLeft, A, or Z</li>
-                  <li>Right Flipper: ArrowRight, D, or /</li>
-                  <li>Launch Plunger: Hold &amp; release Space</li>
-                  <li>Pause / Resume: P or Esc · Restart: R</li>
+                  <li>Left Flipper: Z, A, or ArrowLeft</li>
+                  <li>Right Flipper: /, D, or ArrowRight</li>
+                  <li>Plunger: Hold &amp; release Space</li>
+                  <li>Pause: P or Esc · Restart: R</li>
                 </ul>
-                <strong>Space Cadet Features &amp; Missions:</strong>
+                <strong>Playfield Features:</strong>
                 <ul>
-                  <li>Launch Ramp (Upper Left) &amp; Hyperspace (Upper Right)</li>
-                  <li>Black Hole Wormhole (Mid Left) &amp; Re-Entry Outlane Shield</li>
-                  <li>Pop Bumpers (100–150 pts), Fuel &amp; Satellite Banks (+1x Mult)</li>
-                  <li>Top A-B-C Lanes (flippers rotate lights!) &amp; 6 Officer Missions</li>
+                  <li>Shoot left purple ramp loop to feed left flipper</li>
+                  <li>Hit top attack bumpers (100–150 pts) &amp; target banks</li>
+                  <li>Complete top 3 lanes (+1x multiplier) &amp; missions</li>
                 </ul>
               </div>
               <div className="pinball-modal-actions">
@@ -813,6 +683,47 @@ export function PinballApp() {
         )}
       </div>
 
+      {/* Right Side: Classic Silver-Beveled Recessed Black Space Cadet Scoreboard */}
+      <aside className="pinball-hud" aria-label="Space Cadet Scoreboard">
+        {/* 1. Large Upper Space Cadet Artwork & BALL Box */}
+        <SpaceCadetPanelArt
+          ballNumber={hud.currentBallNumber}
+          ballsRemaining={hud.ballsRemaining}
+          totalBalls={hud.totalBalls}
+        />
+
+        {/* 2. Recessed Black Split Box: [ Player 1 ] | [ Score ] */}
+        <div className="sc-score-row">
+          <div className="sc-display-box sc-player-num" aria-hidden="true">
+            1
+          </div>
+          <div className="sc-display-box sc-score-val">
+            <span className="sr-only">Score </span>
+            <span data-testid="pinball-score">{hud.score.toLocaleString('en-US')}</span>
+          </div>
+        </div>
+
+        {/* 3. Recessed Black Player / Bonus / High Score Box */}
+        <div className="sc-display-box sc-player-box">
+          <div className="sc-pixel-line sc-pixel-lg">Player 1</div>
+          <div className="sc-meta-row">
+            <span>
+              Best <strong data-testid="pinball-highscore">{hud.highScore.toLocaleString('en-US')}</strong>
+            </span>
+            <span>Mult {hud.multiplier}x</span>
+          </div>
+        </div>
+
+        {/* 4. Recessed Black Lower Status & Mission Instructions Box */}
+        <div className="sc-display-box sc-status-box" role="status" aria-live="polite">
+          <div className="sc-pixel-line sc-pixel-msg">{hud.displayMessage}</div>
+          <div className="sc-mission-sub">
+            {hud.rankTitle} · {hud.missionTitle} ({hud.missionProgress}/{hud.missionTarget})
+          </div>
+        </div>
+      </aside>
+
+      {/* Bottom Slim Controls Bar */}
       <div className="pinball-controls-deck" aria-label="Touch Flipper and Plunger Controls">
         <button
           type="button"

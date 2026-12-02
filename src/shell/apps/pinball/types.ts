@@ -19,6 +19,7 @@ export interface BallState {
   vx: number;
   vy: number;
   radius: number;
+  onRamp: boolean;
 }
 
 export interface FlipperState {
@@ -96,14 +97,10 @@ export interface RampSensorState {
   cooldownTimer: number;
 }
 
-export interface BlackHoleState {
-  x: number;
-  y: number;
-  radius: number;
-  captureTimer: number;
-  cooldownTimer: number;
-  flashTimer: number;
-  points: number;
+export interface RampTravelState {
+  active: boolean;
+  progress: number;
+  duration: number;
 }
 
 export interface KickbackState {
@@ -178,7 +175,6 @@ export type PinballSoundEvent =
   | { type: 'target'; bankCompleted: boolean }
   | { type: 'lane'; setCompleted: boolean }
   | { type: 'ramp'; rampId: RampSensorState['id'] }
-  | { type: 'black-hole'; phase: 'capture' | 'eject' }
   | { type: 'kickback' }
   | { type: 'mission-complete' }
   | { type: 'rank-up'; rankTitle: string }
@@ -197,11 +193,13 @@ export interface PinballHudSnapshot {
   highScore: number;
   ballsRemaining: number;
   totalBalls: number;
+  currentBallNumber: number;
   multiplier: number;
   plungerCharge: number;
   leftFlipperPressed: boolean;
   rightFlipperPressed: boolean;
   statusBanner: string;
+  displayMessage: string;
   isNewHighScore: boolean;
   rankTitle: string;
   rankIndex: number;

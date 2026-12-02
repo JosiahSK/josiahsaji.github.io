@@ -1,6 +1,5 @@
 import type {
   BallState,
-  BlackHoleState,
   BumperState,
   FlipperSide,
   FlipperState,
@@ -15,6 +14,7 @@ import type {
   PinballSoundEvent,
   PinballStorageAdapter,
   RampSensorState,
+  RampTravelState,
   RankInfo,
   RolloverLaneState,
   SlingshotState,
@@ -43,6 +43,18 @@ const BALL_LOST_DELAY = 0.95;
 const MAX_FRAME_DT = 0.05;
 const HIGH_SCORE_STORAGE_KEY = 'xp_pinball_highscore_v1';
 
+// Elevated Purple Spiral Ramp spline (table space): mouth (116, 296) -> U-turn arch -> left inlane exit (64, 468)
+export const PURPLE_RAMP_SPINE: readonly Vec2[] = [
+  { x: 116, y: 296 },
+  { x: 108, y: 256 },
+  { x: 84, y: 228 },
+  { x: 54, y: 234 },
+  { x: 40, y: 268 },
+  { x: 44, y: 344 },
+  { x: 54, y: 416 },
+  { x: 64, y: 468 },
+] as const;
+
 export const SPACE_CADET_RANKS: readonly RankInfo[] = [
   { index: 0, title: 'Cadet', minScore: 0 },
   { index: 1, title: 'Ensign', minScore: 2500 },
@@ -57,7 +69,6 @@ export const SPACE_CADET_RANKS: readonly RankInfo[] = [
 
 interface MissionDefinition {
   id: MissionId;
-  shortLabel: string;
   title: string;
   objective: string;
   targetCount: number;
@@ -67,31 +78,27 @@ interface MissionDefinition {
 export const SPACE_CADET_MISSIONS: readonly MissionDefinition[] = [
   {
     id: 'launch-ramp',
-    shortLabel: 'LCH',
     title: 'Launch Training',
-    objective: 'Shoot Launch Ramp 2x',
+    objective: 'Shoot Purple Ramp 2x',
     targetCount: 2,
     bonusPoints: 5000,
   },
   {
     id: 're-entry',
-    shortLabel: 'RE',
-    title: 'Re-Entry Burn',
-    objective: 'Light A-B-C Top Lanes',
+    title: 'Re-entry',
+    objective: 'Light Top 3 Lanes',
     targetCount: 3,
     bonusPoints: 7500,
   },
   {
     id: 'satellite-targets',
-    shortLabel: 'SAT',
     title: 'Satellite Attack',
-    objective: 'Strike Right Targets 3x',
+    objective: 'Hit Right Targets 3x',
     targetCount: 3,
     bonusPoints: 10000,
   },
   {
     id: 'space-warp',
-    shortLabel: 'WRP',
     title: 'Space Warp',
     objective: 'Hit 8 Bumpers or Targets',
     targetCount: 8,
@@ -99,18 +106,16 @@ export const SPACE_CADET_MISSIONS: readonly MissionDefinition[] = [
   },
   {
     id: 'hyperspace',
-    shortLabel: 'HYP',
-    title: 'Hyperspace Jump',
-    objective: 'Shoot Hyperspace Ramp 2x',
+    title: 'Hyperspace',
+    objective: 'Shoot Right Orbit 2x',
     targetCount: 2,
     bonusPoints: 15000,
   },
   {
     id: 'black-hole',
-    shortLabel: 'BLK',
-    title: 'Black Hole Core',
-    objective: 'Enter Black Hole Vortex 2x',
-    targetCount: 2,
+    title: 'Cosmic Strike',
+    objective: 'Score 12 Hits On Playfield',
+    targetCount: 12,
     bonusPoints: 25000,
   },
 ] as const;
@@ -121,6 +126,20 @@ function clamp(value: number, min: number, max: number): number {
 
 function dot(ax: number, ay: number, bx: number, by: number): number {
   return ax * bx + ay * by;
+}
+
+function sampleSpline(points: readonly Vec2[], t: number): Vec2 {
+  const clampedT = clamp(t, 0, 1);
+  const segCount = points.length - 1;
+  const scaled = clampedT * segCount;
+  const idx = Math.min(segCount - 1, Math.floor(scaled));
+  const localT = scaled - idx;
+  const p0 = points[idx]!;
+  const p1 = points[idx + 1]!;
+  return {
+    x: p0.x + (p1.x - p0.x) * localT,
+    y: p0.y + (p1.y - p0.y) * localT,
+  };
 }
 
 function getDefaultStorage(): PinballStorageAdapter | null {
@@ -142,7 +161,7 @@ function buildArcSegments(
   startAngle: number,
   endAngle: number,
   steps: number,
-  restitution = 0.52,
+  restitution = 0.55,
 ): WallSegment[] {
   const segments: WallSegment[] = [];
   for (let i = 0; i < steps; i++) {
@@ -158,11 +177,15 @@ function buildArcSegments(
 }
 
 function buildStaticWalls(): WallSegment[] {
-  // Smooth outer top arch from (16, 156) up over y=16 down to (404, 156)
+  // Semi-elliptical upper dome bridging left playfield wall (16, 156) -> right shooter outer wall (404, 156)
   const archSegments = buildArcSegments(210, 156, 194, 140, Math.PI, Math.PI * 2, 28, 0.55);
+
+  // Subtle upper-right inner orbit curve (leaves >= 32px wide outer orbit path into top channels)
+  const rightOrbitGuide = buildArcSegments(260, 194, 68, 72, -0.58, 0.14, 6, 0.52);
 
   return [
     ...archSegments,
+    ...rightOrbitGuide,
 
     // Outer Left Playfield Wall -> Lower Drain Funnel (keeps >= 30px clearance under left flipper pivot)
     { a: { x: PLAYFIELD_LEFT, y: 156 }, b: { x: PLAYFIELD_LEFT, y: 540 }, restitution: 0.55 },
@@ -178,7 +201,7 @@ function buildStaticWalls(): WallSegment[] {
     { a: { x: PLAYFIELD_RIGHT, y: 156 }, b: { x: PLAYFIELD_RIGHT, y: 650 }, restitution: 0.5 },
     { a: { x: SHOOTER_DIVIDER_X, y: 650 }, b: { x: PLAYFIELD_RIGHT, y: 650 }, restitution: 0.25 },
 
-    // One-Way Re-Entry Gate at Top of Shooter Lane (ball enters playfield left, cannot return right)
+    // One-Way Re-Entry Gate at Top of Shooter Lane
     {
       a: { x: SHOOTER_DIVIDER_X, y: 76.8 },
       b: { x: SHOOTER_DIVIDER_X, y: 156 },
@@ -186,25 +209,18 @@ function buildStaticWalls(): WallSegment[] {
       oneWayNormal: { x: -1, y: 0 },
     },
 
-    // Top A - B - C Rollover Channels & Upper-Left Drop Guide (zero V-pockets)
-    { a: { x: 106, y: 92 }, b: { x: 106, y: 126 }, restitution: 0.62 },
-    { a: { x: 164, y: 82 }, b: { x: 164, y: 124 }, restitution: 0.62 },
-    { a: { x: 222, y: 82 }, b: { x: 222, y: 124 }, restitution: 0.62 },
-    { a: { x: 280, y: 92 }, b: { x: 280, y: 126 }, restitution: 0.62 },
-    { a: { x: 72, y: 57.6 }, b: { x: 106, y: 92 }, restitution: 0.65 },
+    // Top-Right Center Rollover Fin Channels (3 classic Space Cadet lanes with >= 32px clearance)
+    { a: { x: 160, y: 80 }, b: { x: 160, y: 118 }, restitution: 0.6 },
+    { a: { x: 196, y: 76 }, b: { x: 196, y: 114 }, restitution: 0.6 },
+    { a: { x: 232, y: 76 }, b: { x: 232, y: 114 }, restitution: 0.6 },
+    { a: { x: 268, y: 84 }, b: { x: 268, y: 120 }, restitution: 0.6 },
 
-    // Launch Ramp Inner Divider Rail (x=76 leaves 56px wide Launch Ramp chute & >= 32px clearance)
-    { a: { x: 76, y: 146 }, b: { x: 76, y: 204 }, restitution: 0.55 },
-
-    // Hyperspace Ramp Inner Divider Rail (x=310 leaves 56px wide Hyperspace chute & >= 32px clearance)
-    { a: { x: 310, y: 146 }, b: { x: 310, y: 204 }, restitution: 0.55 },
-
-    // Left Outlane / Inlane Divider & Feed Rail -> Left Flipper (28px left outlane, 28px vertical inlane)
-    { a: { x: 48, y: 414 }, b: { x: 48, y: 514 }, restitution: 0.48 },
+    // Left Outlane / Inlane Divider & Wire Feed Rail -> Left Flipper (28px outlane, 28px inlane)
+    { a: { x: 48, y: 422 }, b: { x: 48, y: 514 }, restitution: 0.48 },
     { a: { x: 48, y: 514 }, b: { x: 112, y: 578 }, restitution: 0.36 },
 
-    // Right Outlane / Inlane Divider & Feed Rail -> Right Flipper (28px right outlane, 28px vertical inlane)
-    { a: { x: 338, y: 414 }, b: { x: 338, y: 514 }, restitution: 0.48 },
+    // Right Outlane / Inlane Divider & Wire Feed Rail -> Right Flipper (28px outlane, 28px inlane)
+    { a: { x: 338, y: 422 }, b: { x: 338, y: 514 }, restitution: 0.48 },
     { a: { x: 338, y: 514 }, b: { x: 274, y: 578 }, restitution: 0.36 },
   ];
 }
@@ -217,7 +233,7 @@ export class PinballGame {
   public targets: TargetState[];
   public rollovers: RolloverLaneState[];
   public ramps: RampSensorState[];
-  public blackHole: BlackHoleState;
+  public rampTravel: RampTravelState = { active: false, progress: 0, duration: 0.7 };
   public kickback: KickbackState;
   public ball: BallState;
   public particles: Particle[] = [];
@@ -231,7 +247,8 @@ export class PinballGame {
   public multiplier = 1;
   public plungerCharge = 0;
   public plungerHeld = false;
-  public statusBanner = 'PRESS LAUNCH OR SPACE TO PLAY';
+  public statusBanner = 'AWAITING DEPLOYMENT';
+  public displayMessage = 'Awaiting\nDeployment';
   public isNewHighScore = false;
 
   public rankIndex = 0;
@@ -240,6 +257,7 @@ export class PinballGame {
   public completedMissions: MissionId[] = [];
   public completedMissionsTotal = 0;
   public missionFlashTimer = 0;
+  public centerRingStep = 0;
 
   private accumulator = 0;
   private ballLostTimer = 0;
@@ -262,7 +280,6 @@ export class PinballGame {
     this.targets = this.createTargets();
     this.rollovers = this.createRollovers();
     this.ramps = this.createRamps();
-    this.blackHole = this.createBlackHole();
     this.kickback = this.createKickback(true);
     this.ball = this.createShooterBall();
     this.highScore = this.loadHighScore();
@@ -275,6 +292,7 @@ export class PinballGame {
       vx: 0,
       vy: 0,
       radius: BALL_RADIUS,
+      onRamp: false,
     };
   }
 
@@ -310,56 +328,57 @@ export class PinballGame {
   }
 
   private createBumpers(): BumperState[] {
+    // Classic Space Cadet upper-left corner bumper + 3-bumper Attack Triangle (>=30px clear gaps)
     return [
       {
-        id: 'bumper-tl',
-        x: 144,
-        y: 192,
-        radius: 20,
+        id: 'bumper-cove',
+        x: 74,
+        y: 104,
+        radius: 17,
         points: 100,
         label: '100',
-        color: '#2563eb',
-        glowColor: '#60a5fa',
-        rimColor: '#e2e8f0',
+        color: '#dc2626',
+        rimColor: '#f8fafc',
+        glowColor: '#fca5a5',
+        flashTimer: 0,
+        cooldownTimer: 0,
+      },
+      {
+        id: 'bumper-tl',
+        x: 138,
+        y: 186,
+        radius: 18,
+        points: 100,
+        label: '100',
+        color: '#dc2626',
+        rimColor: '#f8fafc',
+        glowColor: '#fca5a5',
         flashTimer: 0,
         cooldownTimer: 0,
       },
       {
         id: 'bumper-tr',
-        x: 242,
-        y: 192,
-        radius: 20,
-        points: 100,
-        label: '100',
-        color: '#dc2626',
-        glowColor: '#f87171',
-        rimColor: '#fde047',
-        flashTimer: 0,
-        cooldownTimer: 0,
-      },
-      {
-        id: 'bumper-center',
-        x: PLAYFIELD_CENTER_X,
-        y: 248,
-        radius: 22,
+        x: 216,
+        y: 186,
+        radius: 18,
         points: 150,
         label: '150',
-        color: '#d97706',
-        glowColor: '#fde047',
+        color: '#dc2626',
         rimColor: '#f8fafc',
+        glowColor: '#fde047',
         flashTimer: 0,
         cooldownTimer: 0,
       },
       {
-        id: 'bumper-low',
-        x: PLAYFIELD_CENTER_X,
-        y: 324,
-        radius: 19,
+        id: 'bumper-mid',
+        x: 177,
+        y: 240,
+        radius: 18,
         points: 120,
         label: '120',
-        color: '#16a34a',
-        glowColor: '#4ade80',
-        rimColor: '#e2e8f0',
+        color: '#dc2626',
+        rimColor: '#f8fafc',
+        glowColor: '#fca5a5',
         flashTimer: 0,
         cooldownTimer: 0,
       },
@@ -372,9 +391,9 @@ export class PinballGame {
         id: 'sling-left',
         side: 'left',
         vertices: [
-          { x: 80, y: 414 },
-          { x: 80, y: 480 },
-          { x: 114, y: 514 },
+          { x: 80, y: 424 },
+          { x: 80, y: 490 },
+          { x: 114, y: 524 },
         ],
         kickSpeed: 460,
         points: 50,
@@ -385,9 +404,9 @@ export class PinballGame {
         id: 'sling-right',
         side: 'right',
         vertices: [
-          { x: 306, y: 414 },
-          { x: 306, y: 480 },
-          { x: 272, y: 514 },
+          { x: 306, y: 424 },
+          { x: 306, y: 490 },
+          { x: 272, y: 524 },
         ],
         kickSpeed: 460,
         points: 50,
@@ -399,12 +418,12 @@ export class PinballGame {
 
   private createTargets(): TargetState[] {
     return [
-      // Left Shield / Booster Bank (3 targets)
+      // Upper-Left Booster Target Bank (above Purple Ramp arch)
       {
         id: 'target-l0',
         bank: 'left',
-        a: { x: 22, y: 240 },
-        b: { x: 22, y: 268 },
+        a: { x: 22, y: 152 },
+        b: { x: 22, y: 174 },
         normal: { x: 1, y: 0 },
         points: 150,
         color: '#ef4444',
@@ -415,11 +434,11 @@ export class PinballGame {
       {
         id: 'target-l1',
         bank: 'left',
-        a: { x: 22, y: 280 },
-        b: { x: 22, y: 308 },
+        a: { x: 22, y: 180 },
+        b: { x: 22, y: 202 },
         normal: { x: 1, y: 0 },
         points: 150,
-        color: '#eab308',
+        color: '#facc15',
         lit: false,
         flashTimer: 0,
         cooldownTimer: 0,
@@ -427,21 +446,21 @@ export class PinballGame {
       {
         id: 'target-l2',
         bank: 'left',
-        a: { x: 22, y: 320 },
-        b: { x: 22, y: 348 },
+        a: { x: 22, y: 208 },
+        b: { x: 22, y: 230 },
         normal: { x: 1, y: 0 },
         points: 150,
-        color: '#22c55e',
+        color: '#3b82f6',
         lit: false,
         flashTimer: 0,
         cooldownTimer: 0,
       },
-      // Right Satellite Attack Bank (3 targets)
+      // Right Mission Target Bank
       {
         id: 'target-r0',
         bank: 'right',
-        a: { x: 364, y: 232 },
-        b: { x: 364, y: 260 },
+        a: { x: 364, y: 248 },
+        b: { x: 364, y: 272 },
         normal: { x: -1, y: 0 },
         points: 200,
         color: '#3b82f6',
@@ -452,11 +471,11 @@ export class PinballGame {
       {
         id: 'target-r1',
         bank: 'right',
-        a: { x: 364, y: 272 },
-        b: { x: 364, y: 300 },
+        a: { x: 364, y: 280 },
+        b: { x: 364, y: 304 },
         normal: { x: -1, y: 0 },
         points: 200,
-        color: '#eab308',
+        color: '#facc15',
         lit: false,
         flashTimer: 0,
         cooldownTimer: 0,
@@ -465,7 +484,7 @@ export class PinballGame {
         id: 'target-r2',
         bank: 'right',
         a: { x: 364, y: 312 },
-        b: { x: 364, y: 340 },
+        b: { x: 364, y: 336 },
         normal: { x: -1, y: 0 },
         points: 200,
         color: '#ef4444',
@@ -478,9 +497,9 @@ export class PinballGame {
 
   private createRollovers(): RolloverLaneState[] {
     return [
-      { id: 'lane-a', label: 'A', x: 135, y: 104, radius: 13, lit: false, wasInside: false, flashTimer: 0 },
-      { id: 'lane-b', label: 'B', x: PLAYFIELD_CENTER_X, y: 98, radius: 13, lit: false, wasInside: false, flashTimer: 0 },
-      { id: 'lane-c', label: 'C', x: 251, y: 104, radius: 13, lit: false, wasInside: false, flashTimer: 0 },
+      { id: 'lane-1', label: '1', x: 178, y: 98, radius: 12, lit: false, wasInside: false, flashTimer: 0 },
+      { id: 'lane-2', label: '2', x: 214, y: 94, radius: 12, lit: false, wasInside: false, flashTimer: 0 },
+      { id: 'lane-3', label: '3', x: 250, y: 100, radius: 12, lit: false, wasInside: false, flashTimer: 0 },
     ];
   }
 
@@ -488,47 +507,35 @@ export class PinballGame {
     return [
       {
         id: 'launch-ramp',
-        name: 'LAUNCH RAMP',
-        x: 46,
-        y: 176,
-        radius: 15,
+        name: 'PURPLE RAMP',
+        x: 116,
+        y: 296,
+        radius: 16,
         requireUpwardVy: true,
-        points: 450,
-        color: '#facc15',
+        points: 500,
+        color: '#c084fc',
         flashTimer: 0,
         cooldownTimer: 0,
       },
       {
         id: 'hyperspace-ramp',
-        name: 'HYPERSPACE',
-        x: 340,
-        y: 176,
+        name: 'ORBIT LOOP',
+        x: 344,
+        y: 198,
         radius: 15,
         requireUpwardVy: true,
         points: 600,
-        color: '#38bdf8',
+        color: '#60a5fa',
         flashTimer: 0,
         cooldownTimer: 0,
       },
     ];
   }
 
-  private createBlackHole(): BlackHoleState {
-    return {
-      x: 118,
-      y: 302,
-      radius: 14,
-      captureTimer: 0,
-      cooldownTimer: 0,
-      flashTimer: 0,
-      points: 350,
-    };
-  }
-
   private createKickback(active = true): KickbackState {
     return {
       x: 32,
-      y: 502,
+      y: 506,
       radius: 14,
       active,
       flashTimer: 0,
@@ -594,6 +601,7 @@ export class PinballGame {
     this.completedMissions = [];
     this.completedMissionsTotal = 0;
     this.missionFlashTimer = 0;
+    this.centerRingStep = 0;
     this.plungerCharge = 0;
     this.plungerHeld = false;
     this.ballLostTimer = 0;
@@ -607,11 +615,12 @@ export class PinballGame {
     this.targets = this.createTargets();
     this.rollovers = this.createRollovers();
     this.ramps = this.createRamps();
-    this.blackHole = this.createBlackHole();
+    this.rampTravel = { active: false, progress: 0, duration: 0.7 };
     this.kickback = this.createKickback(true);
     this.ball = this.createShooterBall();
     this.phase = 'launching';
-    this.statusBanner = `CADET • MISSION 1: ${this.getCurrentMissionDef().title.toUpperCase()}`;
+    this.statusBanner = 'AWAITING DEPLOYMENT';
+    this.displayMessage = 'Awaiting\nDeployment';
     this.onSound?.({ type: 'start' });
   }
 
@@ -665,11 +674,12 @@ export class PinballGame {
     this.ball.y = SHOOTER_REST_Y;
     this.ball.vx = -6 - clampedCharge * 12;
     this.ball.vy = -(880 + clampedCharge * 410);
+    this.ball.onRamp = false;
     this.plungerCharge = 0;
     this.plungerHeld = false;
     this.phase = 'playing';
-    const currentBallNum = this.totalBalls - this.ballsRemaining + 1;
-    this.statusBanner = `BALL ${currentBallNum} • ${this.getCurrentMissionDef().title.toUpperCase()}`;
+    this.statusBanner = `BALL ${this.totalBalls - this.ballsRemaining + 1} IN PLAY`;
+    this.displayMessage = 'Hit Mission\nTargets To\nSelect Mission';
     this.onSound?.({ type: 'launch', charge: clampedCharge });
     this.spawnParticles(SHOOTER_SPAWN_X, SHOOTER_REST_Y + 8, '#fde047', 10);
     return true;
@@ -683,6 +693,7 @@ export class PinballGame {
     this.phase = 'paused';
     this.releaseAllControls();
     this.statusBanner = 'PAUSED';
+    this.displayMessage = 'Game\nPaused';
   }
 
   public resume(): void {
@@ -692,10 +703,11 @@ export class PinballGame {
     this.phase = this.phaseBeforePause ?? 'playing';
     this.phaseBeforePause = null;
     if (this.phase === 'launching') {
-      this.statusBanner = 'LAUNCH BALL!';
+      this.statusBanner = 'AWAITING DEPLOYMENT';
+      this.displayMessage = 'Awaiting\nDeployment';
     } else if (this.phase === 'playing') {
-      const currentBallNum = this.totalBalls - this.ballsRemaining + 1;
-      this.statusBanner = `BALL ${currentBallNum} • ${this.getCurrentMissionDef().title.toUpperCase()}`;
+      this.statusBanner = `BALL ${this.totalBalls - this.ballsRemaining + 1} IN PLAY`;
+      this.displayMessage = `${this.getCurrentMissionDef().title}\n${this.missionProgress} / ${this.getCurrentMissionDef().targetCount}`;
     }
   }
 
@@ -765,7 +777,6 @@ export class PinballGame {
       return;
     }
 
-    // Feature cooldowns & timers
     for (const bumper of this.bumpers) {
       if (bumper.cooldownTimer > 0) bumper.cooldownTimer = Math.max(0, bumper.cooldownTimer - dt);
     }
@@ -778,35 +789,26 @@ export class PinballGame {
     for (const ramp of this.ramps) {
       if (ramp.cooldownTimer > 0) ramp.cooldownTimer = Math.max(0, ramp.cooldownTimer - dt);
     }
-    if (this.blackHole.cooldownTimer > 0) {
-      this.blackHole.cooldownTimer = Math.max(0, this.blackHole.cooldownTimer - dt);
-    }
     if (this.kickback.cooldownTimer > 0) {
       this.kickback.cooldownTimer = Math.max(0, this.kickback.cooldownTimer - dt);
     }
-    if (this.kickback.active && this.kickback.remainingFreeSaveSeconds > 0) {
-      this.kickback.remainingFreeSaveSeconds = Math.max(0, this.kickback.remainingFreeSaveSeconds - dt);
-    }
 
-    // Handle active Black Hole vortex capture/swirl before normal ball integration
-    if (this.blackHole.captureTimer > 0) {
-      this.blackHole.captureTimer = Math.max(0, this.blackHole.captureTimer - dt);
-      const swirlPhase = (0.34 - this.blackHole.captureTimer) * 26;
-      this.ball.x = this.blackHole.x + Math.cos(swirlPhase) * 3.5;
-      this.ball.y = this.blackHole.y + Math.sin(swirlPhase) * 3.5;
+    // Elevated Purple Spiral Ramp ride
+    if (this.rampTravel.active) {
+      this.rampTravel.progress = Math.min(1, this.rampTravel.progress + dt / this.rampTravel.duration);
+      const pos = sampleSpline(PURPLE_RAMP_SPINE, this.rampTravel.progress);
+      this.ball.x = pos.x;
+      this.ball.y = pos.y;
       this.ball.vx = 0;
       this.ball.vy = 0;
+      this.ball.onRamp = true;
       this.advanceFlipperAngles(dt);
 
-      if (this.blackHole.captureTimer <= 0) {
-        this.ball.x = this.blackHole.x + 14;
-        this.ball.y = this.blackHole.y + 10;
-        this.ball.vx = 320;
-        this.ball.vy = 210;
-        this.blackHole.cooldownTimer = 2.6;
-        this.blackHole.flashTimer = 0.4;
-        this.spawnParticles(this.blackHole.x, this.blackHole.y, '#c084fc', 14);
-        this.onSound?.({ type: 'black-hole', phase: 'eject' });
+      if (this.rampTravel.progress >= 1) {
+        this.rampTravel.active = false;
+        this.ball.onRamp = false;
+        this.ball.vx = 18;
+        this.ball.vy = 230;
       }
       return;
     }
@@ -818,12 +820,10 @@ export class PinballGame {
     for (let s = 0; s < substeps; s++) {
       this.advanceFlipperAngles(subDt);
 
-      // Gravity + subtle table rolling drag
       this.ball.vy += GRAVITY * subDt;
       this.ball.vx *= 1 - 0.035 * subDt;
       this.ball.vy *= 1 - 0.035 * subDt;
 
-      // Clamp speed before integrating position
       const curSpeed = Math.hypot(this.ball.vx, this.ball.vy);
       if (curSpeed > MAX_BALL_SPEED) {
         const scale = MAX_BALL_SPEED / curSpeed;
@@ -834,7 +834,6 @@ export class PinballGame {
       this.ball.x += this.ball.vx * subDt;
       this.ball.y += this.ball.vy * subDt;
 
-      // Resolve collisions
       this.collideWalls();
       this.collideBumpers();
       this.collideSlingshots();
@@ -843,15 +842,12 @@ export class PinballGame {
       this.collideFlipper(this.flippers.right);
       this.enforceOuterPlayfieldClamp();
 
-      // Interactive playfield sensors
       this.checkRolloverLanes();
-      this.checkRampSensors();
-      this.checkKickbackShield();
-      if (this.checkBlackHoleEntry()) {
+      if (this.checkRampSensors()) {
         return;
       }
+      this.checkKickbackShield();
 
-      // Check ball drain (only when inside playfield center gap, never inside shooter lane)
       if (this.ball.y - this.ball.radius > DRAIN_Y && this.ball.x < SHOOTER_DIVIDER_X) {
         this.handleBallDrained();
         return;
@@ -968,11 +964,13 @@ export class PinballGame {
         if (bumper.cooldownTimer <= 0) {
           bumper.cooldownTimer = 0.08;
           bumper.flashTimer = 0.24;
+          this.centerRingStep = (this.centerRingStep + 1) % 14;
           const pts = this.addScore(bumper.points);
-          this.spawnFloatingText(bumper.x, bumper.y - bumper.radius - 6, `+${pts}`, bumper.glowColor);
-          this.spawnParticles(bumper.x + nx * bumper.radius, bumper.y + ny * bumper.radius, bumper.glowColor, 8);
+          this.spawnFloatingText(bumper.x, bumper.y - bumper.radius - 6, `+${pts}`, '#fde047');
+          this.spawnParticles(bumper.x + nx * bumper.radius, bumper.y + ny * bumper.radius, '#fca5a5', 6);
           this.onSound?.({ type: 'bumper', pitchIndex: i });
           this.advanceMissionIfMatching('space-warp');
+          this.advanceMissionIfMatching('black-hole');
         }
       }
     }
@@ -1009,8 +1007,8 @@ export class PinballGame {
           const pts = this.addScore(sling.points);
           const midX = (top.x + innerBottom.x) / 2;
           const midY = (top.y + innerBottom.y) / 2;
-          this.spawnFloatingText(midX, midY - 12, `+${pts}`, '#fb923c');
-          this.spawnParticles(midX, midY, '#fb923c', 7);
+          this.spawnFloatingText(midX, midY - 12, `+${pts}`, '#93c5fd');
+          this.spawnParticles(midX, midY, '#60a5fa', 6);
           this.onSound?.({ type: 'slingshot' });
         }
       }
@@ -1024,6 +1022,7 @@ export class PinballGame {
         target.cooldownTimer = 0.16;
         target.flashTimer = 0.32;
         target.lit = true;
+        this.centerRingStep = (this.centerRingStep + 1) % 14;
 
         this.ball.vx += target.normal.x * 95;
 
@@ -1041,21 +1040,17 @@ export class PinballGame {
             this.kickback.active = true;
             this.kickback.flashTimer = 0.35;
           }
-          this.spawnFloatingText(
-            PLAYFIELD_CENTER_X,
-            midY - 10,
-            `${target.bank === 'left' ? 'FUEL' : 'SATELLITE'} BANK +${pts + bonusPts}!`,
-            '#fde047',
-          );
-          this.spawnParticles(midX, midY, '#fde047', 12);
+          this.spawnFloatingText(PLAYFIELD_CENTER_X, midY - 8, `+${pts + bonusPts}`, '#fde047');
+          this.spawnParticles(midX, midY, '#fde047', 10);
           for (const t of bankTargets) {
             t.lit = false;
             t.flashTimer = 0.4;
           }
-          this.statusBanner = `${target.bank === 'left' ? 'RE-ENTRY SHIELD ON • ' : ''}${this.multiplier}X BONUS`;
+          this.statusBanner = `BONUS AWARDED +${bonusPts}`;
+          this.displayMessage = `Bonus\nAwarded\n+${bonusPts}`;
         } else {
-          this.spawnFloatingText(midX + target.normal.x * 26, midY, `+${pts}`, target.color);
-          this.spawnParticles(midX, midY, target.color, 6);
+          this.spawnFloatingText(midX + target.normal.x * 24, midY, `+${pts}`, target.color);
+          this.spawnParticles(midX, midY, target.color, 5);
         }
 
         this.onSound?.({ type: 'target', bankCompleted: bankComplete });
@@ -1063,6 +1058,7 @@ export class PinballGame {
           this.advanceMissionIfMatching('satellite-targets');
         }
         this.advanceMissionIfMatching('space-warp');
+        this.advanceMissionIfMatching('black-hole');
       }
     }
   }
@@ -1160,6 +1156,7 @@ export class PinballGame {
         const wasAlreadyLit = lane.lit;
         lane.lit = true;
         lane.flashTimer = 0.25;
+        this.centerRingStep = (this.centerRingStep + 1) % 14;
         const pts = this.addScore(100);
         const allLit = this.rollovers.every((l) => l.lit);
         if (allLit) {
@@ -1167,18 +1164,14 @@ export class PinballGame {
           this.bumpMultiplier();
           this.kickback.active = true;
           this.kickback.flashTimer = 0.35;
-          this.spawnFloatingText(
-            PLAYFIELD_CENTER_X,
-            142,
-            `RE-ENTRY +${pts + bonusPts}!`,
-            '#fde047',
-          );
-          this.spawnParticles(PLAYFIELD_CENTER_X, 110, '#fde047', 12);
+          this.spawnFloatingText(PLAYFIELD_CENTER_X, 138, `+${pts + bonusPts}`, '#fde047');
+          this.spawnParticles(PLAYFIELD_CENTER_X, 108, '#fde047', 10);
           for (const l of this.rollovers) {
             l.lit = false;
             l.flashTimer = 0.35;
           }
-          this.statusBanner = `A-B-C COMPLETE • ${this.multiplier}X BONUS`;
+          this.statusBanner = `BONUS MULTIPLIER ${this.multiplier}X`;
+          this.displayMessage = `Bonus\nAwarded\n${this.multiplier}x`;
           if (this.getCurrentMissionDef().id === 're-entry') {
             this.advanceMissionIfMatching('re-entry', 3);
           }
@@ -1195,29 +1188,40 @@ export class PinballGame {
     }
   }
 
-  private checkRampSensors(): void {
+  private checkRampSensors(): boolean {
     for (const ramp of this.ramps) {
       if (ramp.cooldownTimer > 0) continue;
       const dist = Math.hypot(this.ball.x - ramp.x, this.ball.y - ramp.y);
       if (dist > ramp.radius + this.ball.radius * 0.6) continue;
-      if (ramp.requireUpwardVy && this.ball.vy > -120) continue;
+      if (ramp.requireUpwardVy && this.ball.vy > -130) continue;
 
-      ramp.cooldownTimer = 1.1;
-      ramp.flashTimer = 0.45;
-      // Assist crisp ramp climb up toward upper orbit without altering free physics
-      this.ball.vy = Math.min(this.ball.vy, -640);
+      ramp.cooldownTimer = 1.2;
+      ramp.flashTimer = 0.55;
+      this.centerRingStep = (this.centerRingStep + 2) % 14;
       const pts = this.addScore(ramp.points);
-      this.spawnFloatingText(ramp.x + (ramp.id === 'launch-ramp' ? 30 : -30), ramp.y - 14, `${ramp.name} +${pts}`, ramp.color);
-      this.spawnParticles(ramp.x, ramp.y, ramp.color, 11);
-      this.statusBanner = `${ramp.name} SHOT! +${pts}`;
+      this.spawnFloatingText(ramp.x, ramp.y - 14, `+${pts}`, '#fde047');
+      this.spawnParticles(ramp.x, ramp.y, ramp.color, 10);
       this.onSound?.({ type: 'ramp', rampId: ramp.id });
 
       if (ramp.id === 'launch-ramp') {
+        this.rampTravel = { active: true, progress: 0, duration: 0.68 };
+        this.ball.vx = 0;
+        this.ball.vy = 0;
+        this.ball.onRamp = true;
+        this.statusBanner = 'RAMP BONUS';
+        this.displayMessage = `Ramp Shot\n+${pts}`;
         this.advanceMissionIfMatching('launch-ramp');
-      } else if (ramp.id === 'hyperspace-ramp') {
+        return true;
+      }
+
+      if (ramp.id === 'hyperspace-ramp') {
+        this.ball.vy = Math.min(this.ball.vy, -650);
+        this.statusBanner = 'HYPERSPACE ORBIT';
+        this.displayMessage = `Orbit Shot\n+${pts}`;
         this.advanceMissionIfMatching('hyperspace');
       }
     }
+    return false;
   }
 
   private checkKickbackShield(): void {
@@ -1230,32 +1234,12 @@ export class PinballGame {
       this.ball.vx = 145;
       this.ball.vy = -780;
       const pts = this.addScore(250);
-      this.spawnFloatingText(this.kickback.x + 42, this.kickback.y - 16, `RE-ENTRY SAVE +${pts}`, '#4ade80');
-      this.spawnParticles(this.kickback.x, this.kickback.y, '#4ade80', 12);
-      this.statusBanner = 'RE-ENTRY SHIELD SAVED BALL!';
+      this.spawnFloatingText(this.kickback.x + 36, this.kickback.y - 16, `+${pts}`, '#4ade80');
+      this.spawnParticles(this.kickback.x, this.kickback.y, '#4ade80', 10);
+      this.statusBanner = 'RE-ENTRY SHIELD';
+      this.displayMessage = 'Ball\nSaved!';
       this.onSound?.({ type: 'kickback' });
     }
-  }
-
-  private checkBlackHoleEntry(): boolean {
-    if (this.blackHole.cooldownTimer > 0 || this.blackHole.captureTimer > 0) return false;
-    const dist = Math.hypot(this.ball.x - this.blackHole.x, this.ball.y - this.blackHole.y);
-    if (dist >= this.blackHole.radius + 2) return false;
-
-    this.blackHole.captureTimer = 0.34;
-    this.blackHole.flashTimer = 0.45;
-    this.ball.x = this.blackHole.x;
-    this.ball.y = this.blackHole.y;
-    this.ball.vx = 0;
-    this.ball.vy = 0;
-
-    const pts = this.addScore(this.blackHole.points);
-    this.spawnFloatingText(this.blackHole.x + 36, this.blackHole.y - 18, `BLACK HOLE +${pts}`, '#c084fc');
-    this.spawnParticles(this.blackHole.x, this.blackHole.y, '#c084fc', 12);
-    this.statusBanner = `BLACK HOLE VORTEX! +${pts}`;
-    this.onSound?.({ type: 'black-hole', phase: 'capture' });
-    this.advanceMissionIfMatching('black-hole');
-    return true;
   }
 
   private advanceMissionIfMatching(missionId: MissionId, increment = 1): void {
@@ -1265,10 +1249,10 @@ export class PinballGame {
     }
     this.missionProgress = Math.min(def.targetCount, this.missionProgress + increment);
     if (this.missionProgress < def.targetCount) {
+      this.displayMessage = `${def.title}\n${this.missionProgress} / ${def.targetCount}`;
       return;
     }
 
-    // Complete current mission!
     const bonusAwarded = this.addScore(def.bonusPoints);
     this.completedMissionsTotal += 1;
     if (!this.completedMissions.includes(def.id)) {
@@ -1277,26 +1261,18 @@ export class PinballGame {
     this.bumpMultiplier();
     this.kickback.active = true;
     this.missionFlashTimer = 0.9;
-    this.spawnFloatingText(
-      PLAYFIELD_CENTER_X,
-      368,
-      `MISSION COMPLETE +${bonusAwarded}!`,
-      '#fde047',
-    );
-    this.spawnParticles(PLAYFIELD_CENTER_X, 380, '#fde047', 16);
+    this.spawnFloatingText(PLAYFIELD_CENTER_X, 344, `+${bonusAwarded}`, '#fde047');
+    this.spawnParticles(PLAYFIELD_CENTER_X, 398, '#fde047', 14);
     this.onSound?.({ type: 'mission-complete' });
 
-    // Check full 6-mission Space Cadet Sector Clear
     if (this.completedMissions.length >= SPACE_CADET_MISSIONS.length) {
-      this.addScore(30000);
+      const megaBonus = this.addScore(30000);
       this.completedMissions = [];
-      this.statusBanner = 'ALL MISSIONS COMPLETE • GALAXY BONUS!';
+      this.statusBanner = `MISSION COMPLETE +${megaBonus}`;
+      this.displayMessage = `Mission\nComplete\n+${megaBonus}`;
     } else {
-      const nextIndex = (this.missionIndex + 1) % SPACE_CADET_MISSIONS.length;
-      const nextMission = SPACE_CADET_MISSIONS[nextIndex];
-      this.statusBanner = nextMission
-        ? `${def.title.toUpperCase()} DONE • NEXT: ${nextMission.title.toUpperCase()}`
-        : `${def.title.toUpperCase()} COMPLETE!`;
+      this.statusBanner = `MISSION ACCEPTED +${bonusAwarded}`;
+      this.displayMessage = `Mission\nAccepted\n${bonusAwarded}`;
     }
 
     this.missionIndex = (this.missionIndex + 1) % SPACE_CADET_MISSIONS.length;
@@ -1350,8 +1326,9 @@ export class PinballGame {
       this.rankIndex = nextIdx;
       const rank = this.getCurrentRankInfo();
       this.missionFlashTimer = Math.max(this.missionFlashTimer, 0.75);
-      this.spawnFloatingText(PLAYFIELD_CENTER_X, 412, `PROMOTED: ${rank.title.toUpperCase()}!`, '#38bdf8');
-      this.statusBanner = `PROMOTED TO ${rank.title.toUpperCase()}!`;
+      this.spawnFloatingText(PLAYFIELD_CENTER_X, 380, rank.title.toUpperCase(), '#38bdf8');
+      this.statusBanner = `PROMOTED: ${rank.title.toUpperCase()}`;
+      this.displayMessage = `Rank Up!\n${rank.title}`;
       this.onSound?.({ type: 'rank-up', rankTitle: rank.title });
     }
   }
@@ -1371,7 +1348,8 @@ export class PinballGame {
     this.statusBanner =
       this.ballsRemaining > 0
         ? `BALL LOST — ${this.ballsRemaining} LEFT`
-        : 'FINAL BALL LOST';
+        : 'GAME OVER';
+    this.displayMessage = this.ballsRemaining > 0 ? 'Ball Lost\nStand By' : 'Game\nOver';
     this.onSound?.({ type: 'drain' });
   }
 
@@ -1382,11 +1360,12 @@ export class PinballGame {
       this.kickback = this.createKickback(true);
       this.ball = this.createShooterBall();
       this.phase = 'launching';
-      const nextBallNum = this.totalBalls - this.ballsRemaining + 1;
-      this.statusBanner = `BALL ${nextBallNum} • ${this.getCurrentMissionDef().title.toUpperCase()}`;
+      this.statusBanner = 'AWAITING DEPLOYMENT';
+      this.displayMessage = 'Awaiting\nDeployment';
     } else {
       this.phase = 'game-over';
       this.statusBanner = this.isNewHighScore ? 'GAME OVER — NEW HIGH SCORE!' : 'GAME OVER';
+      this.displayMessage = 'Game\nOver';
       this.onSound?.({ type: 'game-over' });
     }
   }
@@ -1442,9 +1421,6 @@ export class PinballGame {
     for (const r of this.ramps) {
       if (r.flashTimer > 0) r.flashTimer = Math.max(0, r.flashTimer - dt);
     }
-    if (this.blackHole.flashTimer > 0) {
-      this.blackHole.flashTimer = Math.max(0, this.blackHole.flashTimer - dt);
-    }
     if (this.kickback.flashTimer > 0) {
       this.kickback.flashTimer = Math.max(0, this.kickback.flashTimer - dt);
     }
@@ -1480,17 +1456,21 @@ export class PinballGame {
   public getHudSnapshot(): PinballHudSnapshot {
     const def = this.getCurrentMissionDef();
     const rank = this.getCurrentRankInfo();
+    const currentBallNumber =
+      this.ballsRemaining > 0 ? Math.min(this.totalBalls, this.totalBalls - this.ballsRemaining + 1) : this.totalBalls;
     return {
       phase: this.phase,
       score: this.score,
       highScore: this.highScore,
       ballsRemaining: this.ballsRemaining,
       totalBalls: this.totalBalls,
+      currentBallNumber,
       multiplier: this.multiplier,
       plungerCharge: this.plungerCharge,
       leftFlipperPressed: this.flippers.left.isPressed,
       rightFlipperPressed: this.flippers.right.isPressed,
       statusBanner: this.statusBanner,
+      displayMessage: this.displayMessage,
       isNewHighScore: this.isNewHighScore,
       rankTitle: rank.title,
       rankIndex: this.rankIndex,

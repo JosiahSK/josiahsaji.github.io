@@ -250,16 +250,16 @@ describe('PinballApp & Portfolio Desktop Integration', () => {
 describe('Space Cadet Classic Console, Officer Rank, and Mission LEDs', () => {
   it('renders classic Space Cadet Rank, Active Mission, and all 6 Mission LEDs', () => {
     const markup = renderToStaticMarkup(createElement(PinballApp));
-    expect(markup).toContain('SPACE CADET');
-    expect(markup).toContain('Rank');
-    expect(markup).toContain('Cadet');
+    expect(markup).toContain('3D Pinball');
+    expect(markup).toContain('pace Cadet');
+    expect(markup).toContain('BALL');
     expect(markup).toContain('Launch Training');
-    expect(markup).toContain('Shoot Launch Ramp 2x');
-    for (const pip of ['LCH', 'RE', 'SAT', 'WRP', 'HYP', 'BLK']) {
-      expect(markup).toContain(pip);
+    expect(markup).toContain('Player 1');
+    for (const token of ['Awaiting', 'Deployment']) {
+      expect(markup).toContain(token);
     }
 
     const app = getRegisteredApp('pinball');
-    expect(app?.defaultBounds).toEqual({ width: 670, height: 640 });
+    expect(app?.defaultBounds).toEqual({ width: 650, height: 530 });
   });
 });

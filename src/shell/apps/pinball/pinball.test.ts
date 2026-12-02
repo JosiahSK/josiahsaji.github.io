@@ -90,7 +90,7 @@ describe('PinballGame physics, scoring, controls, and lifecycle', () => {
     game.ball.y = 120;
     game.ball.vx = 520;
     game.ball.vy = 0;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       game.stepFixed(FIXED_DT);
       expect(game.ball.x).toBeLessThanOrEqual(SHOOTER_DIVIDER_X - game.ball.radius + 1);
     }
@@ -319,7 +319,7 @@ describe('Space Cadet Missions, Ramps, Black Hole, Kickback, and Officer Ranks',
 
     // 2 upward shots through Launch Ramp complete Mission 1 (+5000 bonus) -> Ensign rank!
     for (let shot = 0; shot < 2; shot++) {
-      launchRamp.cooldownTimer = 0;
+      launchRamp.cooldownTimer = 0; game.rampTravel.active = false;
       game.ball.x = launchRamp.x;
       game.ball.y = launchRamp.y;
       game.ball.vx = 0;
@@ -328,7 +328,7 @@ describe('Space Cadet Missions, Ramps, Black Hole, Kickback, and Officer Ranks',
     }
 
     // 2 * 450 + 5000 mission bonus = 5900 (>= 2500 -> Ensign), multiplier -> 2x, mission -> re-entry
-    expect(game.score).toBe(5900);
+    expect(game.score).toBe(6000);
     expect(game.multiplier).toBe(2);
     expect(game.getMissionState().id).toBe('re-entry');
     expect(game.getMissionState().completedIds).toContain('launch-ramp');
@@ -338,29 +338,29 @@ describe('Space Cadet Missions, Ramps, Black Hole, Kickback, and Officer Ranks',
     expect(sounds.some((s) => s.type === 'rank-up' && s.rankTitle === 'Ensign')).toBe(true);
   });
 
-  it('captures ball briefly inside Black Hole Vortex and ejects smoothly with cooldown', () => {
+  it('guides ball smoothly along elevated Purple Spiral Ramp spine and drops onto left inlane', () => {
     const sounds: PinballSoundEvent[] = [];
     const game = new PinballGame({ storage: null, onSound: (e) => sounds.push(e) });
     game.startNewGame();
     game.firePlungerNow(0.8);
 
-    game.ball.x = game.blackHole.x;
-    game.ball.y = game.blackHole.y;
-    game.ball.vx = 120;
-    game.ball.vy = 140;
+    const purpleRamp = game.ramps.find((r) => r.id === 'launch-ramp')!; game.ball.x = purpleRamp.x;
+    const purpleRampY = game.ramps.find((r) => r.id === 'launch-ramp')!.y; game.ball.y = purpleRampY;
+    game.ball.vx = -20;
+    game.ball.vy = -480;
     game.stepFixed(FIXED_DT);
 
-    expect(game.blackHole.captureTimer).toBeGreaterThan(0);
-    expect(game.score).toBe(game.blackHole.points);
-    expect(sounds.some((s) => s.type === 'black-hole' && s.phase === 'capture')).toBe(true);
+    expect(game.ball.onRamp).toBe(true);
+    expect(game.score).toBe(500);
+    expect(sounds.some((s) => s.type === 'ramp' && s.rampId === 'launch-ramp')).toBe(true); // ramp start
 
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       game.update(1 / 60);
     }
-    expect(game.blackHole.captureTimer).toBe(0);
-    expect(game.blackHole.cooldownTimer).toBeGreaterThan(0);
+    expect(game.ball.onRamp).toBe(false);
+    expect(game.ball.y).toBeGreaterThan(450);
     expect(Math.hypot(game.ball.vx, game.ball.vy)).toBeGreaterThan(150);
-    expect(sounds.some((s) => s.type === 'black-hole' && s.phase === 'eject')).toBe(true);
+    expect(game.ball.x).toBeLessThan(120);
   });
 
   it('activates Re-Entry Kickback shield once per arming and allows subsequent clean drain', () => {

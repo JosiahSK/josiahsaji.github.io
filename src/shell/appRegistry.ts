@@ -215,7 +215,7 @@ export const APP_REGISTRY: RegisteredApp[] = [
     inStartMenu: true,
     iconId: 'pinball',
     glyph: 'pinball',
-    defaultBounds: { width: 670, height: 640 },
+    defaultBounds: { width: 650, height: 530 },
   },
 
   // Company Apps

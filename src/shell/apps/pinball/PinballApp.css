@@ -1,4 +1,4 @@
-/* Scoped styles for Windows XP 3D Pinball: Space Cadet — hardened against XP.css overrides */
+/* Scoped styles reconstructing Windows XP 3D Pinball: Space Cadet cabinetry */
 
 .pinball-app {
   display: flex;
@@ -8,241 +8,54 @@
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #1b2238 0%, #0d1222 100%);
-  color: #f1f5f9;
+  background: #000000;
+  color: #e2e8f0;
   font-family: Tahoma, 'MS Sans Serif', Verdana, sans-serif;
   font-size: 11px;
-  padding: 5px;
-  gap: 5px;
+  padding: 0;
+  gap: 0;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Classic Windows 95 / XP beveled cabinetry scoreboard console */
-.pinball-hud {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 5px;
-  background: #c8c4bc;
-  border-top: 2px solid #ffffff;
-  border-left: 2px solid #ffffff;
-  border-right: 2px solid #6b6b6b;
-  border-bottom: 2px solid #6b6b6b;
-  color: #111827;
-  flex-shrink: 0;
-  min-width: 0;
-}
-
-.pinball-stats-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.pinball-marquee-plaque {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3px 6px;
-  background: linear-gradient(90deg, #0b1647 0%, #1d3282 55%, #0b1647 100%);
-  border: 1px inset #64748b;
-}
-
-.pinball-marquee-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fde047;
-}
-
-.pinball-marquee-sub {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  color: #93c5fd;
-}
-
-.pinball-led-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
-  min-width: 0;
-}
-
-.pinball-stat-box {
-  display: flex;
-  flex-direction: column;
-  padding: 2px 5px;
-  background: #050914;
-  border-top: 1px solid #4b5563;
-  border-left: 1px solid #4b5563;
-  border-right: 1px solid #e5e7eb;
-  border-bottom: 1px solid #e5e7eb;
-  min-width: 0;
-}
-
-.pinball-stat-label {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  line-height: 1.1;
-}
-
-.pinball-stat-value {
-  font-family: 'Lucida Console', Consolas, 'Courier New', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  color: #facc15;
-  line-height: 1.25;
-  white-space: nowrap;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
-.pinball-stat-primary .pinball-stat-value {
-  color: #4ade80;
-}
-
-.pinball-balls-row {
+/* Slim classic Win95/XP top menu strip (Pause, Restart, Sound, Help) */
+.pinball-menu-strip {
   display: flex;
   align-items: center;
-  gap: 3px;
-  min-height: 16px;
-}
-
-.pinball-ball-pip {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-  border: 1px solid #94a3b8;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1 50%, #475569);
-  box-sizing: border-box;
-}
-
-.pinball-ball-pip.spent {
-  opacity: 0.25;
-  background: #1e293b;
-}
-
-/* Classic Recessed Dot-Matrix Mission & Rank Console */
-.pinball-mission-computer {
-  display: flex;
-  flex-direction: column;
   gap: 2px;
-  padding: 4px 6px;
-  background: #040914;
-  border-top: 2px solid #4b5563;
-  border-left: 2px solid #4b5563;
-  border-right: 1px solid #f3f4f6;
-  border-bottom: 1px solid #f3f4f6;
-  min-width: 0;
-}
-
-.pinball-rank-row,
-.pinball-mission-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  min-width: 0;
-}
-
-.pinball-rank-value {
-  font-family: 'Lucida Console', Consolas, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: #38bdf8;
-  text-transform: uppercase;
-}
-
-.pinball-mission-name {
-  font-family: 'Lucida Console', Consolas, monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #fde047;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pinball-mission-count {
-  font-family: 'Lucida Console', Consolas, monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #4ade80;
+  height: 22px;
+  padding: 1px 4px;
+  background: #ece9d8;
+  border-bottom: 1px solid #aca899;
   flex-shrink: 0;
 }
 
-.pinball-mission-objective {
-  font-size: 9.5px;
-  color: #cbd5e1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pinball-mission-leds {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 3px;
-  margin-top: 2px;
-}
-
-.pinball-mission-led {
-  text-align: center;
-  padding: 1px 0;
-  font-family: 'Lucida Console', monospace;
-  font-size: 8px;
-  font-weight: 700;
-  background: #0f172a;
-  color: #64748b;
-  border: 1px solid #334155;
-}
-
-.pinball-mission-led.current {
-  background: #78350f;
-  color: #fde047;
-  border-color: #facc15;
-}
-
-.pinball-mission-led.done {
-  background: #14532d;
-  color: #86efac;
-  border-color: #22c55e;
-}
-
-.pinball-toolbar-actions {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-
-/* Classic Win95 / XP Raised 3D Beveled Toolbar Buttons */
 button.pinball-tool-btn,
 button.pinball-tool-btn:not(:disabled) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 0 !important;
-  min-height: 24px !important;
-  padding: 3px 6px !important;
-  border-top: 2px solid #ffffff !important;
-  border-left: 2px solid #ffffff !important;
-  border-right: 2px solid #52525b !important;
-  border-bottom: 2px solid #52525b !important;
+  min-height: 18px !important;
+  padding: 1px 7px !important;
+  border: 1px solid transparent !important;
   border-radius: 0 !important;
-  background-color: #d4d0c8 !important;
+  background-color: transparent !important;
   background-image: none !important;
   color: #111827 !important;
   font-family: Tahoma, Verdana, sans-serif !important;
   font-size: 11px !important;
-  font-weight: 700 !important;
+  font-weight: 400 !important;
   line-height: 1.2 !important;
   cursor: pointer;
   box-shadow: none !important;
@@ -250,45 +63,25 @@ button.pinball-tool-btn:not(:disabled) {
 }
 
 button.pinball-tool-btn:not(:disabled):hover {
-  background-color: #e2dfd7 !important;
+  background-color: #316ac5 !important;
+  color: #ffffff !important;
 }
 
-button.pinball-tool-btn:not(:disabled):active,
 button.pinball-tool-btn[aria-pressed='true'],
 button.pinball-tool-btn[aria-pressed='true']:not(:disabled) {
-  border-top: 2px solid #52525b !important;
-  border-left: 2px solid #52525b !important;
-  border-right: 2px solid #ffffff !important;
-  border-bottom: 2px solid #ffffff !important;
-  background-color: #bcb8b0 !important;
-  background-image: none !important;
+  border: 1px inset #7f9db9 !important;
+  background-color: #d4d0c8 !important;
   color: #090d16 !important;
 }
 
 button.pinball-tool-btn:disabled {
-  opacity: 0.52;
+  color: #808080 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
   cursor: default;
 }
 
-.pinball-status-strip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 8px;
-  background: #040914;
-  border: 1px inset #64748b;
-  font-family: 'Lucida Console', Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  color: #4ade80;
-  letter-spacing: 0.04em;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 0;
-}
-
+/* Playfield Area on pure #000000 black background */
 .pinball-stage {
   position: relative;
   flex: 1 1 auto;
@@ -299,30 +92,154 @@ button.pinball-tool-btn:disabled {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2px;
-  background: #04081d;
-  border-top: 2px solid #52525b;
-  border-left: 2px solid #52525b;
-  border-right: 2px solid #e5e7eb;
-  border-bottom: 2px solid #e5e7eb;
+  background: #000000;
 }
 
 .pinball-canvas {
   display: block;
   max-width: 100%;
   max-height: 100%;
-  aspect-ratio: 420 / 680;
-  border: 1px solid #475569;
-  background: #060b24;
+  aspect-ratio: 486 / 680;
+  background: #000000;
   touch-action: none;
   box-sizing: border-box;
 }
 
 .pinball-canvas:focus-visible {
-  outline: 2px solid #fde047;
-  outline-offset: 2px;
+  outline: 1px dotted #93a8ff;
 }
 
+/* Original Space Cadet Right Scoreboard Panel — Beveled silver-gray dividing recessed black boxes */
+.pinball-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: #a4a4a4;
+  border-top: 2px solid #e5e5e5;
+  border-left: 2px solid #e5e5e5;
+  border-right: 2px solid #4d4d4d;
+  border-bottom: 2px solid #4d4d4d;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.sc-art-box {
+  width: 100%;
+  background: #000000;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #f0f0f0;
+  border-bottom: 2px solid #f0f0f0;
+  box-sizing: border-box;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.sc-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sc-score-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+}
+
+.sc-display-box {
+  background: #000000;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #f0f0f0;
+  border-bottom: 2px solid #f0f0f0;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sc-player-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lucida Console', Consolas, 'Courier New', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #93a8ff;
+  text-shadow: 0 0 2px #4f46e5;
+  padding: 3px 0;
+}
+
+.sc-score-val {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: 'Lucida Console', Consolas, 'Courier New', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #93a8ff;
+  text-shadow: 0 0 2px #4f46e5;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sc-player-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.sc-pixel-line {
+  font-family: 'Lucida Console', Consolas, 'Courier New', monospace;
+  color: #93a8ff;
+  text-shadow: 0 0 1px #4f46e5;
+  white-space: pre-line;
+  line-height: 1.25;
+}
+
+.sc-pixel-lg {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sc-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Lucida Console', Consolas, monospace;
+  font-size: 9.5px;
+  color: #7e92e6;
+}
+
+.sc-status-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 58px;
+}
+
+.sc-pixel-msg {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sc-mission-sub {
+  font-family: Tahoma, sans-serif;
+  font-size: 9.5px;
+  color: #6b7fd7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Overlays — Ready overlay leaves 80%+ of playfield visible so Space Cadet is immediately recognizable */
 .pinball-overlay {
   position: absolute;
   inset: 0;
@@ -330,21 +247,55 @@ button.pinball-tool-btn:disabled {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  background: rgba(2, 6, 23, 0.78);
+  background: rgba(0, 0, 0, 0.72);
   z-index: 4;
+}
+
+.pinball-overlay-ready {
+  background: transparent;
+  align-items: flex-end;
+  padding-bottom: 58px;
+  pointer-events: none;
+}
+
+.pinball-ready-banner {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  background: rgba(12, 18, 48, 0.9);
+  border-top: 2px solid #c4b5fd;
+  border-left: 2px solid #c4b5fd;
+  border-right: 2px solid #4c1d95;
+  border-bottom: 2px solid #4c1d95;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
+
+.pinball-ready-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde047;
+}
+
+.pinball-ready-hint {
+  font-size: 10px;
+  color: #cbd5e1;
 }
 
 .pinball-modal-card {
   width: 100%;
-  max-width: 288px;
+  max-width: 276px;
   padding: 12px 14px;
-  background: #dcd8ce;
+  background: #d4d0c8;
   color: #111827;
   border-top: 2px solid #ffffff;
   border-left: 2px solid #ffffff;
   border-right: 2px solid #475569;
   border-bottom: 2px solid #475569;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -352,20 +303,9 @@ button.pinball-tool-btn:disabled {
   box-sizing: border-box;
 }
 
-.pinball-modal-crest {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #0b1647;
-  background: #fde047;
-  padding: 2px 6px;
-  align-self: center;
-  border: 1px solid #854d0e;
-}
-
 .pinball-modal-title {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: #003399;
 }
@@ -381,9 +321,9 @@ button.pinball-tool-btn:disabled {
   font-family: 'Lucida Console', Consolas, monospace;
   font-size: 15px;
   font-weight: 700;
-  color: #facc15;
-  background: #050914;
-  border: 2px inset #64748b;
+  color: #93a8ff;
+  background: #000000;
+  border: 2px inset #808080;
   padding: 4px 8px;
 }
 
@@ -393,17 +333,8 @@ button.pinball-tool-btn:disabled {
   padding: 2px 8px;
   background: #991b1b;
   color: #fef08a;
-  border: 1px solid #facc15;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.pinball-classic-keys {
-  background: #ebe8e0;
-  border: 1px inset #9ca3af;
-  padding: 6px 8px;
-  line-height: 1.45;
 }
 
 .pinball-modal-actions {
@@ -419,14 +350,14 @@ button.pinball-primary-btn:not(:disabled) {
   align-items: center;
   justify-content: center;
   min-width: 0 !important;
-  min-height: 28px !important;
+  min-height: 26px !important;
   padding: 4px 14px !important;
-  border-top: 2px solid #bbf7d0 !important;
-  border-left: 2px solid #bbf7d0 !important;
-  border-right: 2px solid #14532d !important;
-  border-bottom: 2px solid #14532d !important;
+  border-top: 2px solid #c4b5fd !important;
+  border-left: 2px solid #c4b5fd !important;
+  border-right: 2px solid #3b0764 !important;
+  border-bottom: 2px solid #3b0764 !important;
   border-radius: 0 !important;
-  background-color: #166534 !important;
+  background-color: #6d28d9 !important;
   background-image: none !important;
   color: #ffffff !important;
   font-family: inherit !important;
@@ -436,7 +367,7 @@ button.pinball-primary-btn:not(:disabled) {
 }
 
 button.pinball-primary-btn:not(:disabled):hover {
-  background-color: #15803d !important;
+  background-color: #7c3aed !important;
 }
 
 button.pinball-secondary-btn,
@@ -445,7 +376,7 @@ button.pinball-secondary-btn:not(:disabled) {
   align-items: center;
   justify-content: center;
   min-width: 0 !important;
-  min-height: 28px !important;
+  min-height: 26px !important;
   padding: 4px 12px !important;
   border-top: 2px solid #ffffff !important;
   border-left: 2px solid #ffffff !important;
@@ -461,11 +392,15 @@ button.pinball-secondary-btn:not(:disabled) {
   cursor: pointer;
 }
 
+/* Unobtrusive classic flipper/launch deck */
 .pinball-controls-deck {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: stretch;
-  gap: 5px;
+  gap: 4px;
+  padding: 3px 6px;
+  background: #1a1a1a;
+  border-top: 1px solid #404040;
   flex-shrink: 0;
   touch-action: none;
   min-width: 0;
@@ -477,34 +412,28 @@ button.pinball-flipper-btn:not(:disabled) {
   align-items: center;
   justify-content: center;
   min-width: 0 !important;
-  min-height: 40px !important;
-  padding: 5px 8px !important;
-  border-top: 2px solid #fca5a5 !important;
-  border-left: 2px solid #fca5a5 !important;
-  border-right: 2px solid #7f1d1d !important;
-  border-bottom: 2px solid #7f1d1d !important;
+  min-height: 26px !important;
+  padding: 2px 8px !important;
+  border-top: 1px solid #d4d4d8 !important;
+  border-left: 1px solid #d4d4d8 !important;
+  border-right: 1px solid #3f3f46 !important;
+  border-bottom: 1px solid #3f3f46 !important;
   border-radius: 0 !important;
-  background-color: #b91c1c !important;
+  background-color: #3f3f46 !important;
   background-image: none !important;
-  color: #ffffff !important;
+  color: #f4f4f5 !important;
   font-family: inherit !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.03em;
   cursor: pointer;
   touch-action: none;
-  box-shadow: none !important;
 }
 
 button.pinball-flipper-btn.pressed,
 button.pinball-flipper-btn.pressed:not(:disabled),
 button.pinball-flipper-btn:not(:disabled):active {
-  border-top: 2px solid #7f1d1d !important;
-  border-left: 2px solid #7f1d1d !important;
-  border-right: 2px solid #fca5a5 !important;
-  border-bottom: 2px solid #fca5a5 !important;
-  background-color: #ef4444 !important;
-  background-image: none !important;
+  background-color: #6d28d9 !important;
+  border-color: #c4b5fd !important;
 }
 
 button.pinball-launch-btn,
@@ -513,32 +442,26 @@ button.pinball-launch-btn:not(:disabled) {
   align-items: center;
   justify-content: center;
   min-width: 78px !important;
-  min-height: 40px !important;
-  padding: 5px 12px !important;
-  border-top: 2px solid #fef08a !important;
-  border-left: 2px solid #fef08a !important;
-  border-right: 2px solid #854d0e !important;
-  border-bottom: 2px solid #854d0e !important;
+  min-height: 26px !important;
+  padding: 2px 12px !important;
+  border-top: 1px solid #fca5a5 !important;
+  border-left: 1px solid #fca5a5 !important;
+  border-right: 1px solid #450a0a !important;
+  border-bottom: 1px solid #450a0a !important;
   border-radius: 0 !important;
-  background-color: #ca8a04 !important;
+  background-color: #991b1b !important;
   background-image: none !important;
-  color: #090d16 !important;
+  color: #ffffff !important;
   font-family: inherit !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   cursor: pointer;
   touch-action: none;
-  box-shadow: none !important;
 }
 
 button.pinball-launch-btn.pressed,
 button.pinball-launch-btn.pressed:not(:disabled) {
-  border-top: 2px solid #854d0e !important;
-  border-left: 2px solid #854d0e !important;
-  border-right: 2px solid #fef08a !important;
-  border-bottom: 2px solid #fef08a !important;
-  background-color: #fde047 !important;
-  background-image: none !important;
+  background-color: #dc2626 !important;
 }
 
 .pinball-help-panel {
@@ -553,296 +476,156 @@ button.pinball-launch-btn.pressed:not(:disabled) {
   padding: 0;
 }
 
-/* Desktop & Tablet Classic 2-Column Space Cadet Side Console Layout */
+/* Desktop & Tablet Classic 4:3 Side-by-Side Space Cadet Layout */
 @media (min-width: 560px) and (min-height: 461px) {
   .pinball-app {
     display: grid;
-    grid-template-columns: minmax(260px, 1fr) 216px;
-    grid-template-rows: auto 1fr auto;
-    gap: 6px;
-    padding: 6px;
+    grid-template-columns: minmax(280px, 1fr) 216px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: #000000;
   }
 
-  .pinball-status-strip {
-    grid-column: 1;
+  .pinball-menu-strip {
+    grid-column: 1 / 3;
     grid-row: 1;
   }
 
   .pinball-stage {
     grid-column: 1;
     grid-row: 2;
-  }
-
-  .pinball-controls-deck {
-    grid-column: 1;
-    grid-row: 3;
+    padding: 6px 8px;
   }
 
   .pinball-hud {
     grid-column: 2;
-    grid-row: 1 / 4;
-    justify-content: space-between;
-    padding: 7px;
-    gap: 8px;
+    grid-row: 2;
+    align-self: stretch;
+    margin: 8px 8px 8px 0;
   }
 
-  .pinball-stats-group {
-    gap: 6px;
-  }
-
-  .pinball-led-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-  }
-
-  .pinball-stat-primary {
+  .pinball-controls-deck {
     grid-column: 1 / 3;
-  }
-
-  .pinball-stat-value {
-    font-size: 15px;
-  }
-
-  .pinball-mission-computer {
-    padding: 7px;
-    gap: 4px;
-  }
-
-  .pinball-toolbar-actions {
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-  }
-
-  .pinball-shield-on {
-    color: #4ade80;
-  }
-
-  .pinball-shield-off {
-    color: #64748b;
-  }
-
-  .pinball-desktop-telemetry {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 7px;
-    background: #040914;
-    border-top: 2px solid #4b5563;
-    border-left: 2px solid #4b5563;
-    border-right: 1px solid #f3f4f6;
-    border-bottom: 1px solid #f3f4f6;
-  }
-
-  .pinball-telemetry-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px;
-  }
-
-  .pinball-telemetry-val {
-    font-family: 'Lucida Console', Consolas, monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #38bdf8;
-  }
-
-  .pinball-plunger-meter-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .pinball-plunger-bar {
-    height: 7px;
-    background: #0f172a;
-    border: 1px solid #334155;
-  }
-
-  .pinball-plunger-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #eab308 0%, #22c55e 100%);
-    transition: width 60ms linear;
-  }
-
-  .pinball-key-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-top: 4px;
-    border-top: 1px solid #1e293b;
-    font-family: 'Lucida Console', Consolas, monospace;
-    font-size: 9px;
-    color: #94a3b8;
-  }
-
-  .pinball-key-legend > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .pinball-key-legend > div > span:last-child {
-    color: #fde047;
-    font-weight: 700;
+    grid-row: 3;
   }
 }
 
-/* Compact Mobile Portrait (320px - 559px) */
+/* Mobile Portrait Layout (< 560px) — Compact top Space Cadet scoreboard + full vertical table + bottom touch controls */
 @media (max-width: 559px) {
-  .pinball-app {
-    padding: 4px;
-    gap: 4px;
-  }
-
-  .pinball-marquee-plaque,
-  .pinball-shield-cell,
-  .pinball-desktop-telemetry {
-    display: none;
-  }
-
   .pinball-hud {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 4px;
     padding: 4px;
+  }
+
+  .sc-art-box {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .sc-score-row {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: 24px minmax(0, 1fr);
     gap: 3px;
   }
 
-  .pinball-mission-objective {
+  .sc-player-num,
+  .sc-score-val {
+    font-size: 14px;
+    padding: 2px 4px;
+  }
+
+  .sc-player-box {
     display: none;
   }
 
-  .pinball-mission-computer {
+  .sc-status-box {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
     padding: 3px 5px;
   }
 
-  .pinball-stat-value {
-    font-size: 11.5px;
+  .sc-pixel-msg {
+    font-size: 11px;
   }
 
-  button.pinball-tool-btn,
-  button.pinball-tool-btn:not(:disabled) {
-    min-height: 22px !important;
-    padding: 2px 4px !important;
-    font-size: 10px !important;
+  .sc-mission-sub {
+    font-size: 8.5px;
   }
 
+  button.pinball-flipper-btn,
+  button.pinball-flipper-btn:not(:disabled),
   button.pinball-launch-btn,
   button.pinball-launch-btn:not(:disabled) {
-    min-width: 66px !important;
-    padding: 4px 8px !important;
-    font-size: 11px !important;
+    min-height: 36px !important;
   }
 }
 
-/* Mobile Landscape Side-by-Side Handheld Arcade Layout (e.g. 667x375, 844x390) */
+/* Mobile Landscape Side-by-Side Handheld Arcade Layout */
 @media (max-height: 460px) and (min-width: 560px) {
   .pinball-app {
     display: grid;
-    grid-template-columns: minmax(168px, 1fr) auto minmax(168px, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    gap: 4px;
-    padding: 3px 6px;
-    align-items: stretch;
+    grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0 4px;
   }
 
-  .pinball-hud,
-  .pinball-controls-deck {
-    display: contents;
-  }
-
-  .pinball-marquee-plaque,
-  .pinball-mission-objective,
-  .pinball-desktop-telemetry,
-  .pinball-shield-cell,
-  .pinball-status-strip {
-    display: none;
-  }
-
-  .pinball-stats-group {
-    grid-column: 1;
+  .pinball-menu-strip {
+    grid-column: 1 / 4;
     grid-row: 1;
-    gap: 2px;
-    padding: 3px;
-    background: #c8c4bc;
-    border: 2px outset #ffffff;
-    overflow: hidden;
-  }
-
-  .pinball-stat-box {
-    padding: 1px 4px;
-  }
-
-  .pinball-stat-value {
-    font-size: 11px;
-    line-height: 1.15;
-  }
-
-  .pinball-mission-computer {
-    padding: 2px 4px;
-    gap: 1px;
-  }
-
-  .pinball-led-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-
-  .pinball-stat-primary {
-    grid-column: 1 / 3;
-  }
-
-  .pinball-toolbar-actions {
-    grid-column: 3;
-    grid-row: 1;
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
-    padding: 3px;
-    gap: 3px;
-    background: #c8c4bc;
-    border: 2px outset #ffffff;
-    overflow: hidden;
-  }
-
-  button.pinball-tool-btn,
-  button.pinball-tool-btn:not(:disabled) {
-    min-height: 21px !important;
-    padding: 2px 4px !important;
-    font-size: 10px !important;
   }
 
   .pinball-stage {
     grid-column: 2;
-    grid-row: 1 / 4;
-    height: auto;
-    align-self: stretch;
-    min-width: 160px;
+    grid-row: 2 / 4;
+    min-width: 170px;
+    padding: 2px 0;
   }
 
-  button.pinball-flipper-btn,
-  button.pinball-flipper-btn:not(:disabled) {
-    min-height: 30px !important;
-    padding: 3px 6px !important;
-    font-size: 10.5px !important;
+  .pinball-hud {
+    grid-column: 1;
+    grid-row: 2;
+    overflow: hidden;
+    padding: 3px;
+    gap: 3px;
+    margin: 2px 0 0 4px;
   }
 
-  button.pinball-launch-btn,
-  button.pinball-launch-btn:not(:disabled) {
-    min-height: 30px !important;
-    padding: 3px 6px !important;
-    font-size: 10.5px !important;
+  .sc-art-box {
+    display: none;
+  }
+
+  .pinball-controls-deck {
+    display: contents;
   }
 
   .pinball-controls-deck > button.pinball-flipper-btn[data-flipper='left'] {
     grid-column: 1;
-    grid-row: 2 / 4;
+    grid-row: 3;
+    margin: 2px 0 3px 4px;
   }
 
   .pinball-controls-deck > button.pinball-launch-btn {
     grid-column: 3;
     grid-row: 2;
+    align-self: end;
+    margin: 0 4px 2px 0;
   }
 
   .pinball-controls-deck > button.pinball-flipper-btn[data-flipper='right'] {
     grid-column: 3;
     grid-row: 3;
+    margin: 2px 4px 3px 0;
+  }
+
+  button.pinball-flipper-btn,
+  button.pinball-flipper-btn:not(:disabled),
+  button.pinball-launch-btn,
+  button.pinball-launch-btn:not(:disabled) {
+    min-height: 32px !important;
   }
 }
