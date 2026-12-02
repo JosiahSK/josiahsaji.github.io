@@ -9,6 +9,7 @@ export type XpIconId =
   | 'terminal'
   | 'github'
   | 'game'
+  | 'pinball'
   | 'paint'
   | 'accessories'
   | 'my-documents'
@@ -343,6 +344,55 @@ export function XpAppIcon({
           <circle cx="23" cy="17" r="1.4" fill="#f1c40f" stroke="#b7950b" strokeWidth="0.3" /> {/* Yellow */}
           {/* Thumbstick in Center */}
           <circle cx="16" cy="15" r="2.2" fill="#222" stroke="#444" strokeWidth="0.5" />
+        </svg>
+      );
+
+    case 'pinball':
+      // Classic Windows XP Space Cadet Pinball Icon
+      return (
+        <svg {...baseSvgProps}>
+          <defs>
+            <linearGradient id="xp-pinball-cabinet" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1d4ed8" />
+              <stop offset="100%" stopColor="#0f172a" />
+            </linearGradient>
+            <linearGradient id="xp-pinball-ball" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="50%" stopColor="#cbd5e1" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+          </defs>
+          {/* Tilted arcade playfield frame */}
+          <rect
+            x="4"
+            y="2.5"
+            width="24"
+            height="27"
+            rx="4"
+            fill="url(#xp-pinball-cabinet)"
+            stroke="#60a5fa"
+            strokeWidth="1.2"
+          />
+          {/* Neon inner rail */}
+          <rect
+            x="6.5"
+            y="5"
+            width="19"
+            height="22"
+            rx="2.5"
+            fill="#091436"
+            stroke="#38bdf8"
+            strokeWidth="0.75"
+          />
+          {/* Pop bumpers */}
+          <circle cx="12" cy="10" r="2.4" fill="#f59e0b" stroke="#fef08a" strokeWidth="0.7" />
+          <circle cx="20" cy="10" r="2.4" fill="#ef4444" stroke="#fecaca" strokeWidth="0.7" />
+          <circle cx="16" cy="15" r="2.7" fill="#3b82f6" stroke="#bae6fd" strokeWidth="0.8" />
+          {/* Steel pinball */}
+          <circle cx="18.5" cy="20" r="2.3" fill="url(#xp-pinball-ball)" stroke="#e2e8f0" strokeWidth="0.5" />
+          {/* Left & Right Flippers */}
+          <line x1="9" y1="22.5" x2="14" y2="24.5" stroke="#f87171" strokeWidth="2.1" strokeLinecap="round" />
+          <line x1="23" y1="22.5" x2="18" y2="24.5" stroke="#f87171" strokeWidth="2.1" strokeLinecap="round" />
         </svg>
       );
 

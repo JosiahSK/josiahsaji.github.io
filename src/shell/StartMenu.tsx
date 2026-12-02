@@ -27,6 +27,7 @@ const APP_SUBTITLES: Record<string, string> = {
   terminal: 'Interactive Command Prompt (cmd.exe)',
   github: 'Open-Source Code Repositories',
   game: 'Educational 2D Quadruped Simulation',
+  pinball: 'Classic Arcade Pinball Table',
   'media-player': 'Windows Media Player 9 Series',
 };
 
@@ -45,6 +46,7 @@ const ALL_PROGRAMS_MAIN_APPS: SubmenuAppItem[] = [
   { id: 'terminal', title: 'Terminal', subtitle: 'Interactive Command Prompt (cmd.exe)' },
   { id: 'github', title: 'GitHub', subtitle: 'Open-Source Code Repositories' },
   { id: 'game', title: 'Robot Game', subtitle: 'Educational 2D Quadruped Simulation' },
+  { id: 'pinball', title: 'Windows XP Pinball', subtitle: 'Classic Arcade Pinball Table' },
   { id: 'media-player', title: 'Windows Media Player', subtitle: 'Windows Media Player 9 Series' },
 ];
 

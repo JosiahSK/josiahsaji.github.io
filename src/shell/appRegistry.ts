@@ -8,6 +8,7 @@ import { ContactApp } from './apps/ContactApp';
 import { GitHubApp } from './apps/GitHubApp';
 import { InternetExplorerApp } from './apps/InternetExplorerApp';
 import { ResumeApp } from './apps/ResumeApp';
+import { PinballContainer } from './apps/PinballContainer';
 import { RobotGameContainer } from './apps/RobotGameContainer';
 import { TerminalApp } from './apps/TerminalApp';
 import { PaintApp } from './apps/PaintApp';
@@ -202,6 +203,19 @@ export const APP_REGISTRY: RegisteredApp[] = [
     iconId: 'game',
     glyph: 'game',
     defaultBounds: { width: 640, height: 480 },
+  },
+  {
+    id: 'pinball',
+    title: 'Windows XP Pinball',
+    desktopLabel: 'Pinball',
+    component: PinballContainer,
+    singleton: true,
+    personas: ['personal'],
+    onDesktop: true,
+    inStartMenu: true,
+    iconId: 'pinball',
+    glyph: 'pinball',
+    defaultBounds: { width: 500, height: 640 },
   },
 
   // Company Apps
