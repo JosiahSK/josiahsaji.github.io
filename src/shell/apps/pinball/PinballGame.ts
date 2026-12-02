@@ -181,11 +181,13 @@ function buildStaticWalls(): WallSegment[] {
   const archSegments = buildArcSegments(210, 156, 194, 140, Math.PI, Math.PI * 2, 28, 0.55);
 
   // Subtle upper-right inner orbit curve (leaves >= 32px wide outer orbit path into top channels)
-  const rightOrbitGuide = buildArcSegments(260, 194, 68, 72, -0.58, 0.14, 6, 0.52);
+  const rightOrbitGuide = buildArcSegments(260, 194, 70, 74, -0.62, 0.22, 10, 0.52); const ulGuide = { a: { x: 126, y: 74 }, b: { x: 126, y: 112 }, restitution: 0.58 }; const ulAngled = { a: { x: 126, y: 112 }, b: { x: 148, y: 132 }, restitution: 0.58 };
 
   return [
     ...archSegments,
     ...rightOrbitGuide,
+    ulGuide,
+    ulAngled,
 
     // Outer Left Playfield Wall -> Lower Drain Funnel (keeps >= 30px clearance under left flipper pivot)
     { a: { x: PLAYFIELD_LEFT, y: 156 }, b: { x: PLAYFIELD_LEFT, y: 540 }, restitution: 0.55 },

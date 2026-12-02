@@ -156,7 +156,7 @@ button.pinball-tool-btn:disabled {
   border-left: 2px solid #404040;
   border-right: 2px solid #f0f0f0;
   border-bottom: 2px solid #f0f0f0;
-  padding: 4px 6px;
+  padding: 4px 6px; background-image: radial-gradient(circle at 1px 1px, rgba(147, 168, 255, 0.08) 1px, transparent 0); background-size: 3px 3px;
   box-sizing: border-box;
   min-width: 0;
 }
