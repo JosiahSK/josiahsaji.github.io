@@ -43,6 +43,7 @@ export interface BumperState {
   points: number;
   label: string;
   color: string;
+  rimColor: string;
   glowColor: string;
   flashTimer: number;
   cooldownTimer: number;
@@ -65,6 +66,7 @@ export interface TargetState {
   b: Vec2;
   normal: Vec2;
   points: number;
+  color: string;
   lit: boolean;
   flashTimer: number;
   cooldownTimer: number;
@@ -81,11 +83,70 @@ export interface RolloverLaneState {
   flashTimer: number;
 }
 
+export interface RampSensorState {
+  id: 'launch-ramp' | 'hyperspace-ramp';
+  name: string;
+  x: number;
+  y: number;
+  radius: number;
+  requireUpwardVy: boolean;
+  points: number;
+  color: string;
+  flashTimer: number;
+  cooldownTimer: number;
+}
+
+export interface BlackHoleState {
+  x: number;
+  y: number;
+  radius: number;
+  captureTimer: number;
+  cooldownTimer: number;
+  flashTimer: number;
+  points: number;
+}
+
+export interface KickbackState {
+  x: number;
+  y: number;
+  radius: number;
+  active: boolean;
+  flashTimer: number;
+  cooldownTimer: number;
+  remainingFreeSaveSeconds: number;
+}
+
+export type MissionId =
+  | 'launch-ramp'
+  | 're-entry'
+  | 'satellite-targets'
+  | 'space-warp'
+  | 'hyperspace'
+  | 'black-hole';
+
+export interface MissionProgress {
+  index: number;
+  id: MissionId;
+  title: string;
+  objectiveLabel: string;
+  progress: number;
+  target: number;
+  bonusPoints: number;
+  completedIds: MissionId[];
+  missionsCompletedTotal: number;
+}
+
+export interface RankInfo {
+  index: number;
+  title: string;
+  minScore: number;
+}
+
 export interface WallSegment {
   a: Vec2;
   b: Vec2;
   restitution?: number;
-  oneWayNormal?: Vec2; // If defined, collides only when ball hits opposite to oneWayNormal (from playfield side)
+  oneWayNormal?: Vec2;
 }
 
 export interface FloatingText {
@@ -116,6 +177,11 @@ export type PinballSoundEvent =
   | { type: 'slingshot' }
   | { type: 'target'; bankCompleted: boolean }
   | { type: 'lane'; setCompleted: boolean }
+  | { type: 'ramp'; rampId: RampSensorState['id'] }
+  | { type: 'black-hole'; phase: 'capture' | 'eject' }
+  | { type: 'kickback' }
+  | { type: 'mission-complete' }
+  | { type: 'rank-up'; rankTitle: string }
   | { type: 'launch'; charge: number }
   | { type: 'drain' }
   | { type: 'game-over' };
@@ -137,6 +203,16 @@ export interface PinballHudSnapshot {
   rightFlipperPressed: boolean;
   statusBanner: string;
   isNewHighScore: boolean;
+  rankTitle: string;
+  rankIndex: number;
+  missionId: MissionId;
+  missionTitle: string;
+  missionObjective: string;
+  missionProgress: number;
+  missionTarget: number;
+  completedMissions: MissionId[];
+  reEntryShieldActive: boolean;
+  missionFlashTimer: number;
 }
 
 export interface PinballGameOptions {

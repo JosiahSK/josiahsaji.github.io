@@ -295,3 +295,89 @@ describe('PinballGame physics, scoring, controls, and lifecycle', () => {
     expect(game.phase).toBe('playing');
   });
 });
+
+
+describe('Space Cadet Missions, Ramps, Black Hole, Kickback, and Officer Ranks', () => {
+  it('awards ramp shots only on upward shots, completes Mission 1, and promotes to Ensign', () => {
+    const sounds: PinballSoundEvent[] = [];
+    const game = new PinballGame({ storage: null, onSound: (e) => sounds.push(e) });
+    game.startNewGame();
+    game.firePlungerNow(0.85);
+
+    const launchRamp = game.ramps.find((r) => r.id === 'launch-ramp')!;
+    expect(launchRamp).toBeDefined();
+    expect(game.getMissionState().id).toBe('launch-ramp');
+    expect(game.getHudSnapshot().rankTitle).toBe('Cadet');
+
+    // Downward pass through launch ramp must NOT falsely trigger upward ramp shot
+    game.ball.x = launchRamp.x;
+    game.ball.y = launchRamp.y;
+    game.ball.vx = 0;
+    game.ball.vy = 220;
+    game.stepFixed(FIXED_DT);
+    expect(game.score).toBe(0);
+
+    // 2 upward shots through Launch Ramp complete Mission 1 (+5000 bonus) -> Ensign rank!
+    for (let shot = 0; shot < 2; shot++) {
+      launchRamp.cooldownTimer = 0;
+      game.ball.x = launchRamp.x;
+      game.ball.y = launchRamp.y;
+      game.ball.vx = 0;
+      game.ball.vy = -480;
+      game.stepFixed(FIXED_DT);
+    }
+
+    // 2 * 450 + 5000 mission bonus = 5900 (>= 2500 -> Ensign), multiplier -> 2x, mission -> re-entry
+    expect(game.score).toBe(5900);
+    expect(game.multiplier).toBe(2);
+    expect(game.getMissionState().id).toBe('re-entry');
+    expect(game.getMissionState().completedIds).toContain('launch-ramp');
+    expect(game.getHudSnapshot().rankTitle).toBe('Ensign');
+    expect(sounds.some((s) => s.type === 'ramp' && s.rampId === 'launch-ramp')).toBe(true);
+    expect(sounds.some((s) => s.type === 'mission-complete')).toBe(true);
+    expect(sounds.some((s) => s.type === 'rank-up' && s.rankTitle === 'Ensign')).toBe(true);
+  });
+
+  it('captures ball briefly inside Black Hole Vortex and ejects smoothly with cooldown', () => {
+    const sounds: PinballSoundEvent[] = [];
+    const game = new PinballGame({ storage: null, onSound: (e) => sounds.push(e) });
+    game.startNewGame();
+    game.firePlungerNow(0.8);
+
+    game.ball.x = game.blackHole.x;
+    game.ball.y = game.blackHole.y;
+    game.ball.vx = 120;
+    game.ball.vy = 140;
+    game.stepFixed(FIXED_DT);
+
+    expect(game.blackHole.captureTimer).toBeGreaterThan(0);
+    expect(game.score).toBe(game.blackHole.points);
+    expect(sounds.some((s) => s.type === 'black-hole' && s.phase === 'capture')).toBe(true);
+
+    for (let i = 0; i < 40; i++) {
+      game.update(1 / 60);
+    }
+    expect(game.blackHole.captureTimer).toBe(0);
+    expect(game.blackHole.cooldownTimer).toBeGreaterThan(0);
+    expect(Math.hypot(game.ball.vx, game.ball.vy)).toBeGreaterThan(150);
+    expect(sounds.some((s) => s.type === 'black-hole' && s.phase === 'eject')).toBe(true);
+  });
+
+  it('activates Re-Entry Kickback shield once per arming and allows subsequent clean drain', () => {
+    const sounds: PinballSoundEvent[] = [];
+    const game = new PinballGame({ storage: null, onSound: (e) => sounds.push(e) });
+    game.startNewGame();
+    game.firePlungerNow(0.85);
+
+    expect(game.kickback.active).toBe(true);
+    game.ball.x = game.kickback.x;
+    game.ball.y = game.kickback.y;
+    game.ball.vx = 0;
+    game.ball.vy = 240;
+    game.stepFixed(FIXED_DT);
+
+    expect(game.ball.vy).toBeLessThan(-500);
+    expect(game.kickback.active).toBe(false);
+    expect(sounds.some((s) => s.type === 'kickback')).toBe(true);
+  });
+});

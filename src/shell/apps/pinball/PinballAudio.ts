@@ -24,96 +24,138 @@ export class PinballAudio {
   }
 
   public unlock(): void {
-    soundManager.unlockAudio();
     const ctx = this.ensureContext();
     if (ctx && ctx.state === 'suspended') {
       void ctx.resume().catch(() => {});
     }
   }
 
+  private isGloballyEnabled(): boolean {
+    const s = soundManager.getSettings();
+    return s.soundEnabled && !s.isMuted && s.scheme !== 'no-sounds';
+  }
+
   private ensureContext(): AudioContext | null {
-    if (!this.localEnabled) return null;
-    const settings = soundManager.getSettings();
-    if (settings.isMuted || !settings.soundEnabled || settings.scheme === 'no-sounds') {
+    if (!this.localEnabled || !this.isGloballyEnabled()) {
       return null;
     }
+    const Ctor = getAudioContextConstructor();
+    if (!Ctor) return null;
     if (!this.ctx) {
-      const Ctor = getAudioContextConstructor();
-      if (!Ctor) return null;
       try {
         this.ctx = new Ctor();
       } catch {
         return null;
       }
     }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume().catch(() => {});
-    }
     return this.ctx;
   }
 
-  private getVolume(): number {
-    const settings = soundManager.getSettings();
-    return Math.max(0.05, Math.min(0.85, (settings.volume ?? 0.6) * 0.35));
+  private getVolume(base = 1): number {
+    const { volume } = soundManager.getSettings();
+    return Math.min(0.32, volume * 0.28 * base);
   }
 
   public play(event: PinballSoundEvent): void {
+    if (!this.localEnabled || !this.isGloballyEnabled()) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {});
+    }
+
     const now = ctx.currentTime;
-    const vol = this.getVolume();
 
     switch (event.type) {
       case 'flipper': {
-        this.tone(ctx, now, 185, 95, 0.055, 'triangle', vol * 0.8);
+        // Classic electro-mechanical flipper solenoid thump + micro latch click
+        this.tone(ctx, now, 'triangle', 175, 62, 0.055, this.getVolume(0.7));
+        this.tone(ctx, now, 'square', 980, 420, 0.018, this.getVolume(0.22));
         break;
       }
       case 'bumper': {
-        const ms = performance.now();
-        if (ms - this.lastBumperAt < 28) return;
-        this.lastBumperAt = ms;
-        const pitches = [440, 523.25, 659.25, 587.33];
-        const base = pitches[event.pitchIndex % pitches.length] ?? 523.25;
-        this.tone(ctx, now, base, base * 1.4, 0.11, 'sine', vol);
+        if (now - this.lastBumperAt < 0.045) return;
+        this.lastBumperAt = now;
+        const pitches = [523.25, 622.25, 740, 880];
+        const base = pitches[event.pitchIndex % pitches.length] ?? 587.33;
+        this.tone(ctx, now, 'triangle', base * 0.65, base * 1.15, 0.075, this.getVolume(0.85));
+        this.tone(ctx, now + 0.012, 'sine', base * 1.4, base * 1.1, 0.09, this.getVolume(0.45));
         break;
       }
       case 'slingshot': {
-        this.tone(ctx, now, 310, 175, 0.08, 'sawtooth', vol * 0.55);
+        this.tone(ctx, now, 'sawtooth', 330, 128, 0.055, this.getVolume(0.5));
+        this.tone(ctx, now, 'triangle', 620, 290, 0.045, this.getVolume(0.4));
         break;
       }
       case 'target': {
-        this.tone(ctx, now, 698.46, 880, 0.09, 'triangle', vol * 0.75);
+        this.tone(ctx, now, 'square', 660, 880, 0.07, this.getVolume(0.42));
         if (event.bankCompleted) {
-          this.tone(ctx, now + 0.07, 880, 1046.5, 0.14, 'sine', vol * 0.9);
-          this.tone(ctx, now + 0.14, 1046.5, 1318.5, 0.18, 'sine', vol * 0.9);
+          this.tone(ctx, now + 0.07, 'triangle', 880, 1175, 0.11, this.getVolume(0.65));
+          this.tone(ctx, now + 0.16, 'sine', 1318, 1568, 0.13, this.getVolume(0.55));
         }
         break;
       }
       case 'lane': {
-        this.tone(ctx, now, 587.33, 783.99, 0.09, 'sine', vol * 0.7);
+        this.tone(ctx, now, 'sine', 784, 1046, 0.08, this.getVolume(0.45));
         if (event.setCompleted) {
-          this.tone(ctx, now + 0.08, 783.99, 1174.66, 0.18, 'triangle', vol * 0.85);
+          this.tone(ctx, now + 0.08, 'triangle', 1046, 1318, 0.11, this.getVolume(0.6));
+          this.tone(ctx, now + 0.17, 'sine', 1568, 1568, 0.14, this.getVolume(0.55));
         }
         break;
       }
+      case 'ramp': {
+        const startFreq = event.rampId === 'launch-ramp' ? 392 : 493.88;
+        this.tone(ctx, now, 'triangle', startFreq, startFreq * 2.1, 0.16, this.getVolume(0.68));
+        this.tone(ctx, now + 0.09, 'sine', startFreq * 1.5, startFreq * 2.6, 0.14, this.getVolume(0.5));
+        break;
+      }
+      case 'black-hole': {
+        if (event.phase === 'capture') {
+          this.tone(ctx, now, 'sawtooth', 340, 130, 0.19, this.getVolume(0.52));
+        } else {
+          this.tone(ctx, now, 'triangle', 220, 660, 0.16, this.getVolume(0.65));
+        }
+        break;
+      }
+      case 'kickback': {
+        this.tone(ctx, now, 'square', 280, 720, 0.09, this.getVolume(0.55));
+        this.tone(ctx, now + 0.07, 'triangle', 720, 988, 0.11, this.getVolume(0.6));
+        break;
+      }
+      case 'mission-complete': {
+        const seq = [523.25, 659.25, 783.99, 1046.5];
+        seq.forEach((freq, i) => {
+          this.tone(ctx, now + i * 0.075, 'triangle', freq, freq, 0.12, this.getVolume(0.65));
+        });
+        break;
+      }
+      case 'rank-up': {
+        const fanfare = [392, 523.25, 659.25, 783.99, 987.77];
+        fanfare.forEach((freq, i) => {
+          this.tone(ctx, now + i * 0.08, 'square', freq, freq, 0.14, this.getVolume(0.45));
+        });
+        break;
+      }
       case 'launch': {
-        this.tone(ctx, now, 130, 420 + event.charge * 180, 0.16, 'sawtooth', vol * 0.65);
+        const topFreq = 260 + event.charge * 220;
+        this.tone(ctx, now, 'triangle', 135, topFreq, 0.18, this.getVolume(0.75));
         break;
       }
       case 'start': {
-        this.tone(ctx, now, 440, 554.37, 0.1, 'triangle', vol * 0.7);
-        this.tone(ctx, now + 0.08, 659.25, 880, 0.14, 'triangle', vol * 0.75);
+        this.tone(ctx, now, 'triangle', 440, 554, 0.08, this.getVolume(0.55));
+        this.tone(ctx, now + 0.08, 'triangle', 554, 659, 0.1, this.getVolume(0.6));
         break;
       }
       case 'drain': {
-        this.tone(ctx, now, 330, 130, 0.28, 'sawtooth', vol * 0.6);
+        this.tone(ctx, now, 'sawtooth', 240, 128, 0.22, this.getVolume(0.55));
         break;
       }
       case 'game-over': {
-        this.tone(ctx, now, 392, 349.23, 0.16, 'triangle', vol * 0.65);
-        this.tone(ctx, now + 0.16, 349.23, 261.63, 0.24, 'triangle', vol * 0.65);
-        this.tone(ctx, now + 0.38, 261.63, 196, 0.34, 'sine', vol * 0.65);
+        const notes = [392, 329.63, 261.63, 196];
+        notes.forEach((freq, idx) => {
+          this.tone(ctx, now + idx * 0.12, 'triangle', freq, freq * 0.96, 0.14, this.getVolume(0.55));
+        });
         break;
       }
     }
@@ -121,40 +163,40 @@ export class PinballAudio {
 
   private tone(
     ctx: AudioContext,
-    startTime: number,
-    startFreq: number,
-    endFreq: number,
-    duration: number,
+    startAt: number,
     type: OscillatorType,
+    freqStart: number,
+    freqEnd: number,
+    durationSec: number,
     peakGain: number,
   ): void {
+    if (peakGain <= 0.001) return;
     try {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(startFreq, startTime);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), startTime + duration);
+      osc.frequency.setValueAtTime(freqStart, startAt);
+      if (Math.abs(freqEnd - freqStart) > 1) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), startAt + durationSec);
+      }
 
-      gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(Math.max(0.001, peakGain), startTime + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(peakGain, startAt + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(startTime);
-      osc.stop(startTime + duration + 0.02);
+      osc.start(startAt);
+      osc.stop(startAt + durationSec + 0.02);
     } catch {
-      // Ignore oscillator scheduling issues in restricted environments
+      // Fail safely on audio hardware restrictions
     }
   }
 
   public dispose(): void {
     if (this.ctx) {
-      const ctx = this.ctx;
+      void this.ctx.close().catch(() => {});
       this.ctx = null;
-      if (ctx.state !== 'closed') {
-        void ctx.close().catch(() => {});
-      }
     }
   }
 }
