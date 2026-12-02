@@ -1874,7 +1874,7 @@ const tillingRobotRecord: ProjectRecord = {
 
   videos: [
     {
-      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsaji.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-05-18%20at%2019.14.29_12a96182.mp4',
+      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsk.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-05-18%20at%2019.14.29_12a96182.mp4',
       title: 'Tilling Robot Field Operation Test',
       caption: 'Field testing recording demonstrating the agricultural tilling robot traversing agricultural soil terrain.',
       duration: '0:15',
@@ -1888,7 +1888,7 @@ const tillingRobotRecord: ProjectRecord = {
       },
     },
     {
-      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsaji.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-05-20%20at%2013.38.54_5e51877b.mp4',
+      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsk.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-05-20%20at%2013.38.54_5e51877b.mp4',
       title: 'Outdoor Furrowing & Soil Traversal Demonstration',
       caption: 'Field test documentation recording prototype mobility, frame stability, and mechanical cultivator furrowing.',
       duration: '0:35',
@@ -1902,7 +1902,7 @@ const tillingRobotRecord: ProjectRecord = {
       },
     },
     {
-      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsaji.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-04-04%20at%2013.38.43_92489cd7.mp4',
+      url: 'https://raw.githubusercontent.com/JosiahSK/josiahsk.github.io/main/assets/projects/tilling-robot/images/WhatsApp%20Video%202025-04-04%20at%2013.38.43_92489cd7.mp4',
       title: 'Prototype Drivetrain & Blade Engagement Test',
       caption: 'Ground trial evaluating 24V electric drivetrain torque and rotary tilling implement engagement.',
       duration: '0:45',

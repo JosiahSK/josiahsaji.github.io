@@ -36,5 +36,5 @@ jobs:
       - name: Run Vitest suite
         run: npm test
 
-      - name: Build GitHub Pages bundle
-        run: npm run build -- --base=/josiahsaji.github.io/
+      - name: Build GitHub Pages root bundle
+        run: npm run build

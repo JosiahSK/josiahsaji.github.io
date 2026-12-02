@@ -34,12 +34,12 @@ const REPOS: RepoItem[] = [
   },
   {
     id: 'portfolio',
-    name: 'josiahsaji.github.io',
+    name: 'josiahsk.github.io',
     description: 'Interactive Windows XP operating system inspired personal robotics engineering portfolio built with React 18, TypeScript, and Vite.',
     stars: 'Active Portfolio',
     language: 'TypeScript / React',
     visibility: 'Public',
-    url: 'https://github.com/JosiahSK/josiahsaji.github.io',
+    url: 'https://github.com/JosiahSK/josiahsk.github.io',
     badge: 'Interactive Web',
   },
   {

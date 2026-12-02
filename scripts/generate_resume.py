@@ -131,7 +131,7 @@ def generate_resume_pdf():
   <div class="contact-bar">
     <span>📍 Kerala, India</span>
     <span>✉️ <a href="mailto:josiahsaji2k03@gmail.com">josiahsaji2k03@gmail.com</a></span>
-    <span>🌐 <a href="https://josiahsk.github.io/josiahsaji.github.io/">josiahsk.github.io</a></span>
+    <span>🌐 <a href="https://josiahsk.github.io/">josiahsk.github.io</a></span>
     <span>💼 <a href="https://linkedin.com/in/josiah-saji-aa5080232/">linkedin.com/in/josiah-saji</a></span>
     <span>🐙 <a href="https://github.com/JosiahSK">github.com/JosiahSK</a></span>
   </div>

@@ -2,14 +2,14 @@
 
 <div align="center">
 
-[![Status: Active Development](https://img.shields.io/badge/Status-Active%20Development-0055ea?style=flat-square)](https://github.com/JosiahSK/josiahsaji.github.io)
+[![Status: Active Development](https://img.shields.io/badge/Status-Active%20Development-0055ea?style=flat-square)](https://github.com/JosiahSK/josiahsk.github.io)
 [![React 18.3.1](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%205.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Zustand 5.0](https://img.shields.io/badge/State-Zustand%205.0-433e38?style=flat-square)](https://github.com/pmndrs/zustand)
 [![Vite 5.4](https://img.shields.io/badge/Bundler-Vite%205.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Vitest: 366 Passed](https://img.shields.io/badge/Tests-366%20Passed-2ea44f?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Robotics: ROS 2](https://img.shields.io/badge/Robotics-ROS%202%20%28Jazzy%20%7C%20Humble%29-22314E?style=flat-square&logo=ros&logoColor=white)](https://docs.ros.org/)
-[![Deploy: GitHub Pages](https://img.shields.io/badge/Deployment-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)](https://josiahsk.github.io/josiahsaji.github.io/)
+[![Deploy: GitHub Pages](https://img.shields.io/badge/Deployment-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)](https://josiahsk.github.io/)
 
 <p align="center">
   <strong>A high-fidelity Windows XP Professional (Luna Blue) desktop environment built with modern React 18, TypeScript, and Zustand to showcase real-world robotics systems, analytical kinematics, micro-ROS firmware, and embedded engineering projects.</strong>
@@ -53,7 +53,7 @@ Through native desktop windows, visitors, engineering recruiters, and technical 
 
 | Property | Value / Status |
 | :--- | :--- |
-| **Published Production URL** | [https://josiahsk.github.io/josiahsaji.github.io/](https://josiahsk.github.io/josiahsaji.github.io/) |
+| **Published Production URL** | [https://josiahsk.github.io/](https://josiahsk.github.io/) |
 | **Publishing Branch (`main`)** | Currently hosts the static HTML/CSS/JS portfolio version previously deployed to GitHub Pages. |
 | **Development Branch (`app-rebuild`)** | Hosts the interactive React 18 / TypeScript / Vite Windows XP desktop application documented in this README. |
 | **Status Disclosure** | The new interactive React desktop experience is actively developed and validated on `app-rebuild` and has not yet replaced the live `main` branch deployment. |
@@ -257,7 +257,7 @@ All technical claims and hardware configurations presented in this portfolio are
 ## 📁 Repository Structure
 
 ```text
-josiahsaji.github.io/
+josiahsk.github.io/
 ├── .github/
 │   └── workflows/
 │       └── quality-gate.yml         # CI pipeline for code integrity
@@ -320,8 +320,8 @@ josiahsaji.github.io/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/JosiahSK/josiahsaji.github.io.git
-   cd josiahsaji.github.io
+   git clone https://github.com/JosiahSK/josiahsk.github.io.git
+   cd josiahsk.github.io
    ```
 
 2. **Switch to the interactive development branch:**
@@ -364,7 +364,7 @@ josiahsaji.github.io/
 
 - **Build with GitHub Pages Base Path:**
   ```bash
-  npm run build -- --base=/josiahsaji.github.io/
+  npm run build
   ```
 
 ---
@@ -400,7 +400,7 @@ The codebase is governed by automated tests and documented QA reports:
 - **Location:** Kerala, India
 - **GitHub:** [https://github.com/JosiahSK](https://github.com/JosiahSK)
 - **LinkedIn:** [https://www.linkedin.com/in/josiah-saji-aa5080232/](https://www.linkedin.com/in/josiah-saji-aa5080232/)
-- **Live Portfolio (Legacy Mirror):** [https://josiahsk.github.io/josiahsaji.github.io/](https://josiahsk.github.io/josiahsaji.github.io/)
+- **Live Portfolio (Legacy Mirror):** [https://josiahsk.github.io/](https://josiahsk.github.io/)
 
 ---
 
